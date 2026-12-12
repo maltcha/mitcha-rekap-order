@@ -331,13 +331,13 @@
                 <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
                     <div class="bg-card rounded-3xl border border-cardBorder p-4 sm:p-5 shadow-soft space-y-2.5">
                         <div class="flex items-center justify-between">
-                            <span class="text-xs font-bold text-inkMuted">Omzet Bulan Ini</span>
+                            <span class="text-xs font-bold text-inkMuted">Omzet &amp; Laba</span>
                             <div class="w-9 h-9 rounded-2xl bg-primarySoft text-primaryDark flex items-center justify-center">
                                 <i data-lucide="wallet" class="w-4 h-4"></i>
                             </div>
                         </div>
                         <p id="stat-omzet" class="font-cute font-bold text-lg sm:text-2xl text-ink">Rp0</p>
-                        <p id="stat-omzet-sub" class="text-[11px] font-semibold text-secondaryDark">0 transaksi tercatat</p>
+                        <p id="stat-omzet-sub" class="text-[11px] font-semibold text-secondaryDark">Laba Rp0 • 0 order</p>
                     </div>
 
                     <div onclick="navigate('orders')" class="cursor-pointer bg-card rounded-3xl border border-cardBorder p-4 sm:p-5 shadow-soft space-y-2.5 hover:border-primary transition-colors">
@@ -466,7 +466,7 @@
                 <div class="bg-card rounded-3xl border border-cardBorder p-5 shadow-soft flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                     <div>
                         <h2 class="font-cute font-bold text-xl text-ink">Katalog Produk Digital</h2>
-                        <p class="text-xs text-inkMuted">Daftar produk yang dijual Mitcha Store beserta harga dan durasi default.</p>
+                        <p class="text-xs text-inkMuted">Daftar produk yang dijual Mitcha Store beserta harga beli, harga jual, dan durasi default.</p>
                     </div>
                     <button onclick="openCatalogModal()" class="px-4 py-2.5 rounded-2xl bg-primaryDark text-white text-xs font-bold flex items-center justify-center gap-1.5 shadow-pill">
                         <i data-lucide="plus" class="w-4 h-4"></i> Tambah Produk
@@ -705,21 +705,25 @@
                     <label class="text-xs font-bold text-ink block mb-1">Akun / FH yang Dipakai <span class="text-secondaryDark">(Potong 1 slot otomatis)</span></label>
                     <select id="ord-account" class="w-full px-3.5 py-2.5 rounded-2xl bg-bgMain border border-cardBorder text-xs font-semibold outline-none focus:border-secondaryDark"></select>
                 </div>
+                <div>
+                    <label class="text-xs font-bold text-ink block mb-1">Durasi</label>
+                    <div class="flex gap-2">
+                        <input type="number" id="ord-duration-val" value="1" min="1" required placeholder="Angka" class="w-20 px-3 py-2.5 rounded-2xl bg-bgMain border border-cardBorder text-sm font-bold text-center outline-none focus:border-primaryDark">
+                        <select id="ord-duration-unit" class="flex-1 px-3 py-2.5 rounded-2xl bg-bgMain border border-cardBorder text-sm outline-none focus:border-primaryDark">
+                            <option value="hari">Hari</option>
+                            <option value="bulan" selected>Bulan</option>
+                            <option value="tahun">Tahun</option>
+                        </select>
+                    </div>
+                </div>
                 <div class="grid grid-cols-2 gap-3">
                     <div>
-                        <label class="text-xs font-bold text-ink block mb-1">Durasi</label>
-                        <div class="flex gap-1.5">
-                            <input type="number" id="ord-duration-val" value="1" min="1" required placeholder="Angka" class="w-16 px-2.5 py-2.5 rounded-2xl bg-bgMain border border-cardBorder text-sm font-bold text-center outline-none focus:border-primaryDark">
-                            <select id="ord-duration-unit" class="flex-1 px-2.5 py-2.5 rounded-2xl bg-bgMain border border-cardBorder text-sm outline-none focus:border-primaryDark">
-                                <option value="hari">Hari</option>
-                                <option value="bulan" selected>Bulan</option>
-                                <option value="tahun">Tahun</option>
-                            </select>
-                        </div>
+                        <label class="text-xs font-bold text-ink block mb-1">Harga Beli / Modal (Rp)</label>
+                        <input type="number" id="ord-cost" required min="0" class="w-full px-3.5 py-2.5 rounded-2xl bg-bgMain border border-cardBorder text-sm font-bold outline-none focus:border-secondaryDark">
                     </div>
                     <div>
-                        <label class="text-xs font-bold text-ink block mb-1">Harga (Rp)</label>
-                        <input type="number" id="ord-price" required class="w-full px-3.5 py-2.5 rounded-2xl bg-bgMain border border-cardBorder text-sm font-bold outline-none focus:border-primaryDark">
+                        <label class="text-xs font-bold text-ink block mb-1">Harga Jual (Rp)</label>
+                        <input type="number" id="ord-price" required min="0" class="w-full px-3.5 py-2.5 rounded-2xl bg-bgMain border border-cardBorder text-sm font-bold outline-none focus:border-primaryDark">
                     </div>
                 </div>
                 <div class="grid grid-cols-2 gap-3">
@@ -812,9 +816,15 @@
                         <input type="text" id="cat-duration" required value="1 Bulan" class="w-full px-3.5 py-2.5 rounded-2xl bg-bgMain border border-cardBorder text-sm outline-none">
                     </div>
                 </div>
-                <div>
-                    <label class="text-xs font-bold text-ink block mb-1">Harga Jual (Rp)</label>
-                    <input type="number" id="cat-price" required placeholder="25000" class="w-full px-3.5 py-2.5 rounded-2xl bg-bgMain border border-cardBorder text-sm font-bold outline-none focus:border-primaryDark">
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="text-xs font-bold text-ink block mb-1">Harga Beli / Modal (Rp)</label>
+                        <input type="number" id="cat-cost" required min="0" placeholder="18000" class="w-full px-3.5 py-2.5 rounded-2xl bg-bgMain border border-cardBorder text-sm font-bold outline-none focus:border-secondaryDark">
+                    </div>
+                    <div>
+                        <label class="text-xs font-bold text-ink block mb-1">Harga Jual (Rp)</label>
+                        <input type="number" id="cat-price" required min="0" placeholder="25000" class="w-full px-3.5 py-2.5 rounded-2xl bg-bgMain border border-cardBorder text-sm font-bold outline-none focus:border-primaryDark">
+                    </div>
                 </div>
                 <div>
                     <label class="text-xs font-bold text-ink block mb-1">Deskripsi Singkat</label>
@@ -898,6 +908,11 @@
             if (ord.durationLabel) return ord.durationLabel;
             return `${ord.durationMonths || 1} Bulan`;
         }
+        function getOrderCost(ord) {
+            if (typeof ord.cost === 'number') return ord.cost;
+            const cat = state.catalog.find(c => c.name === ord.productName);
+            return cat ? Number(cat.cost || 0) : 0;
+        }
 
         // ==================== SEED DATA REALISTIS ====================
         function createSeedData() {
@@ -909,11 +924,11 @@
                     waTemplate: `Halo Kak {nama}! 🌸\nTerima kasih sudah order di {toko} 🍓🍵\n\nBerikut detail pesanan Kakak:\n• Produk: {produk}\n• Durasi: {durasi}\n• Email: {email}\n• Password: {password}\n• Aktif s/d: {expired}\n• Total: {harga}\n\nMohon tidak mengubah email/password ya Kak. Garansi penuh selama masa aktif! ✨`
                 },
                 catalog: [
-                    { id: 'cat-1', name: 'Netflix Premium 4K (Sharing)', category: 'Streaming', duration: '1 Bulan', price: 35000, desc: 'Resolusi 4K UHD, 1 profil privat pakai PIN, anti-limit.' },
-                    { id: 'cat-2', name: 'Spotify Family (Plan)', category: 'Musik', duration: '1 Bulan', price: 20000, desc: 'Akun pembeli sendiri atau invite family resmi, bebas iklan.' },
-                    { id: 'cat-3', name: 'Canva Pro Team', category: 'Desain', duration: '1 Bulan', price: 15000, desc: 'Akses semua template pro, Magic Eraser & font premium.' },
-                    { id: 'cat-4', name: 'YouTube Premium + Music', category: 'Streaming', duration: '1 Bulan', price: 18000, desc: 'Nonton tanpa iklan + putar di latar belakang.' },
-                    { id: 'cat-5', name: 'CapCut Pro Sharing', category: 'Editing', duration: '1 Bulan', price: 22000, desc: 'Efek & transisi pro terbuka semua untuk edit konten.' }
+                    { id: 'cat-1', name: 'Netflix Premium 4K (Sharing)', category: 'Streaming', duration: '1 Bulan', cost: 24000, price: 35000, desc: 'Resolusi 4K UHD, 1 profil privat pakai PIN, anti-limit.' },
+                    { id: 'cat-2', name: 'Spotify Family (Plan)', category: 'Musik', duration: '1 Bulan', cost: 13000, price: 20000, desc: 'Akun pembeli sendiri atau invite family resmi, bebas iklan.' },
+                    { id: 'cat-3', name: 'Canva Pro Team', category: 'Desain', duration: '1 Bulan', cost: 8000, price: 15000, desc: 'Akses semua template pro, Magic Eraser & font premium.' },
+                    { id: 'cat-4', name: 'YouTube Premium + Music', category: 'Streaming', duration: '1 Bulan', cost: 11000, price: 18000, desc: 'Nonton tanpa iklan + putar di latar belakang.' },
+                    { id: 'cat-5', name: 'CapCut Pro Sharing', category: 'Editing', duration: '1 Bulan', cost: 14000, price: 22000, desc: 'Efek & transisi pro terbuka semua untuk edit konten.' }
                 ],
                 accounts: [
                     { id: 'acc-1', name: 'Netflix Premium 4K', email: 'mitcha.nf01@gmail.com', password: 'BerryMatcha#26', totalSlots: 5, usedSlots: 4, notes: 'FH Supplier Rian • Perpanjang tgl 25' },
@@ -922,12 +937,12 @@
                     { id: 'acc-4', name: 'YouTube Premium', email: 'mitcha.yt02@gmail.com', password: 'YtCreamy99!', totalSlots: 5, usedSlots: 5, notes: 'PENUH — jangan dialokasikan dulu' }
                 ],
                 orders: [
-                    { id: 'MS-101', buyer: 'Nadia Putri', wa: '081234561122', productName: 'Netflix Premium 4K (Sharing)', accountId: 'acc-1', durationMonths: 1, durationLabel: '1 Bulan', price: 35000, payment: 'QRIS', status: 'Aktif', orderDate: todayISO(-28), expiryDate: todayISO(2), note: '' },
-                    { id: 'MS-102', buyer: 'Dinda Maharani', wa: '085712349900', productName: 'Spotify Family (Plan)', accountId: 'acc-2', durationMonths: 1, durationLabel: '1 Bulan', price: 20000, payment: 'DANA', status: 'Aktif', orderDate: todayISO(-29), expiryDate: todayISO(1), note: '' },
-                    { id: 'MS-103', buyer: 'Bima Saputra', wa: '081388776655', productName: 'Canva Pro Team', accountId: 'acc-3', durationMonths: 3, durationLabel: '3 Bulan', price: 45000, payment: 'GoPay', status: 'Aktif', orderDate: todayISO(-10), expiryDate: todayISO(80), note: '' },
-                    { id: 'MS-104', buyer: 'Salsa Aulia', wa: '082144556677', productName: 'Netflix Premium 4K (Sharing)', accountId: 'acc-1', durationMonths: 1, durationLabel: '1 Bulan', price: 35000, payment: 'QRIS', status: 'Aktif', orderDate: todayISO(-5), expiryDate: todayISO(25), note: '' },
-                    { id: 'MS-105', buyer: 'Rafi Pratama', wa: '081299008811', productName: 'YouTube Premium + Music', accountId: 'acc-4', durationMonths: 1, durationLabel: '1 Bulan', price: 18000, payment: 'Transfer Bank', status: 'Klaim Garansi', orderDate: todayISO(-12), expiryDate: todayISO(18), note: 'Minta invite ulang karena verifikasi family.' },
-                    { id: 'MS-106', buyer: 'Keisha Laras', wa: '085644332211', productName: 'Spotify Family (Plan)', accountId: 'acc-2', durationMonths: 1, durationLabel: '1 Bulan', price: 20000, payment: 'QRIS', status: 'Expired', orderDate: todayISO(-35), expiryDate: todayISO(-5), note: '' }
+                    { id: 'MS-101', buyer: 'Nadia Putri', wa: '081234561122', productName: 'Netflix Premium 4K (Sharing)', accountId: 'acc-1', durationMonths: 1, durationLabel: '1 Bulan', cost: 24000, price: 35000, payment: 'QRIS', status: 'Aktif', orderDate: todayISO(-28), expiryDate: todayISO(2), note: '' },
+                    { id: 'MS-102', buyer: 'Dinda Maharani', wa: '085712349900', productName: 'Spotify Family (Plan)', accountId: 'acc-2', durationMonths: 1, durationLabel: '1 Bulan', cost: 13000, price: 20000, payment: 'DANA', status: 'Aktif', orderDate: todayISO(-29), expiryDate: todayISO(1), note: '' },
+                    { id: 'MS-103', buyer: 'Bima Saputra', wa: '081388776655', productName: 'Canva Pro Team', accountId: 'acc-3', durationMonths: 3, durationLabel: '3 Bulan', cost: 24000, price: 45000, payment: 'GoPay', status: 'Aktif', orderDate: todayISO(-10), expiryDate: todayISO(80), note: '' },
+                    { id: 'MS-104', buyer: 'Salsa Aulia', wa: '082144556677', productName: 'Netflix Premium 4K (Sharing)', accountId: 'acc-1', durationMonths: 1, durationLabel: '1 Bulan', cost: 24000, price: 35000, payment: 'QRIS', status: 'Aktif', orderDate: todayISO(-5), expiryDate: todayISO(25), note: '' },
+                    { id: 'MS-105', buyer: 'Rafi Pratama', wa: '081299008811', productName: 'YouTube Premium + Music', accountId: 'acc-4', durationMonths: 1, durationLabel: '1 Bulan', cost: 11000, price: 18000, payment: 'Transfer Bank', status: 'Klaim Garansi', orderDate: todayISO(-12), expiryDate: todayISO(18), note: 'Minta invite ulang karena verifikasi family.' },
+                    { id: 'MS-106', buyer: 'Keisha Laras', wa: '085644332211', productName: 'Spotify Family (Plan)', accountId: 'acc-2', durationMonths: 1, durationLabel: '1 Bulan', cost: 13000, price: 20000, payment: 'QRIS', status: 'Expired', orderDate: todayISO(-35), expiryDate: todayISO(-5), note: '' }
                 ]
             };
         }
@@ -1084,6 +1099,9 @@
         // ==================== RENDER DASHBOARD ====================
         function renderDashboard() {
             const omzet = state.orders.reduce((sum, o) => sum + Number(o.price || 0), 0);
+            const totalModal = state.orders.reduce((sum, o) => sum + getOrderCost(o), 0);
+            const labaBersih = omzet - totalModal;
+
             const activeOrders = state.orders.filter(o => o.status === 'Aktif' || o.status === 'Klaim Garansi');
             const expiringOrders = state.orders.filter(o => {
                 if (o.status === 'Expired') return false;
@@ -1093,7 +1111,7 @@
             const totalAvailSlots = state.accounts.reduce((sum, a) => sum + Math.max(0, a.totalSlots - a.usedSlots), 0);
 
             document.getElementById('stat-omzet').textContent = formatRp(omzet);
-            document.getElementById('stat-omzet-sub').textContent = `${state.orders.length} transaksi tercatat`;
+            document.getElementById('stat-omzet-sub').textContent = `Laba ${formatRp(labaBersih)} • ${state.orders.length} order`;
             document.getElementById('stat-active-orders').textContent = activeOrders.length;
             document.getElementById('stat-available-slots').textContent = totalAvailSlots;
             document.getElementById('stat-slots-sub').textContent = `dari ${state.accounts.length} akun FH`;
@@ -1179,6 +1197,9 @@
             container.innerHTML = filtered.map(o => {
                 const diff = diffDaysFromToday(o.expiryDate);
                 const acc = state.accounts.find(a => a.id === o.accountId);
+                const cost = getOrderCost(o);
+                const profit = Number(o.price || 0) - cost;
+
                 let badgeClass = 'bg-secondarySoft text-secondaryDark';
                 if (o.status === 'Expired') badgeClass = 'bg-rose-50 text-rose-500';
                 else if (o.status === 'Klaim Garansi') badgeClass = 'bg-amber-50 text-amber-600';
@@ -1201,6 +1222,7 @@
                             </div>
                             <div class="text-right">
                                 <p class="font-cute font-extrabold text-base text-primaryDark">${formatRp(o.price)}</p>
+                                <p class="text-[10px] font-semibold text-inkMuted">Modal ${formatRp(cost)} • <span class="text-secondaryDark font-bold">Laba ${formatRp(profit)}</span></p>
                                 <p class="text-[10px] font-bold text-inkMuted">${o.payment}</p>
                             </div>
                         </div>
@@ -1227,7 +1249,7 @@
 
         function openOrderModal() {
             const pSel = document.getElementById('ord-product');
-            pSel.innerHTML = state.catalog.map(c => `<option value="${c.id}" data-price="${c.price}">${c.name} (${formatRp(c.price)})</option>`).join('');
+            pSel.innerHTML = state.catalog.map(c => `<option value="${c.id}" data-cost="${c.cost || 0}" data-price="${c.price}">${c.name} (${formatRp(c.price)})</option>`).join('');
             onSelectOrderProduct();
 
             const aSel = document.getElementById('ord-account');
@@ -1243,7 +1265,10 @@
         function onSelectOrderProduct() {
             const pSel = document.getElementById('ord-product');
             const opt = pSel.options[pSel.selectedIndex];
-            if (opt) document.getElementById('ord-price').value = opt.dataset.price || 25000;
+            if (opt) {
+                document.getElementById('ord-cost').value = opt.dataset.cost || 0;
+                document.getElementById('ord-price').value = opt.dataset.price || 25000;
+            }
         }
 
         function submitNewOrder(e) {
@@ -1254,6 +1279,7 @@
             const accountId = document.getElementById('ord-account').value;
             const durVal = Math.max(1, parseInt(document.getElementById('ord-duration-val').value) || 1);
             const durUnit = document.getElementById('ord-duration-unit').value;
+            const cost = Number(document.getElementById('ord-cost').value) || 0;
             const price = Number(document.getElementById('ord-price').value) || 0;
             const payment = document.getElementById('ord-payment').value;
             const status = document.getElementById('ord-status').value;
@@ -1287,6 +1313,7 @@
                 durationMonths: durUnit === 'bulan' ? durVal : (durUnit === 'tahun' ? durVal * 12 : 0),
                 durationLabel,
                 durationDays: totalDays,
+                cost,
                 price,
                 payment,
                 status,
@@ -1312,7 +1339,8 @@
             ord.durationLabel = ord.durationLabel ? `${ord.durationLabel} + 1 Bulan` : `${ord.durationMonths} Bulan`;
             ord.status = 'Aktif';
             const cat = state.catalog.find(c => c.name === ord.productName);
-            ord.price += cat ? cat.price : 20000;
+            ord.cost = getOrderCost(ord) + (cat ? Number(cat.cost || 0) : 0);
+            ord.price += cat ? Number(cat.price || 0) : 20000;
             saveState();
             renderAll();
             showToast(`Order ${ord.buyer} diperpanjang +30 hari!`, '🍵');
@@ -1497,25 +1525,32 @@
         // ==================== RENDER CATALOG ====================
         function renderCatalog() {
             const grid = document.getElementById('catalog-grid');
-            grid.innerHTML = state.catalog.map(c => `
-                <div class="bg-card rounded-3xl border border-cardBorder p-5 shadow-soft flex flex-col justify-between gap-4">
-                    <div class="space-y-1.5">
-                        <div class="flex items-center justify-between gap-2">
-                            <span class="px-2.5 py-0.5 rounded-full bg-primarySoft text-primaryDark text-[10px] font-extrabold">${c.category}</span>
-                            <span class="text-[11px] font-bold text-secondaryDark">${c.duration}</span>
+            grid.innerHTML = state.catalog.map(c => {
+                const cost = Number(c.cost || 0);
+                const price = Number(c.price || 0);
+                const profit = price - cost;
+
+                return `
+                    <div class="bg-card rounded-3xl border border-cardBorder p-5 shadow-soft flex flex-col justify-between gap-4">
+                        <div class="space-y-1.5">
+                            <div class="flex items-center justify-between gap-2">
+                                <span class="px-2.5 py-0.5 rounded-full bg-primarySoft text-primaryDark text-[10px] font-extrabold">${c.category}</span>
+                                <span class="text-[11px] font-bold text-secondaryDark">${c.duration}</span>
+                            </div>
+                            <h3 class="font-cute font-bold text-base text-ink pt-1">${c.name}</h3>
+                            <p class="text-xs text-inkMuted leading-relaxed">${c.desc}</p>
+                            <p class="text-[11px] font-semibold text-inkMuted pt-1">Modal: ${formatRp(cost)} • <span class="text-secondaryDark font-bold">Untung ${formatRp(profit)}</span></p>
                         </div>
-                        <h3 class="font-cute font-bold text-base text-ink pt-1">${c.name}</h3>
-                        <p class="text-xs text-inkMuted leading-relaxed">${c.desc}</p>
-                    </div>
-                    <div class="flex items-center justify-between pt-3 border-t border-cardBorder/80">
-                        <p class="font-cute font-extrabold text-lg text-primaryDark">${formatRp(c.price)}</p>
-                        <div class="flex gap-1">
-                            <button onclick="openCatalogModal('${c.id}')" class="p-2 rounded-xl text-inkMuted hover:bg-bgMain hover:text-ink"><i data-lucide="pencil" class="w-4 h-4"></i></button>
-                            <button onclick="confirmDeleteCatalog('${c.id}')" class="p-2 rounded-xl text-rose-400 hover:bg-rose-50"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
+                        <div class="flex items-center justify-between pt-3 border-t border-cardBorder/80">
+                            <p class="font-cute font-extrabold text-lg text-primaryDark">${formatRp(price)}</p>
+                            <div class="flex gap-1">
+                                <button onclick="openCatalogModal('${c.id}')" class="p-2 rounded-xl text-inkMuted hover:bg-bgMain hover:text-ink"><i data-lucide="pencil" class="w-4 h-4"></i></button>
+                                <button onclick="confirmDeleteCatalog('${c.id}')" class="p-2 rounded-xl text-rose-400 hover:bg-rose-50"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
+                            </div>
                         </div>
                     </div>
-                </div>
-            `).join('');
+                `;
+            }).join('');
             lucide.createIcons();
         }
 
@@ -1527,6 +1562,7 @@
                 document.getElementById('cat-name').value = c.name;
                 document.getElementById('cat-category').value = c.category;
                 document.getElementById('cat-duration').value = c.duration;
+                document.getElementById('cat-cost').value = c.cost || 0;
                 document.getElementById('cat-price').value = c.price;
                 document.getElementById('cat-desc').value = c.desc;
             } else {
@@ -1534,6 +1570,7 @@
                 document.getElementById('cat-name').value = '';
                 document.getElementById('cat-category').value = 'Streaming';
                 document.getElementById('cat-duration').value = '1 Bulan';
+                document.getElementById('cat-cost').value = '';
                 document.getElementById('cat-price').value = '';
                 document.getElementById('cat-desc').value = '';
             }
@@ -1548,6 +1585,7 @@
                 name: document.getElementById('cat-name').value.trim(),
                 category: document.getElementById('cat-category').value.trim(),
                 duration: document.getElementById('cat-duration').value.trim(),
+                cost: Number(document.getElementById('cat-cost').value) || 0,
                 price: Number(document.getElementById('cat-price').value) || 0,
                 desc: document.getElementById('cat-desc').value.trim()
             };
