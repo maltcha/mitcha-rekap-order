@@ -503,7 +503,7 @@
 
                                 <div class="space-y-1.5 text-xs border-b border-dashed border-cardBorder pb-4">
                                     <div class="flex justify-between"><span class="text-inkMuted">No. Invoice</span><span id="rc-id" class="font-bold text-ink">-</span></div>
-                                    <div class="flex justify-between"><span class="text-inkMuted">Tanggal</span><span id="rc-date" class="font-semibold text-ink">-</span></div>
+                                    <div class="flex justify-between"><span class="text-inkMuted">Tanggal Order</span><span id="rc-date" class="font-semibold text-ink">-</span></div>
                                     <div class="flex justify-between"><span class="text-inkMuted">Pembeli</span><span id="rc-buyer" class="font-bold text-ink">-</span></div>
                                     <div class="flex justify-between"><span class="text-inkMuted">No. WA</span><span id="rc-wa" class="font-semibold text-ink">-</span></div>
                                 </div>
@@ -596,7 +596,7 @@
                     <div class="space-y-4">
                         <div class="bg-card rounded-3xl border border-cardBorder p-5 shadow-soft space-y-3">
                             <h2 class="font-cute font-bold text-lg text-ink">Template Pesan WA</h2>
-                            <p class="text-[11px] text-inkMuted">Gunakan variabel: <code>{nama}</code>, <code>{produk}</code>, <code>{durasi}</code>, <code>{expired}</code>, <code>{email}</code>, <code>{password}</code>, <code>{harga}</code>, <code>{toko}</code></p>
+                            <p class="text-[11px] text-inkMuted">Gunakan variabel: <code>{nama}</code>, <code>{produk}</code>, <code>{durasi}</code>, <code>{tanggal}</code>, <code>{expired}</code>, <code>{email}</code>, <code>{password}</code>, <code>{harga}</code>, <code>{toko}</code></p>
                             <textarea id="set-wa-template" rows="4" class="w-full p-3 rounded-2xl bg-bgMain border border-cardBorder text-xs outline-none focus:border-primaryDark"></textarea>
                             <button onclick="saveSettings()" class="px-4 py-2 rounded-xl bg-secondaryDark text-white text-xs font-bold">Simpan Template</button>
                         </div>
@@ -646,7 +646,7 @@
         </button>
     </nav>
 
-    <!-- ==================== MODAL: TAMBAH ORDER BARU (SINKRON AKUN FH) ==================== -->
+    <!-- ==================== MODAL: TAMBAH ORDER BARU (SINKRON AKUN FH + TANGGAL ORDER) ==================== -->
     <div id="modal-order" class="fixed inset-0 z-50 bg-[#4A3B3C]/40 backdrop-blur-xs hidden items-center justify-center p-4">
         <div class="bg-card rounded-3xl border border-cardBorder w-full max-w-md max-h-[90vh] overflow-y-auto p-6 shadow-2xl space-y-4 animate-float-in">
             <div class="flex items-center justify-between">
@@ -676,6 +676,12 @@
                 <div>
                     <label class="text-xs font-bold text-ink block mb-1">Nomor WhatsApp</label>
                     <input type="text" id="ord-wa" required placeholder="0812xxxxxxxx" class="w-full px-3.5 py-2.5 rounded-2xl bg-bgMain border border-cardBorder text-sm outline-none focus:border-primaryDark">
+                </div>
+
+                <!-- Tanggal Order -->
+                <div>
+                    <label for="ord-date" class="text-xs font-bold text-ink block mb-1">Tanggal Order</label>
+                    <input type="date" id="ord-date" required class="w-full px-3.5 py-2.5 rounded-2xl bg-bgMain border border-cardBorder text-sm font-semibold text-ink outline-none focus:border-primaryDark">
                 </div>
 
                 <div>
@@ -844,25 +850,31 @@
 
     <script>
         function addDaysISO(baseDateStr, days) {
-            const d = baseDateStr ? new Date(baseDateStr) : new Date();
+            const d = baseDateStr ? new Date(baseDateStr + 'T00:00:00') : new Date();
             d.setDate(d.getDate() + days);
-            return d.toISOString().split('T')[0];
+            const y = d.getFullYear();
+            const m = String(d.getMonth() + 1).padStart(2, '0');
+            const day = String(d.getDate()).padStart(2, '0');
+            return `${y}-${m}-${day}`;
         }
         function todayISO(offsetDays = 0) {
             const d = new Date();
             d.setDate(d.getDate() + offsetDays);
-            return d.toISOString().split('T')[0];
+            const y = d.getFullYear();
+            const m = String(d.getMonth() + 1).padStart(2, '0');
+            const day = String(d.getDate()).padStart(2, '0');
+            return `${y}-${m}-${day}`;
         }
         function diffDaysFromToday(dateStr) {
             const now = new Date();
             now.setHours(0, 0, 0, 0);
-            const target = new Date(dateStr);
+            const target = new Date(dateStr + 'T00:00:00');
             target.setHours(0, 0, 0, 0);
             return Math.round((target - now) / (1000 * 60 * 60 * 24));
         }
         function formatTanggalIndo(dateStr) {
             if (!dateStr) return '-';
-            const d = new Date(dateStr);
+            const d = new Date(dateStr + 'T00:00:00');
             return d.toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' });
         }
         function formatRp(num) {
@@ -884,7 +896,7 @@
                     storeName: 'Mitcha Store',
                     adminWa: '6281234567890',
                     theme: 'strawberry-matcha',
-                    waTemplate: `Halo Kak {nama}! 🌸\nTerima kasih sudah order di {toko} 🍓🍵\n\nBerikut detail pesanan Kakak:\n• Produk: {produk}\n• Durasi: {durasi}\n• Email: {email}\n• Password: {password}\n• Aktif s/d: {expired}\n• Total: {harga}\n\nMohon tidak mengubah email/password ya Kak. Garansi penuh selama masa aktif! ✨`
+                    waTemplate: `Halo Kak {nama}! 🌸\nTerima kasih sudah order di {toko} 🍓🍵\n\nBerikut detail pesanan Kakak:\n• Produk: {produk}\n• Tanggal Order: {tanggal}\n• Durasi: {durasi}\n• Email: {email}\n• Password: {password}\n• Aktif s/d: {expired}\n• Total: {harga}\n\nMohon tidak mengubah email/password ya Kak. Garansi penuh selama masa aktif! ✨`
                 },
                 catalog: [
                     { id: 'cat-1', name: 'Netflix Premium 4K (Sharing)', category: 'Streaming', duration: '1 Bulan', cost: 24000, price: 35000, desc: 'Resolusi 4K UHD, 1 profil privat pakai PIN, anti-limit.' },
@@ -910,7 +922,7 @@
             };
         }
 
-        const STORAGE_KEY = 'mitcha_store_strawberry_v2';
+        const STORAGE_KEY = 'mitcha_store_strawberry_v3';
         let state = JSON.parse(localStorage.getItem(STORAGE_KEY)) || createSeedData();
         let currentView = 'dashboard';
         let orderFilter = 'all';
@@ -1105,7 +1117,7 @@
                 <div onclick="openReceiptForOrder('${o.id}')" class="cursor-pointer p-3.5 rounded-2xl bg-bgMain border border-cardBorder/80 hover:border-primary flex items-center justify-between gap-2 transition-colors">
                     <div class="min-w-0">
                         <p class="font-bold text-sm text-ink truncate">${o.buyer} <span class="text-[11px] font-semibold text-inkMuted">• ${o.id}</span></p>
-                        <p class="text-[11px] text-inkMuted truncate">${o.productName}</p>
+                        <p class="text-[11px] text-inkMuted truncate">${o.productName} • ${formatTanggalIndo(o.orderDate)}</p>
                     </div>
                     <div class="text-right shrink-0">
                         <p class="font-bold text-xs text-primaryDark">${formatRp(o.price)}</p>
@@ -1170,7 +1182,7 @@
                                     </span>
                                 </div>
                                 <p class="text-xs font-semibold text-ink mt-1">${o.productName} <span class="text-inkMuted">• ${getDurationLabel(o)}</span></p>
-                                <p class="text-[11px] text-inkMuted mt-0.5">WA: ${o.wa} • FH: ${acc ? `${acc.name} (${acc.email})` : '-'} • s/d <strong>${formatTanggalIndo(o.expiryDate)}</strong></p>
+                                <p class="text-[11px] text-inkMuted mt-0.5">Order: <strong>${formatTanggalIndo(o.orderDate)}</strong> • WA: ${o.wa} • FH: ${acc ? `${acc.name} (${acc.email})` : '-'} • s/d <strong>${formatTanggalIndo(o.expiryDate)}</strong></p>
                                 ${o.note ? `<p class="text-[11px] text-amber-700 bg-amber-50/80 px-2.5 py-1 rounded-xl mt-1.5 inline-block">📝 ${o.note}</p>` : ''}
                             </div>
                             <div class="text-right">
@@ -1215,6 +1227,7 @@
                 aSel.value = state.accounts[0].id;
             }
 
+            document.getElementById('ord-date').value = todayISO(0);
             document.getElementById('ord-duration-val').value = 1;
             document.getElementById('ord-duration-unit').value = 'bulan';
 
@@ -1261,6 +1274,7 @@
             const wa = document.getElementById('ord-wa').value.trim();
             const catId = document.getElementById('ord-product').value;
             const accountId = document.getElementById('ord-account').value;
+            const orderDate = document.getElementById('ord-date').value || todayISO(0);
             const durVal = Math.max(1, parseInt(document.getElementById('ord-duration-val').value) || 1);
             const durUnit = document.getElementById('ord-duration-unit').value;
             const cost = Number(document.getElementById('ord-cost').value) || 0;
@@ -1292,8 +1306,8 @@
                 price,
                 payment,
                 status,
-                orderDate: todayISO(0),
-                expiryDate: todayISO(totalDays),
+                orderDate,
+                expiryDate: addDaysISO(orderDate, totalDays),
                 note: ''
             };
 
@@ -1302,7 +1316,7 @@
             closeModal('modal-order');
             e.target.reset();
             renderAll();
-            showToast(`Order ${newId} (${durationLabel}) berhasil disimpan!`, '🎉');
+            showToast(`Order ${newId} (${formatTanggalIndo(orderDate)}) disimpan!`, '🎉');
         }
 
         function extendOrder(orderId) {
@@ -1572,9 +1586,10 @@
             const acc = state.accounts.find(a => a.id === ord.accountId);
             const storeName = state.settings.storeName || 'Mitcha Store';
             const durText = getDurationLabel(ord);
+            const orderDateText = formatTanggalIndo(ord.orderDate);
 
             document.getElementById('rc-id').textContent = ord.id;
-            document.getElementById('rc-date').textContent = formatTanggalIndo(ord.orderDate);
+            document.getElementById('rc-date').textContent = orderDateText;
             document.getElementById('rc-buyer').textContent = ord.buyer;
             document.getElementById('rc-wa').textContent = ord.wa;
             document.getElementById('rc-product').textContent = ord.productName;
@@ -1593,6 +1608,7 @@
                     .replace(/\{nama\}/g, ord.buyer)
                     .replace(/\{toko\}/g, storeName)
                     .replace(/\{produk\}/g, ord.productName)
+                    .replace(/\{tanggal\}/g, orderDateText)
                     .replace(/\{durasi\}/g, durText)
                     .replace(/\{email\}/g, acc ? acc.email : '-')
                     .replace(/\{password\}/g, acc ? acc.password : '-')
@@ -1629,6 +1645,7 @@
             const txt = [
                 `🍓 *${(state.settings.storeName || 'MITCHA STORE').toUpperCase()}* 🍵`,
                 `No: ${ord.id}`,
+                `Tanggal Order: ${formatTanggalIndo(ord.orderDate)}`,
                 `Pembeli: ${ord.buyer}`,
                 `Produk: ${ord.productName} (${getDurationLabel(ord)})`,
                 `Aktif s/d: ${formatTanggalIndo(ord.expiryDate)}`,
