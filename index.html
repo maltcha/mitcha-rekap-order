@@ -707,13 +707,15 @@
                 </div>
                 <div class="grid grid-cols-2 gap-3">
                     <div>
-                        <label class="text-xs font-bold text-ink block mb-1">Durasi (Bulan)</label>
-                        <select id="ord-duration" class="w-full px-3.5 py-2.5 rounded-2xl bg-bgMain border border-cardBorder text-sm outline-none focus:border-primaryDark">
-                            <option value="1">1 Bulan (30 hr)</option>
-                            <option value="2">2 Bulan (60 hr)</option>
-                            <option value="3">3 Bulan (90 hr)</option>
-                            <option value="12">1 Tahun (365 hr)</option>
-                        </select>
+                        <label class="text-xs font-bold text-ink block mb-1">Durasi</label>
+                        <div class="flex gap-1.5">
+                            <input type="number" id="ord-duration-val" value="1" min="1" required placeholder="Angka" class="w-16 px-2.5 py-2.5 rounded-2xl bg-bgMain border border-cardBorder text-sm font-bold text-center outline-none focus:border-primaryDark">
+                            <select id="ord-duration-unit" class="flex-1 px-2.5 py-2.5 rounded-2xl bg-bgMain border border-cardBorder text-sm outline-none focus:border-primaryDark">
+                                <option value="hari">Hari</option>
+                                <option value="bulan" selected>Bulan</option>
+                                <option value="tahun">Tahun</option>
+                            </select>
+                        </div>
                     </div>
                     <div>
                         <label class="text-xs font-bold text-ink block mb-1">Harga (Rp)</label>
@@ -866,7 +868,7 @@
     </div>
 
     <script>
-        // ==================== HELPER TANGGAL ====================
+        // ==================== HELPER TANGGAL & DURASI ====================
         function addDaysISO(baseDateStr, days) {
             const d = baseDateStr ? new Date(baseDateStr) : new Date();
             d.setDate(d.getDate() + days);
@@ -892,6 +894,10 @@
         function formatRp(num) {
             return 'Rp' + Number(num || 0).toLocaleString('id-ID');
         }
+        function getDurationLabel(ord) {
+            if (ord.durationLabel) return ord.durationLabel;
+            return `${ord.durationMonths || 1} Bulan`;
+        }
 
         // ==================== SEED DATA REALISTIS ====================
         function createSeedData() {
@@ -916,12 +922,12 @@
                     { id: 'acc-4', name: 'YouTube Premium', email: 'mitcha.yt02@gmail.com', password: 'YtCreamy99!', totalSlots: 5, usedSlots: 5, notes: 'PENUH — jangan dialokasikan dulu' }
                 ],
                 orders: [
-                    { id: 'MS-101', buyer: 'Nadia Putri', wa: '081234561122', productName: 'Netflix Premium 4K (Sharing)', accountId: 'acc-1', durationMonths: 1, price: 35000, payment: 'QRIS', status: 'Aktif', orderDate: todayISO(-28), expiryDate: todayISO(2), note: '' },
-                    { id: 'MS-102', buyer: 'Dinda Maharani', wa: '085712349900', productName: 'Spotify Family (Plan)', accountId: 'acc-2', durationMonths: 1, price: 20000, payment: 'DANA', status: 'Aktif', orderDate: todayISO(-29), expiryDate: todayISO(1), note: '' },
-                    { id: 'MS-103', buyer: 'Bima Saputra', wa: '081388776655', productName: 'Canva Pro Team', accountId: 'acc-3', durationMonths: 3, price: 45000, payment: 'GoPay', status: 'Aktif', orderDate: todayISO(-10), expiryDate: todayISO(80), note: '' },
-                    { id: 'MS-104', buyer: 'Salsa Aulia', wa: '082144556677', productName: 'Netflix Premium 4K (Sharing)', accountId: 'acc-1', durationMonths: 1, price: 35000, payment: 'QRIS', status: 'Aktif', orderDate: todayISO(-5), expiryDate: todayISO(25), note: '' },
-                    { id: 'MS-105', buyer: 'Rafi Pratama', wa: '081299008811', productName: 'YouTube Premium + Music', accountId: 'acc-4', durationMonths: 1, price: 18000, payment: 'Transfer Bank', status: 'Klaim Garansi', orderDate: todayISO(-12), expiryDate: todayISO(18), note: 'Minta invite ulang karena verifikasi family.' },
-                    { id: 'MS-106', buyer: 'Keisha Laras', wa: '085644332211', productName: 'Spotify Family (Plan)', accountId: 'acc-2', durationMonths: 1, price: 20000, payment: 'QRIS', status: 'Expired', orderDate: todayISO(-35), expiryDate: todayISO(-5), note: '' }
+                    { id: 'MS-101', buyer: 'Nadia Putri', wa: '081234561122', productName: 'Netflix Premium 4K (Sharing)', accountId: 'acc-1', durationMonths: 1, durationLabel: '1 Bulan', price: 35000, payment: 'QRIS', status: 'Aktif', orderDate: todayISO(-28), expiryDate: todayISO(2), note: '' },
+                    { id: 'MS-102', buyer: 'Dinda Maharani', wa: '085712349900', productName: 'Spotify Family (Plan)', accountId: 'acc-2', durationMonths: 1, durationLabel: '1 Bulan', price: 20000, payment: 'DANA', status: 'Aktif', orderDate: todayISO(-29), expiryDate: todayISO(1), note: '' },
+                    { id: 'MS-103', buyer: 'Bima Saputra', wa: '081388776655', productName: 'Canva Pro Team', accountId: 'acc-3', durationMonths: 3, durationLabel: '3 Bulan', price: 45000, payment: 'GoPay', status: 'Aktif', orderDate: todayISO(-10), expiryDate: todayISO(80), note: '' },
+                    { id: 'MS-104', buyer: 'Salsa Aulia', wa: '082144556677', productName: 'Netflix Premium 4K (Sharing)', accountId: 'acc-1', durationMonths: 1, durationLabel: '1 Bulan', price: 35000, payment: 'QRIS', status: 'Aktif', orderDate: todayISO(-5), expiryDate: todayISO(25), note: '' },
+                    { id: 'MS-105', buyer: 'Rafi Pratama', wa: '081299008811', productName: 'YouTube Premium + Music', accountId: 'acc-4', durationMonths: 1, durationLabel: '1 Bulan', price: 18000, payment: 'Transfer Bank', status: 'Klaim Garansi', orderDate: todayISO(-12), expiryDate: todayISO(18), note: 'Minta invite ulang karena verifikasi family.' },
+                    { id: 'MS-106', buyer: 'Keisha Laras', wa: '085644332211', productName: 'Spotify Family (Plan)', accountId: 'acc-2', durationMonths: 1, durationLabel: '1 Bulan', price: 20000, payment: 'QRIS', status: 'Expired', orderDate: todayISO(-35), expiryDate: todayISO(-5), note: '' }
                 ]
             };
         }
@@ -1189,7 +1195,7 @@
                                         ${o.status === 'Aktif' && diff >= 0 && diff <= 3 ? `Segera Expired (H-${diff})` : o.status}
                                     </span>
                                 </div>
-                                <p class="text-xs font-semibold text-ink mt-1">${o.productName} <span class="text-inkMuted">• ${o.durationMonths} Bulan</span></p>
+                                <p class="text-xs font-semibold text-ink mt-1">${o.productName} <span class="text-inkMuted">• ${getDurationLabel(o)}</span></p>
                                 <p class="text-[11px] text-inkMuted mt-0.5">WA: ${o.wa} • Akun: ${acc ? acc.email : '-'} • s/d <strong>${formatTanggalIndo(o.expiryDate)}</strong></p>
                                 ${o.note ? `<p class="text-[11px] text-amber-700 bg-amber-50/80 px-2.5 py-1 rounded-xl mt-1.5 inline-block">📝 ${o.note}</p>` : ''}
                             </div>
@@ -1228,6 +1234,9 @@
             const avail = state.accounts.filter(a => a.usedSlots < a.totalSlots);
             aSel.innerHTML = `<option value="">-- Tidak potong slot / Akun sendiri --</option>` + avail.map(a => `<option value="${a.id}">${a.name} (${a.email}) • Sisa ${a.totalSlots - a.usedSlots} slot</option>`).join('');
 
+            document.getElementById('ord-duration-val').value = 1;
+            document.getElementById('ord-duration-unit').value = 'bulan';
+
             openModal('modal-order');
         }
 
@@ -1243,10 +1252,19 @@
             const wa = document.getElementById('ord-wa').value.trim();
             const catId = document.getElementById('ord-product').value;
             const accountId = document.getElementById('ord-account').value;
-            const durationMonths = Number(document.getElementById('ord-duration').value) || 1;
+            const durVal = Math.max(1, parseInt(document.getElementById('ord-duration-val').value) || 1);
+            const durUnit = document.getElementById('ord-duration-unit').value;
             const price = Number(document.getElementById('ord-price').value) || 0;
             const payment = document.getElementById('ord-payment').value;
             const status = document.getElementById('ord-status').value;
+
+            // Hitung total hari otomatis
+            let totalDays = durVal;
+            if (durUnit === 'bulan') totalDays = durVal * 30;
+            if (durUnit === 'tahun') totalDays = durVal * 365;
+
+            const unitCap = durUnit.charAt(0).toUpperCase() + durUnit.slice(1);
+            const durationLabel = `${durVal} ${unitCap}`;
 
             const cat = state.catalog.find(c => c.id === catId);
             const productName = cat ? cat.name : 'Produk Digital';
@@ -1266,12 +1284,14 @@
                 wa,
                 productName,
                 accountId,
-                durationMonths,
+                durationMonths: durUnit === 'bulan' ? durVal : (durUnit === 'tahun' ? durVal * 12 : 0),
+                durationLabel,
+                durationDays: totalDays,
                 price,
                 payment,
                 status,
                 orderDate: todayISO(0),
-                expiryDate: todayISO(durationMonths * 30),
+                expiryDate: todayISO(totalDays),
                 note: ''
             };
 
@@ -1280,7 +1300,7 @@
             closeModal('modal-order');
             e.target.reset();
             renderAll();
-            showToast(`Order ${newId} disimpan & slot terpotong otomatis!`, '🎉');
+            showToast(`Order ${newId} (${durationLabel}) disimpan & slot terpotong otomatis!`, '🎉');
         }
 
         function extendOrder(orderId) {
@@ -1288,7 +1308,8 @@
             if (!ord) return;
             const baseDate = diffDaysFromToday(ord.expiryDate) > 0 ? ord.expiryDate : todayISO(0);
             ord.expiryDate = addDaysISO(baseDate, 30);
-            ord.durationMonths += 1;
+            ord.durationMonths = (ord.durationMonths || 0) + 1;
+            ord.durationLabel = ord.durationLabel ? `${ord.durationLabel} + 1 Bulan` : `${ord.durationMonths} Bulan`;
             ord.status = 'Aktif';
             const cat = state.catalog.find(c => c.name === ord.productName);
             ord.price += cat ? cat.price : 20000;
@@ -1581,6 +1602,7 @@
 
             const acc = state.accounts.find(a => a.id === ord.accountId);
             const storeName = state.settings.storeName || 'Mitcha Store';
+            const durText = getDurationLabel(ord);
 
             // Isi Struk Digital
             document.getElementById('rc-id').textContent = ord.id;
@@ -1588,7 +1610,7 @@
             document.getElementById('rc-buyer').textContent = ord.buyer;
             document.getElementById('rc-wa').textContent = ord.wa;
             document.getElementById('rc-product').textContent = ord.productName;
-            document.getElementById('rc-duration').textContent = `${ord.durationMonths} Bulan`;
+            document.getElementById('rc-duration').textContent = durText;
             document.getElementById('rc-expiry').textContent = formatTanggalIndo(ord.expiryDate);
             document.getElementById('rc-payment').textContent = ord.payment;
             document.getElementById('rc-total').textContent = formatRp(ord.price);
@@ -1605,7 +1627,7 @@
                     .replace(/\{nama\}/g, ord.buyer)
                     .replace(/\{toko\}/g, storeName)
                     .replace(/\{produk\}/g, ord.productName)
-                    .replace(/\{durasi\}/g, `${ord.durationMonths} Bulan`)
+                    .replace(/\{durasi\}/g, durText)
                     .replace(/\{email\}/g, acc ? acc.email : '-')
                     .replace(/\{password\}/g, acc ? acc.password : '-')
                     .replace(/\{expired\}/g, formatTanggalIndo(ord.expiryDate))
@@ -1642,7 +1664,7 @@
                 `🍓 *${(state.settings.storeName || 'MITCHA STORE').toUpperCase()}* 🍵`,
                 `No: ${ord.id}`,
                 `Pembeli: ${ord.buyer}`,
-                `Produk: ${ord.productName} (${ord.durationMonths} Bulan)`,
+                `Produk: ${ord.productName} (${getDurationLabel(ord)})`,
                 `Aktif s/d: ${formatTanggalIndo(ord.expiryDate)}`,
                 `Bayar: ${ord.payment} • Total: *${formatRp(ord.price)}*`,
                 `Terima kasih sudah belanja! 🌸`
@@ -1744,4 +1766,3 @@
     </script>
 </body>
 </html>
-```
