@@ -3,13 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Mitcha Store - Order Baru</title>
+    <title>Mitcha Store - Admin Dashboard Mitcha</title>
     <!-- Tailwind CSS via CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Google Fonts: Quicksand & Plus Jakarta Sans -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Quicksand:wght@600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
     <!-- Lucide Icons -->
     <script src="https://unpkg.com/lucide@latest"></script>
 
@@ -22,17 +22,21 @@
                         cute: ['"Quicksand"', '"Plus Jakarta Sans"', 'sans-serif'],
                     },
                     colors: {
-                        bgMain: '#FCF8F5',
-                        bgDot: '#F2DFE4',
-                        cardBorder: '#F6D8E0',
-                        ink: '#4A3B3C',
-                        inkMuted: '#8C7678',
-                        primary: '#F48FB1',
-                        primaryDark: '#EC407A',
-                        primarySoft: '#FDF0F4',
-                        secondary: '#A5D6A7',
-                        secondaryDark: '#55A65A',
-                        secondarySoft: '#EEF7EE',
+                        bgMain: 'var(--bg-main)',
+                        card: 'var(--bg-card)',
+                        cardBorder: 'var(--border-card)',
+                        ink: 'var(--text-main)',
+                        inkMuted: 'var(--text-muted)',
+                        primary: 'var(--primary)',
+                        primaryDark: 'var(--primary-dark)',
+                        primarySoft: 'var(--primary-soft)',
+                        secondary: 'var(--secondary)',
+                        secondaryDark: 'var(--secondary-dark)',
+                        secondarySoft: 'var(--secondary-soft)',
+                    },
+                    boxShadow: {
+                        soft: '0 8px 30px -12px var(--shadow-color)',
+                        pill: '0 4px 14px -4px var(--shadow-color)',
                     }
                 }
             }
@@ -40,297 +44,1766 @@
     </script>
 
     <style>
+        /* Theme Variables - Default: Strawberry Matcha */
+        :root, [data-theme="strawberry-matcha"] {
+            --bg-main: #FCF8F5;
+            --bg-dot: #F2DFE4;
+            --bg-card: #FFFFFF;
+            --border-card: #F6D8E0;
+            --text-main: #4A3B3C;
+            --text-muted: #8C7678;
+            --primary: #F48FB1;
+            --primary-dark: #EC407A;
+            --primary-soft: #FDF0F4;
+            --secondary: #A5D6A7;
+            --secondary-dark: #55A65A;
+            --secondary-soft: #EEF7EE;
+            --shadow-color: rgba(236, 64, 122, 0.14);
+        }
+
+        [data-theme="taro-milk"] {
+            --bg-main: #F8F5FC;
+            --bg-dot: #E6DCF2;
+            --bg-card: #FFFFFF;
+            --border-card: #E2D4F5;
+            --text-main: #3E334D;
+            --text-muted: #7F7291;
+            --primary: #B39DDB;
+            --primary-dark: #7E57C2;
+            --primary-soft: #F3EFFA;
+            --secondary: #80CBC4;
+            --secondary-dark: #26A69A;
+            --secondary-soft: #EBF7F5;
+            --shadow-color: rgba(126, 87, 194, 0.14);
+        }
+
+        [data-theme="honey-peach"] {
+            --bg-main: #FFF9F2;
+            --bg-dot: #F5E1CE;
+            --bg-card: #FFFFFF;
+            --border-card: #FCE0C7;
+            --text-main: #4F3A2D;
+            --text-muted: #8F7564;
+            --primary: #FFAB91;
+            --primary-dark: #F4511E;
+            --primary-soft: #FFF1EB;
+            --secondary: #FFE082;
+            --secondary-dark: #F9A825;
+            --secondary-soft: #FFF8E1;
+            --shadow-color: rgba(244, 81, 30, 0.12);
+        }
+
+        [data-theme="vanilla-latte"] {
+            --bg-main: #FAF6F0;
+            --bg-dot: #E8DEC8;
+            --bg-card: #FFFFFF;
+            --border-card: #EADCC8;
+            --text-main: #463A30;
+            --text-muted: #87786B;
+            --primary: #D4A373;
+            --primary-dark: #A67346;
+            --primary-soft: #F7F1E8;
+            --secondary: #A3B18A;
+            --secondary-dark: #588157;
+            --secondary-soft: #F0F3EC;
+            --shadow-color: rgba(166, 115, 70, 0.14);
+        }
+
         body {
-            background-color: #FCF8F5;
-            background-image: radial-gradient(#F2DFE4 1.3px, transparent 1.3px);
-            background-size: 20px 20px;
-            color: #4A3B3C;
+            background-color: var(--bg-main);
+            background-image: radial-gradient(var(--bg-dot) 1.2px, transparent 1.2px);
+            background-size: 22px 22px;
+            color: var(--text-main);
             -webkit-tap-highlight-color: transparent;
+            transition: background-color 0.3s ease, color 0.3s ease;
         }
-        input[type="number"]::-webkit-inner-spin-button,
-        input[type="number"]::-webkit-outer-spin-button {
-            -webkit-appearance: none;
-            margin: 0;
+
+        /* Custom scrollbar */
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: var(--border-card); border-radius: 99px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--primary); }
+
+        /* Smooth view transition */
+        @keyframes floatIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
         }
-        input[type="number"] {
-            -moz-appearance: textfield;
+        .animate-float-in {
+            animation: floatIn 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        /* Watermark diagonal untuk Struk Digital */
+        .receipt-watermark-wrap {
+            position: relative;
+            overflow: hidden;
+        }
+        .receipt-watermark-layer {
+            position: absolute;
+            inset: -45%;
+            width: 190%;
+            height: 190%;
+            display: flex;
+            flex-wrap: wrap;
+            align-content: center;
+            justify-content: center;
+            gap: 32px 38px;
+            transform: rotate(-22deg);
+            pointer-events: none;
+            user-select: none;
+            z-index: 1;
+            opacity: 0.12;
+        }
+        .receipt-wm-text {
+            font-family: 'Quicksand', sans-serif;
+            font-weight: 800;
+            font-size: 16px;
+            letter-spacing: 0.12em;
+            color: var(--primary-dark);
+            white-space: nowrap;
+        }
+
+        /* Print styling khusus struk */
+        @media print {
+            body * { visibility: hidden; }
+            #printable-receipt-area, #printable-receipt-area * { visibility: visible; }
+            #printable-receipt-area {
+                position: fixed;
+                left: 50%;
+                top: 20px;
+                transform: translateX(-50%);
+                width: 360px;
+                box-shadow: none !important;
+                border: 2px dashed var(--primary) !important;
+            }
         }
     </style>
 </head>
-<body class="font-sans antialiased min-h-screen flex items-center justify-center p-4">
+<body class="font-sans antialiased min-h-screen" data-theme="strawberry-matcha">
 
-    <!-- Toast Notifikasi -->
-    <div id="toast" class="fixed top-5 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-full bg-ink text-white text-xs font-bold shadow-lg opacity-0 pointer-events-none transition-opacity duration-300 flex items-center gap-2"></div>
+    <!-- Toast Container -->
+    <div id="toast-container" class="fixed top-5 left-1/2 -translate-x-1/2 z-[120] flex flex-col gap-2 items-center pointer-events-none w-[90vw] max-w-sm"></div>
 
-    <div class="w-full max-w-[400px] space-y-4">
-        <!-- Header Card -->
-        <header class="bg-white rounded-3xl border border-cardBorder px-4 py-3.5 shadow-sm flex items-center justify-between">
+    <!-- Mobile Drawer Backdrop -->
+    <div id="drawer-backdrop" onclick="toggleDrawer(false)" class="fixed inset-0 bg-[#4A3B3C]/30 backdrop-blur-[2px] z-40 hidden lg:hidden transition-opacity"></div>
+
+    <!-- ==================== SIDEBAR (DESKTOP) & DRAWER (MOBILE) ==================== -->
+    <aside id="sidebar" class="fixed top-0 left-0 bottom-0 w-72 bg-card/95 backdrop-blur-md border-r border-cardBorder z-50 transform -translate-x-full lg:translate-x-0 transition-transform duration-300 ease-out flex flex-col shadow-soft">
+        <!-- Brand Logo -->
+        <div class="p-5 border-b border-cardBorder flex items-center justify-between">
             <div class="flex items-center gap-3">
-                <button type="button" onclick="showToast('Kembali ke beranda', '←')" class="p-1.5 rounded-xl text-ink hover:bg-primarySoft transition-colors">
-                    <i data-lucide="arrow-left" class="w-5 h-5"></i>
-                </button>
+                <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-primarySoft via-white to-secondarySoft border border-cardBorder flex items-center justify-center text-2xl shadow-sm">
+                    🍓
+                </div>
                 <div>
-                    <p class="text-[11px] font-semibold text-inkMuted leading-tight">Mitcha Store 🍓🍵</p>
-                    <h1 class="font-cute font-bold text-lg text-ink leading-tight">Order Baru</h1>
+                    <h2 class="font-cute font-bold text-lg text-ink leading-tight store-name-display">Mitcha Store</h2>
+                    <p class="text-[11px] font-semibold text-secondaryDark flex items-center gap-1">
+                        <span class="w-1.5 h-1.5 rounded-full bg-secondaryDark inline-block"></span>
+                        matcha &amp; berry admin
+                    </p>
                 </div>
             </div>
-            <button type="button" onclick="resetForm()" title="Reset Form" class="p-1.5 rounded-xl text-inkMuted hover:bg-primarySoft hover:text-primaryDark transition-colors">
+            <button onclick="toggleDrawer(false)" class="lg:hidden p-2 rounded-xl text-inkMuted hover:bg-primarySoft hover:text-primaryDark transition-colors">
                 <i data-lucide="x" class="w-5 h-5"></i>
             </button>
+        </div>
+
+        <!-- Menu Navigasi -->
+        <nav class="flex-1 overflow-y-auto px-3.5 py-4 space-y-1.5">
+            <p class="px-3 text-[10px] font-extrabold uppercase tracking-widest text-inkMuted/70 mb-2">Menu Utama</p>
+            
+            <button onclick="navigate('dashboard')" data-nav="dashboard" class="nav-btn w-full flex items-center justify-between px-3.5 py-3 rounded-2xl text-sm font-bold transition-all">
+                <span class="flex items-center gap-3">
+                    <i data-lucide="layout-dashboard" class="w-4 h-4"></i>
+                    Ringkasan
+                </span>
+            </button>
+
+            <button onclick="navigate('orders')" data-nav="orders" class="nav-btn w-full flex items-center justify-between px-3.5 py-3 rounded-2xl text-sm font-bold transition-all">
+                <span class="flex items-center gap-3">
+                    <i data-lucide="shopping-bag" class="w-4 h-4"></i>
+                    Data Order
+                </span>
+                <span id="nav-badge-expiring" class="px-2 py-0.5 rounded-full text-[11px] font-extrabold bg-primarySoft text-primaryDark border border-cardBorder">0</span>
+            </button>
+
+            <button onclick="navigate('accounts')" data-nav="accounts" class="nav-btn w-full flex items-center justify-between px-3.5 py-3 rounded-2xl text-sm font-bold transition-all">
+                <span class="flex items-center gap-3">
+                    <i data-lucide="key-round" class="w-4 h-4"></i>
+                    Akun &amp; FH
+                </span>
+                <span id="nav-badge-slots" class="px-2 py-0.5 rounded-full text-[11px] font-extrabold bg-secondarySoft text-secondaryDark">0</span>
+            </button>
+
+            <button onclick="navigate('catalog')" data-nav="catalog" class="nav-btn w-full flex items-center justify-between px-3.5 py-3 rounded-2xl text-sm font-bold transition-all">
+                <span class="flex items-center gap-3">
+                    <i data-lucide="sparkles" class="w-4 h-4"></i>
+                    Katalog Produk
+                </span>
+            </button>
+
+            <p class="px-3 pt-4 text-[10px] font-extrabold uppercase tracking-widest text-inkMuted/70 mb-2">Layanan &amp; Sistem</p>
+
+            <button onclick="navigate('receipt')" data-nav="receipt" class="nav-btn w-full flex items-center justify-between px-3.5 py-3 rounded-2xl text-sm font-bold transition-all">
+                <span class="flex items-center gap-3">
+                    <i data-lucide="receipt" class="w-4 h-4"></i>
+                    WA &amp; Struk Digital
+                </span>
+            </button>
+
+            <button onclick="navigate('settings')" data-nav="settings" class="nav-btn w-full flex items-center justify-between px-3.5 py-3 rounded-2xl text-sm font-bold transition-all">
+                <span class="flex items-center gap-3">
+                    <i data-lucide="palette" class="w-4 h-4"></i>
+                    Pengaturan &amp; Tema
+                </span>
+            </button>
+        </nav>
+
+        <!-- Sidebar Mini Theme Switcher -->
+        <div class="p-4 border-t border-cardBorder space-y-2.5">
+            <p class="text-[11px] font-bold text-inkMuted text-center">Pilih Nuansa Toko</p>
+            <div class="flex items-center justify-center gap-2.5">
+                <button onclick="setTheme('strawberry-matcha')" title="Strawberry Matcha" class="theme-dot w-7 h-7 rounded-full border-2 border-white shadow-sm transition-transform hover:scale-110" style="background: linear-gradient(135deg, #F48FB1 50%, #A5D6A7 50%);"></button>
+                <button onclick="setTheme('taro-milk')" title="Taro Milk" class="theme-dot w-7 h-7 rounded-full border-2 border-white shadow-sm transition-transform hover:scale-110" style="background: linear-gradient(135deg, #B39DDB 50%, #80CBC4 50%);"></button>
+                <button onclick="setTheme('honey-peach')" title="Honey Peach" class="theme-dot w-7 h-7 rounded-full border-2 border-white shadow-sm transition-transform hover:scale-110" style="background: linear-gradient(135deg, #FFAB91 50%, #FFE082 50%);"></button>
+                <button onclick="setTheme('vanilla-latte')" title="Vanilla Latte" class="theme-dot w-7 h-7 rounded-full border-2 border-white shadow-sm transition-transform hover:scale-110" style="background: linear-gradient(135deg, #D4A373 50%, #A3B18A 50%);"></button>
+            </div>
+        </div>
+    </aside>
+
+    <!-- ==================== MAIN LAYOUT ==================== -->
+    <div class="lg:pl-72 min-h-screen flex flex-col">
+
+        <!-- Sticky Top Header -->
+        <header class="sticky top-0 z-30 bg-bgMain/85 backdrop-blur-md border-b border-cardBorder/80">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between gap-3">
+                <div class="flex items-center gap-3 min-w-0">
+                    <button onclick="toggleDrawer(true)" class="lg:hidden p-2.5 rounded-2xl bg-card border border-cardBorder text-ink shadow-xs">
+                        <i data-lucide="menu" class="w-5 h-5"></i>
+                    </button>
+                    <div class="truncate">
+                        <h1 id="header-greeting" class="font-cute font-bold text-base sm:text-lg text-ink truncate">Hai, Admin Mitcha! 🍓🍵</h1>
+                        <div class="flex items-center gap-2 text-[11px] font-semibold text-inkMuted">
+                            <span id="live-clock" class="tabular-nums">Sabtu, 18:02</span>
+                            <span>•</span>
+                            <span id="active-theme-label" class="text-primaryDark font-bold">Strawberry Matcha</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-2 shrink-0">
+                    <button onclick="openOrderModal()" class="px-4 py-2.5 rounded-full bg-primaryDark hover:opacity-95 text-white text-xs sm:text-sm font-bold flex items-center gap-1.5 shadow-pill transition-all active:scale-95">
+                        <i data-lucide="plus" class="w-4 h-4"></i>
+                        <span class="hidden sm:inline">Order Baru</span>
+                        <span class="sm:hidden">Order</span>
+                    </button>
+                </div>
+            </div>
         </header>
 
-        <!-- Main Form Card -->
-        <main class="bg-white rounded-[28px] border border-cardBorder p-5 shadow-sm">
-            <form id="order-form" onsubmit="handleSaveOrder(event)" class="space-y-4">
+        <!-- Main Content Container -->
+        <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-5 pb-28 lg:pb-10 space-y-5">
 
-                <!-- Pilih Akun FH -->
-                <div>
-                    <label for="fh-select" class="text-xs font-bold text-ink block mb-1.5">Pilih Akun FH</label>
-                    <div class="relative">
-                        <select id="fh-select" onchange="onSelectFH()" class="w-full appearance-none pl-4 pr-10 py-3 rounded-2xl bg-[#FCF8F5] border border-cardBorder text-sm font-semibold text-ink outline-none focus:border-primaryDark transition-colors">
-                            <!-- Diisi via JavaScript -->
-                        </select>
-                        <i data-lucide="chevron-down" class="w-4 h-4 text-inkMuted absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+            <!-- ==================== VIEW: RINGKASAN DASHBOARD ==================== -->
+            <section id="view-dashboard" class="view-section space-y-5 animate-float-in">
+                <!-- Cute Welcome Banner -->
+                <div class="rounded-3xl bg-gradient-to-r from-primarySoft via-card to-secondarySoft border border-cardBorder p-5 sm:p-6 shadow-soft flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div class="space-y-1">
+                        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-card border border-cardBorder text-[11px] font-bold text-primaryDark">
+                            <span>✨</span> Ringkasan Hari Ini
+                        </span>
+                        <h2 class="font-cute font-bold text-xl sm:text-2xl text-ink pt-1">
+                            Kelola <span class="store-name-display text-primaryDark">Mitcha Store</span> makin manis &amp; rapi!
+                        </h2>
+                        <p class="text-xs sm:text-sm text-inkMuted">Data FH yang sudah dicatat otomatis tersinkron ke form Order Baru &amp; potong slot otomatis.</p>
+                    </div>
+                    <div class="flex gap-2 shrink-0">
+                        <button onclick="openOrderModal()" class="px-4 py-2.5 rounded-2xl bg-secondaryDark text-white text-xs font-bold shadow-sm hover:opacity-95 flex items-center gap-1.5">
+                            <i data-lucide="plus-circle" class="w-4 h-4"></i> Catat Order
+                        </button>
+                        <button onclick="navigate('accounts')" class="px-4 py-2.5 rounded-2xl bg-card border border-cardBorder text-ink text-xs font-bold hover:bg-primarySoft transition-colors">
+                            Cek Slot FH
+                        </button>
                     </div>
                 </div>
 
-                <!-- Auto-fill Info Strip dari FH -->
-                <div id="fh-autofill-strip" class="px-3.5 py-2.5 rounded-2xl bg-secondarySoft border border-secondary/60 text-xs text-[#2E6B33] font-semibold leading-relaxed flex items-start gap-2">
-                    <span class="shrink-0 mt-0.5">✨</span>
-                    <span id="fh-autofill-text">Pilih akun FH di atas agar email, sisa slot, dan modal terisi otomatis.</span>
-                </div>
-
-                <!-- Nama Pembeli -->
-                <div>
-                    <label for="buyer-name" class="text-xs font-bold text-ink block mb-1.5">Nama Pembeli</label>
-                    <input type="text" id="buyer-name" required value="Nadia Putri" placeholder="Masukkan nama pembeli" class="w-full px-4 py-3 rounded-2xl bg-[#FCF8F5] border border-cardBorder text-sm font-medium text-ink outline-none focus:border-primaryDark transition-colors">
-                </div>
-
-                <!-- No. WhatsApp -->
-                <div>
-                    <label for="buyer-wa" class="text-xs font-bold text-ink block mb-1.5">No. WhatsApp</label>
-                    <div class="relative">
-                        <i data-lucide="message-circle" class="w-4 h-4 text-secondaryDark absolute left-3.5 top-1/2 -translate-y-1/2"></i>
-                        <input type="tel" id="buyer-wa" required value="081234561122" placeholder="0812xxxxxxxx" class="w-full pl-10 pr-4 py-3 rounded-2xl bg-[#FCF8F5] border border-cardBorder text-sm font-medium text-ink outline-none focus:border-primaryDark transition-colors">
-                    </div>
-                </div>
-
-                <!-- Durasi (Stepper Angka + Satuan) -->
-                <div>
-                    <label class="text-xs font-bold text-ink block mb-1.5">Durasi</label>
-                    <div class="grid grid-cols-2 gap-3">
-                        <div class="flex items-center justify-between px-2 py-2 rounded-2xl bg-[#FCF8F5] border border-cardBorder">
-                            <input type="number" id="dur-val" value="1" min="1" required class="w-12 bg-transparent text-sm font-bold text-ink text-center outline-none">
-                            <div class="flex items-center gap-1.5">
-                                <button type="button" onclick="adjustDuration(-1)" class="w-7 h-7 rounded-full bg-primarySoft text-primaryDark font-bold flex items-center justify-center hover:bg-primary hover:text-white transition-colors">−</button>
-                                <button type="button" onclick="adjustDuration(1)" class="w-7 h-7 rounded-full bg-primarySoft text-primaryDark font-bold flex items-center justify-center hover:bg-primary hover:text-white transition-colors">+</button>
+                <!-- 4 Statistik Lucu -->
+                <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+                    <div class="bg-card rounded-3xl border border-cardBorder p-4 sm:p-5 shadow-soft space-y-2.5">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-bold text-inkMuted">Omzet &amp; Laba</span>
+                            <div class="w-9 h-9 rounded-2xl bg-primarySoft text-primaryDark flex items-center justify-center">
+                                <i data-lucide="wallet" class="w-4 h-4"></i>
                             </div>
                         </div>
-                        <div class="relative">
-                            <select id="dur-unit" class="w-full appearance-none pl-4 pr-9 py-3 rounded-2xl bg-[#FCF8F5] border border-cardBorder text-sm font-semibold text-ink outline-none focus:border-primaryDark transition-colors">
-                                <option value="hari">Hari</option>
-                                <option value="bulan" selected>Bulan</option>
-                                <option value="tahun">Tahun</option>
-                            </select>
-                            <i data-lucide="chevron-down" class="w-4 h-4 text-inkMuted absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+                        <p id="stat-omzet" class="font-cute font-bold text-lg sm:text-2xl text-ink">Rp0</p>
+                        <p id="stat-omzet-sub" class="text-[11px] font-semibold text-secondaryDark">Laba Rp0 • 0 order</p>
+                    </div>
+
+                    <div onclick="navigate('orders')" class="cursor-pointer bg-card rounded-3xl border border-cardBorder p-4 sm:p-5 shadow-soft space-y-2.5 hover:border-primary transition-colors">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-bold text-inkMuted">Order Aktif</span>
+                            <div class="w-9 h-9 rounded-2xl bg-secondarySoft text-secondaryDark flex items-center justify-center">
+                                <i data-lucide="shopping-bag" class="w-4 h-4"></i>
+                            </div>
+                        </div>
+                        <p id="stat-active-orders" class="font-cute font-bold text-lg sm:text-2xl text-ink">0</p>
+                        <p class="text-[11px] font-semibold text-inkMuted">Sedang berjalan</p>
+                    </div>
+
+                    <div onclick="navigate('accounts')" class="cursor-pointer bg-card rounded-3xl border border-cardBorder p-4 sm:p-5 shadow-soft space-y-2.5 hover:border-secondary transition-colors">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-bold text-inkMuted">Slot Tersedia</span>
+                            <div class="w-9 h-9 rounded-2xl bg-secondarySoft text-secondaryDark flex items-center justify-center">
+                                <i data-lucide="key-round" class="w-4 h-4"></i>
+                            </div>
+                        </div>
+                        <p id="stat-available-slots" class="font-cute font-bold text-lg sm:text-2xl text-ink">0</p>
+                        <p id="stat-slots-sub" class="text-[11px] font-semibold text-inkMuted">dari 0 akun FH</p>
+                    </div>
+
+                    <div onclick="setOrderFilter('expiring'); navigate('orders');" class="cursor-pointer bg-card rounded-3xl border border-cardBorder p-4 sm:p-5 shadow-soft space-y-2.5 hover:border-primaryDark transition-colors">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-bold text-inkMuted">Segera Expired</span>
+                            <div class="w-9 h-9 rounded-2xl bg-primarySoft text-primaryDark flex items-center justify-center">
+                                <i data-lucide="bell-ring" class="w-4 h-4"></i>
+                            </div>
+                        </div>
+                        <p id="stat-expiring" class="font-cute font-bold text-lg sm:text-2xl text-primaryDark">0</p>
+                        <p class="text-[11px] font-semibold text-primaryDark">Jatuh tempo ≤ H-3</p>
+                    </div>
+                </div>
+
+                <!-- Grid 2 Kolom: Pengingat Jatuh Tempo & Order Terbaru -->
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+                    <!-- Pengingat Jatuh Tempo -->
+                    <div class="bg-card rounded-3xl border border-cardBorder p-5 shadow-soft space-y-4">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <h3 class="font-cute font-bold text-base text-ink flex items-center gap-2">
+                                    <span>⏰</span> Pengingat Jatuh Tempo (H-3)
+                                </h3>
+                                <p class="text-xs text-inkMuted">Kirim WA pengingat agar pelanggan perpanjang.</p>
+                            </div>
+                        </div>
+                        <div id="dashboard-reminders-list" class="space-y-2.5"></div>
+                    </div>
+
+                    <!-- Order Terbaru -->
+                    <div class="bg-card rounded-3xl border border-cardBorder p-5 shadow-soft space-y-4">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <h3 class="font-cute font-bold text-base text-ink flex items-center gap-2">
+                                    <span>🧾</span> Order Terbaru
+                                </h3>
+                                <p class="text-xs text-inkMuted">5 transaksi paling baru di toko.</p>
+                            </div>
+                            <button onclick="navigate('orders')" class="text-xs font-bold text-primaryDark hover:underline">Lihat semua</button>
+                        </div>
+                        <div id="dashboard-recent-orders" class="space-y-2.5"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ==================== VIEW: DATA ORDER & GARANSI ==================== -->
+            <section id="view-orders" class="view-section hidden space-y-4 animate-float-in">
+                <div class="bg-card rounded-3xl border border-cardBorder p-5 shadow-soft space-y-4">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                        <div>
+                            <h2 class="font-cute font-bold text-xl text-ink">Data Order &amp; Garansi</h2>
+                            <p class="text-xs text-inkMuted">Kelola perpanjangan masa aktif, klaim garansi, dan kirim struk digital.</p>
+                        </div>
+                        <button onclick="openOrderModal()" class="px-4 py-2.5 rounded-2xl bg-primaryDark text-white text-xs font-bold flex items-center justify-center gap-1.5 shadow-pill">
+                            <i data-lucide="plus" class="w-4 h-4"></i> Order Baru
+                        </button>
+                    </div>
+
+                    <!-- Search & Filter Pills -->
+                    <div class="flex flex-col sm:flex-row gap-3">
+                        <div class="relative flex-1">
+                            <i data-lucide="search" class="w-4 h-4 text-inkMuted absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+                            <input type="text" id="order-search" oninput="renderOrders()" placeholder="Cari nama pembeli, produk, atau No. WA..." class="w-full pl-10 pr-4 py-2.5 rounded-2xl bg-bgMain border border-cardBorder text-xs sm:text-sm outline-none focus:border-primaryDark transition-colors">
+                        </div>
+                        <div class="flex gap-1.5 overflow-x-auto pb-1">
+                            <button onclick="setOrderFilter('all')" data-of="all" class="of-btn px-3.5 py-2 rounded-full text-xs font-bold whitespace-nowrap transition-all">Semua</button>
+                            <button onclick="setOrderFilter('Aktif')" data-of="Aktif" class="of-btn px-3.5 py-2 rounded-full text-xs font-bold whitespace-nowrap transition-all">Aktif</button>
+                            <button onclick="setOrderFilter('expiring')" data-of="expiring" class="of-btn px-3.5 py-2 rounded-full text-xs font-bold whitespace-nowrap transition-all">Segera Expired</button>
+                            <button onclick="setOrderFilter('Expired')" data-of="Expired" class="of-btn px-3.5 py-2 rounded-full text-xs font-bold whitespace-nowrap transition-all">Expired</button>
+                            <button onclick="setOrderFilter('Klaim Garansi')" data-of="Klaim Garansi" class="of-btn px-3.5 py-2 rounded-full text-xs font-bold whitespace-nowrap transition-all">Klaim Garansi</button>
+                        </div>
+                    </div>
+
+                    <div id="orders-container" class="space-y-3"></div>
+                </div>
+            </section>
+
+            <!-- ==================== VIEW: MANAJEMEN AKUN & FH ==================== -->
+            <section id="view-accounts" class="view-section hidden space-y-4 animate-float-in">
+                <div class="bg-card rounded-3xl border border-cardBorder p-5 shadow-soft flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div>
+                        <h2 class="font-cute font-bold text-xl text-ink">Manajemen Akun &amp; FH</h2>
+                        <p class="text-xs text-inkMuted">Akun FH yang ditambahkan di sini otomatis muncul dan terisi saat catat Order Baru.</p>
+                    </div>
+                    <button onclick="openAccountModal()" class="px-4 py-2.5 rounded-2xl bg-secondaryDark text-white text-xs font-bold flex items-center justify-center gap-1.5 shadow-sm">
+                        <i data-lucide="plus" class="w-4 h-4"></i> Tambah Akun FH
+                    </button>
+                </div>
+
+                <div id="accounts-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+            </section>
+
+            <!-- ==================== VIEW: KATALOG PRODUK ==================== -->
+            <section id="view-catalog" class="view-section hidden space-y-4 animate-float-in">
+                <div class="bg-card rounded-3xl border border-cardBorder p-5 shadow-soft flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div>
+                        <h2 class="font-cute font-bold text-xl text-ink">Katalog Produk Digital</h2>
+                        <p class="text-xs text-inkMuted">Daftar produk yang dijual Mitcha Store beserta harga beli, harga jual, dan durasi default.</p>
+                    </div>
+                    <button onclick="openCatalogModal()" class="px-4 py-2.5 rounded-2xl bg-primaryDark text-white text-xs font-bold flex items-center justify-center gap-1.5 shadow-pill">
+                        <i data-lucide="plus" class="w-4 h-4"></i> Tambah Produk
+                    </button>
+                </div>
+
+                <div id="catalog-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+            </section>
+
+            <!-- ==================== VIEW: WA & STRUK DIGITAL ==================== -->
+            <section id="view-receipt" class="view-section hidden space-y-4 animate-float-in">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+                    <div class="lg:col-span-6 bg-card rounded-3xl border border-cardBorder p-5 shadow-soft space-y-4">
+                        <div>
+                            <h2 class="font-cute font-bold text-xl text-ink">Generator WA &amp; Struk Digital</h2>
+                            <p class="text-xs text-inkMuted">Pilih transaksi untuk membuat pesan WhatsApp ramah &amp; struk ber-watermark.</p>
+                        </div>
+
+                        <div>
+                            <label class="text-xs font-bold text-ink block mb-1.5">Pilih Order Pelanggan</label>
+                            <select id="receipt-order-select" onchange="renderReceiptAndWA()" class="w-full px-4 py-2.5 rounded-2xl bg-bgMain border border-cardBorder text-sm font-semibold outline-none focus:border-primaryDark"></select>
+                        </div>
+
+                        <div>
+                            <label class="text-xs font-bold text-ink block mb-1.5">Jenis Pesan</label>
+                            <div class="flex gap-2">
+                                <button onclick="setWaMode('order')" id="wa-mode-order" class="flex-1 py-2 rounded-xl text-xs font-bold border transition-all">Detail Akun &amp; Order</button>
+                                <button onclick="setWaMode('reminder')" id="wa-mode-reminder" class="flex-1 py-2 rounded-xl text-xs font-bold border transition-all">Pengingat Expired</button>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="text-xs font-bold text-ink block mb-1.5">Pratinjau Pesan WhatsApp</label>
+                            <textarea id="wa-message-preview" rows="8" class="w-full p-3.5 rounded-2xl bg-secondarySoft/60 border border-cardBorder text-xs leading-relaxed text-ink outline-none focus:border-secondaryDark"></textarea>
+                        </div>
+
+                        <div class="flex flex-wrap gap-2">
+                            <button onclick="copyWaMessage()" class="flex-1 py-2.5 px-4 rounded-2xl bg-card border border-cardBorder text-ink text-xs font-bold hover:bg-primarySoft flex items-center justify-center gap-1.5">
+                                <i data-lucide="copy" class="w-4 h-4"></i> Salin Pesan
+                            </button>
+                            <button onclick="sendDirectWA()" class="flex-1 py-2.5 px-4 rounded-2xl bg-secondaryDark text-white text-xs font-bold hover:opacity-95 flex items-center justify-center gap-1.5 shadow-sm">
+                                <i data-lucide="send" class="w-4 h-4"></i> Buka WhatsApp
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-6 space-y-3">
+                        <div id="printable-receipt-area" class="receipt-watermark-wrap bg-card rounded-3xl border-2 border-dashed border-primary/60 p-6 shadow-soft">
+                            <div id="receipt-wm-layer" class="receipt-watermark-layer"></div>
+
+                            <div class="relative z-10 space-y-4">
+                                <div class="text-center border-b border-dashed border-cardBorder pb-4">
+                                    <div class="text-3xl mb-1">🍓🍵</div>
+                                    <h3 class="font-cute font-extrabold text-xl text-primaryDark tracking-wide uppercase store-name-display">MITCHA STORE</h3>
+                                    <p class="text-[11px] font-semibold text-inkMuted">Struk Pembelian Produk Digital</p>
+                                </div>
+
+                                <div class="space-y-1.5 text-xs border-b border-dashed border-cardBorder pb-4">
+                                    <div class="flex justify-between"><span class="text-inkMuted">No. Invoice</span><span id="rc-id" class="font-bold text-ink">-</span></div>
+                                    <div class="flex justify-between"><span class="text-inkMuted">Tanggal</span><span id="rc-date" class="font-semibold text-ink">-</span></div>
+                                    <div class="flex justify-between"><span class="text-inkMuted">Pembeli</span><span id="rc-buyer" class="font-bold text-ink">-</span></div>
+                                    <div class="flex justify-between"><span class="text-inkMuted">No. WA</span><span id="rc-wa" class="font-semibold text-ink">-</span></div>
+                                </div>
+
+                                <div class="space-y-1.5 text-xs border-b border-dashed border-cardBorder pb-4">
+                                    <p id="rc-product" class="font-bold text-sm text-ink">-</p>
+                                    <div class="flex justify-between"><span class="text-inkMuted">Durasi</span><span id="rc-duration" class="font-semibold text-ink">-</span></div>
+                                    <div class="flex justify-between"><span class="text-inkMuted">Aktif s/d</span><span id="rc-expiry" class="font-bold text-secondaryDark">-</span></div>
+                                    <div class="flex justify-between"><span class="text-inkMuted">Metode Bayar</span><span id="rc-payment" class="font-semibold text-ink">-</span></div>
+                                </div>
+
+                                <div class="flex items-center justify-between py-1">
+                                    <span class="font-bold text-xs text-inkMuted">TOTAL BAYAR</span>
+                                    <span id="rc-total" class="font-cute font-extrabold text-xl text-primaryDark">Rp0</span>
+                                </div>
+
+                                <div class="p-3 rounded-2xl bg-primarySoft/70 text-center text-[11px] text-ink font-semibold space-y-0.5">
+                                    <p>Terima kasih sudah jajan di <span class="store-name-display">Mitcha Store</span>! 🌸</p>
+                                    <p class="text-inkMuted font-medium">Simpan struk ini untuk klaim garansi penuh.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="flex gap-2">
+                            <button onclick="copyReceiptText()" class="flex-1 py-2.5 px-4 rounded-2xl bg-card border border-cardBorder text-ink text-xs font-bold hover:bg-primarySoft flex items-center justify-center gap-1.5">
+                                <i data-lucide="clipboard-copy" class="w-4 h-4"></i> Salin Teks Struk
+                            </button>
+                            <button onclick="window.print()" class="flex-1 py-2.5 px-4 rounded-2xl bg-primaryDark text-white text-xs font-bold hover:opacity-95 flex items-center justify-center gap-1.5 shadow-pill">
+                                <i data-lucide="printer" class="w-4 h-4"></i> Cetak / Simpan PDF
+                            </button>
                         </div>
                     </div>
                 </div>
+            </section>
 
-                <!-- Harga Beli & Harga Jual -->
-                <div class="grid grid-cols-2 gap-3">
-                    <div>
-                        <label for="buy-price" class="text-xs font-bold text-ink block mb-1.5">Harga Beli (Rp)</label>
-                        <input type="number" id="buy-price" min="0" readonly class="w-full px-4 py-3 rounded-2xl bg-[#F4F1F0] border border-[#E5DADF] text-sm font-semibold text-inkMuted outline-none cursor-not-allowed">
+            <!-- ==================== VIEW: PENGATURAN & BACKUP ==================== -->
+            <section id="view-settings" class="view-section hidden space-y-4 animate-float-in">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+                    <div class="bg-card rounded-3xl border border-cardBorder p-5 shadow-soft space-y-4">
+                        <h2 class="font-cute font-bold text-lg text-ink">Identitas Toko &amp; Tema</h2>
+                        
+                        <div>
+                            <label class="text-xs font-bold text-ink block mb-1">Nama Toko</label>
+                            <input type="text" id="set-store-name" class="w-full px-4 py-2.5 rounded-2xl bg-bgMain border border-cardBorder text-sm outline-none focus:border-primaryDark">
+                        </div>
+                        <div>
+                            <label class="text-xs font-bold text-ink block mb-1">No. WhatsApp Admin (format 62...)</label>
+                            <input type="text" id="set-admin-wa" class="w-full px-4 py-2.5 rounded-2xl bg-bgMain border border-cardBorder text-sm outline-none focus:border-primaryDark">
+                        </div>
+
+                        <div>
+                            <label class="text-xs font-bold text-ink block mb-2">Tema Warna Real-time</label>
+                            <div class="grid grid-cols-2 gap-2.5">
+                                <button onclick="setTheme('strawberry-matcha')" class="theme-card-btn p-3 rounded-2xl border-2 text-left transition-all flex items-center gap-2.5" data-tc="strawberry-matcha">
+                                    <span class="w-8 h-8 rounded-full shrink-0 border border-white shadow-xs" style="background: linear-gradient(135deg, #F48FB1 50%, #A5D6A7 50%);"></span>
+                                    <div>
+                                        <p class="text-xs font-bold text-ink">Strawberry Matcha</p>
+                                        <p class="text-[10px] text-inkMuted">Default • Pastel</p>
+                                    </div>
+                                </button>
+                                <button onclick="setTheme('taro-milk')" class="theme-card-btn p-3 rounded-2xl border-2 text-left transition-all flex items-center gap-2.5" data-tc="taro-milk">
+                                    <span class="w-8 h-8 rounded-full shrink-0 border border-white shadow-xs" style="background: linear-gradient(135deg, #B39DDB 50%, #80CBC4 50%);"></span>
+                                    <div>
+                                        <p class="text-xs font-bold text-ink">Taro Milk</p>
+                                        <p class="text-[10px] text-inkMuted">Soft Lilac</p>
+                                    </div>
+                                </button>
+                                <button onclick="setTheme('honey-peach')" class="theme-card-btn p-3 rounded-2xl border-2 text-left transition-all flex items-center gap-2.5" data-tc="honey-peach">
+                                    <span class="w-8 h-8 rounded-full shrink-0 border border-white shadow-xs" style="background: linear-gradient(135deg, #FFAB91 50%, #FFE082 50%);"></span>
+                                    <div>
+                                        <p class="text-xs font-bold text-ink">Honey Peach</p>
+                                        <p class="text-[10px] text-inkMuted">Warm Sweet</p>
+                                    </div>
+                                </button>
+                                <button onclick="setTheme('vanilla-latte')" class="theme-card-btn p-3 rounded-2xl border-2 text-left transition-all flex items-center gap-2.5" data-tc="vanilla-latte">
+                                    <span class="w-8 h-8 rounded-full shrink-0 border border-white shadow-xs" style="background: linear-gradient(135deg, #D4A373 50%, #A3B18A 50%);"></span>
+                                    <div>
+                                        <p class="text-xs font-bold text-ink">Vanilla Latte</p>
+                                        <p class="text-[10px] text-inkMuted">Warm Creamy</p>
+                                    </div>
+                                </button>
+                            </div>
+                        </div>
+
+                        <button onclick="saveSettings()" class="w-full py-3 rounded-2xl bg-primaryDark text-white text-xs font-bold shadow-pill hover:opacity-95">
+                            Simpan Pengaturan Toko
+                        </button>
                     </div>
-                    <div>
-                        <label for="sell-price" class="text-xs font-bold text-ink block mb-1.5">Harga Jual (Rp)</label>
-                        <input type="number" id="sell-price" min="0" required class="w-full px-4 py-3 rounded-2xl bg-[#FCF8F5] border border-cardBorder text-sm font-extrabold text-ink outline-none focus:border-primaryDark transition-colors">
+
+                    <div class="space-y-4">
+                        <div class="bg-card rounded-3xl border border-cardBorder p-5 shadow-soft space-y-3">
+                            <h2 class="font-cute font-bold text-lg text-ink">Template Pesan WA</h2>
+                            <p class="text-[11px] text-inkMuted">Gunakan variabel: <code>{nama}</code>, <code>{produk}</code>, <code>{durasi}</code>, <code>{expired}</code>, <code>{email}</code>, <code>{password}</code>, <code>{harga}</code>, <code>{toko}</code></p>
+                            <textarea id="set-wa-template" rows="4" class="w-full p-3 rounded-2xl bg-bgMain border border-cardBorder text-xs outline-none focus:border-primaryDark"></textarea>
+                            <button onclick="saveSettings()" class="px-4 py-2 rounded-xl bg-secondaryDark text-white text-xs font-bold">Simpan Template</button>
+                        </div>
+
+                        <div class="bg-card rounded-3xl border border-cardBorder p-5 shadow-soft space-y-3">
+                            <h2 class="font-cute font-bold text-lg text-ink">Backup &amp; Restore Data</h2>
+                            <p class="text-xs text-inkMuted">Amankan semua data order, akun FH, dan katalog ke dalam file JSON.</p>
+                            <div class="flex flex-wrap gap-2">
+                                <button onclick="exportDataJSON()" class="flex-1 py-2.5 px-4 rounded-2xl bg-secondarySoft text-secondaryDark font-bold text-xs flex items-center justify-center gap-1.5 hover:opacity-90">
+                                    <i data-lucide="download" class="w-4 h-4"></i> Export JSON
+                                </button>
+                                <label class="flex-1 py-2.5 px-4 rounded-2xl bg-primarySoft text-primaryDark font-bold text-xs flex items-center justify-center gap-1.5 cursor-pointer hover:opacity-90">
+                                    <i data-lucide="upload" class="w-4 h-4"></i> Import JSON
+                                    <input type="file" accept=".json" onchange="importDataJSON(event)" class="hidden">
+                                </label>
+                            </div>
+                            <button onclick="confirmResetDemo()" class="w-full py-2.5 rounded-2xl border border-rose-200 text-rose-500 text-xs font-bold hover:bg-rose-50 transition-colors">
+                                Reset ke Data Demo Awal
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- ==================== MOBILE BOTTOM NAVIGATION ==================== -->
+    <nav class="lg:hidden fixed bottom-3 left-3 right-3 z-30 bg-card/95 backdrop-blur-md border border-cardBorder rounded-3xl shadow-soft px-2 py-1.5 flex items-center justify-around">
+        <button onclick="navigate('dashboard')" data-bnav="dashboard" class="bnav-btn flex flex-col items-center gap-0.5 py-1.5 px-3 rounded-2xl text-[10px] font-bold transition-all">
+            <i data-lucide="layout-dashboard" class="w-5 h-5"></i>
+            <span>Beranda</span>
+        </button>
+        <button onclick="navigate('orders')" data-bnav="orders" class="bnav-btn flex flex-col items-center gap-0.5 py-1.5 px-3 rounded-2xl text-[10px] font-bold transition-all">
+            <i data-lucide="shopping-bag" class="w-5 h-5"></i>
+            <span>Order</span>
+        </button>
+        <button onclick="openOrderModal()" class="w-11 h-11 rounded-2xl bg-primaryDark text-white flex items-center justify-center shadow-pill -mt-4 border-4 border-bgMain active:scale-95 transition-transform">
+            <i data-lucide="plus" class="w-5 h-5"></i>
+        </button>
+        <button onclick="navigate('accounts')" data-bnav="accounts" class="bnav-btn flex flex-col items-center gap-0.5 py-1.5 px-3 rounded-2xl text-[10px] font-bold transition-all">
+            <i data-lucide="key-round" class="w-5 h-5"></i>
+            <span>Akun FH</span>
+        </button>
+        <button onclick="navigate('receipt')" data-bnav="receipt" class="bnav-btn flex flex-col items-center gap-0.5 py-1.5 px-3 rounded-2xl text-[10px] font-bold transition-all">
+            <i data-lucide="receipt" class="w-5 h-5"></i>
+            <span>Struk</span>
+        </button>
+    </nav>
+
+    <!-- ==================== MODAL: TAMBAH ORDER BARU (SINKRON AKUN FH) ==================== -->
+    <div id="modal-order" class="fixed inset-0 z-50 bg-[#4A3B3C]/40 backdrop-blur-xs hidden items-center justify-center p-4">
+        <div class="bg-card rounded-3xl border border-cardBorder w-full max-w-md max-h-[90vh] overflow-y-auto p-6 shadow-2xl space-y-4 animate-float-in">
+            <div class="flex items-center justify-between">
+                <h3 class="font-cute font-bold text-lg text-ink">🍓 Catat Order Baru</h3>
+                <button onclick="closeModal('modal-order')" class="p-1.5 rounded-xl text-inkMuted hover:bg-primarySoft"><i data-lucide="x" class="w-5 h-5"></i></button>
+            </div>
+            <form onsubmit="submitNewOrder(event)" class="space-y-3">
+                <div>
+                    <label class="text-xs font-bold text-ink block mb-1">Akun / FH yang Dipakai <span class="text-secondaryDark">(Sinkron otomatis)</span></label>
+                    <select id="ord-account" onchange="onSelectOrderAccount()" class="w-full px-3.5 py-2.5 rounded-2xl bg-bgMain border border-cardBorder text-xs font-semibold outline-none focus:border-secondaryDark"></select>
+                </div>
+
+                <!-- Auto-fill Strip dari Akun FH -->
+                <div id="ord-fh-autofill" class="px-3.5 py-2.5 rounded-2xl bg-secondarySoft border border-secondary/60 text-[11px] font-semibold text-[#2E6B33] leading-relaxed">
+                    Pilih akun FH untuk sinkronisasi otomatis email, sisa slot, dan catatan FH.
+                </div>
+
+                <div>
+                    <label class="text-xs font-bold text-ink block mb-1">Produk dari Katalog</label>
+                    <select id="ord-product" onchange="onSelectOrderProduct()" class="w-full px-3.5 py-2.5 rounded-2xl bg-bgMain border border-cardBorder text-sm font-semibold outline-none focus:border-primaryDark"></select>
+                </div>
+
+                <div>
+                    <label class="text-xs font-bold text-ink block mb-1">Nama Pembeli</label>
+                    <input type="text" id="ord-buyer" required placeholder="cth. Salsa Aulia" class="w-full px-3.5 py-2.5 rounded-2xl bg-bgMain border border-cardBorder text-sm outline-none focus:border-primaryDark">
+                </div>
+                <div>
+                    <label class="text-xs font-bold text-ink block mb-1">Nomor WhatsApp</label>
+                    <input type="text" id="ord-wa" required placeholder="0812xxxxxxxx" class="w-full px-3.5 py-2.5 rounded-2xl bg-bgMain border border-cardBorder text-sm outline-none focus:border-primaryDark">
+                </div>
+
+                <div>
+                    <label class="text-xs font-bold text-ink block mb-1">Durasi</label>
+                    <div class="flex gap-2">
+                        <input type="number" id="ord-duration-val" value="1" min="1" required placeholder="Angka" class="w-20 px-3 py-2.5 rounded-2xl bg-bgMain border border-cardBorder text-sm font-bold text-center outline-none focus:border-primaryDark">
+                        <select id="ord-duration-unit" class="flex-1 px-3 py-2.5 rounded-2xl bg-bgMain border border-cardBorder text-sm outline-none focus:border-primaryDark">
+                            <option value="hari">Hari</option>
+                            <option value="bulan" selected>Bulan</option>
+                            <option value="tahun">Tahun</option>
+                        </select>
                     </div>
                 </div>
 
-                <!-- Metode Bayar -->
-                <div>
-                    <label for="pay-method" class="text-xs font-bold text-ink block mb-1.5">Metode Bayar</label>
-                    <div class="relative">
-                        <i data-lucide="qr-code" class="w-4 h-4 text-inkMuted absolute left-3.5 top-1/2 -translate-y-1/2"></i>
-                        <select id="pay-method" class="w-full appearance-none pl-10 pr-10 py-3 rounded-2xl bg-[#FCF8F5] border border-cardBorder text-sm font-semibold text-ink outline-none focus:border-primaryDark transition-colors">
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="text-xs font-bold text-ink block mb-1">Harga Beli / Modal (Rp)</label>
+                        <input type="number" id="ord-cost" required min="0" class="w-full px-3.5 py-2.5 rounded-2xl bg-bgMain border border-cardBorder text-sm font-bold outline-none focus:border-secondaryDark">
+                    </div>
+                    <div>
+                        <label class="text-xs font-bold text-ink block mb-1">Harga Jual (Rp)</label>
+                        <input type="number" id="ord-price" required min="0" class="w-full px-3.5 py-2.5 rounded-2xl bg-bgMain border border-cardBorder text-sm font-bold outline-none focus:border-primaryDark">
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="text-xs font-bold text-ink block mb-1">Metode Bayar</label>
+                        <select id="ord-payment" class="w-full px-3.5 py-2.5 rounded-2xl bg-bgMain border border-cardBorder text-sm outline-none">
                             <option value="QRIS">QRIS</option>
                             <option value="DANA">DANA</option>
                             <option value="GoPay">GoPay</option>
                             <option value="Transfer Bank">Transfer Bank</option>
                         </select>
-                        <i data-lucide="chevron-down" class="w-4 h-4 text-inkMuted absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+                    </div>
+                    <div>
+                        <label class="text-xs font-bold text-ink block mb-1">Status</label>
+                        <select id="ord-status" class="w-full px-3.5 py-2.5 rounded-2xl bg-bgMain border border-cardBorder text-sm outline-none">
+                            <option value="Aktif">Aktif</option>
+                            <option value="Pending">Pending</option>
+                        </select>
                     </div>
                 </div>
-
-                <!-- Status Order -->
-                <div>
-                    <label class="text-xs font-bold text-ink block mb-1.5">Status Order</label>
-                    <div class="flex items-center gap-2">
-                        <button type="button" onclick="setStatus('Aktif')" id="st-aktif" class="px-4 py-1.5 rounded-full text-xs font-bold bg-secondarySoft text-secondaryDark border border-secondary transition-all">Aktif</button>
-                        <button type="button" onclick="setStatus('Pending')" id="st-pending" class="px-4 py-1.5 rounded-full text-xs font-bold bg-[#FCF8F5] text-inkMuted border border-cardBorder transition-all">Pending</button>
-                    </div>
-                </div>
-
-                <!-- Tombol Submit -->
-                <div class="pt-2 space-y-2">
-                    <button type="submit" class="w-full py-3.5 rounded-2xl bg-primaryDark hover:opacity-95 text-white text-sm font-bold shadow-md shadow-primaryDark/25 flex items-center justify-center gap-2 active:scale-[0.98] transition-all">
-                        <span>🍓</span>
-                        <span>Simpan Order &amp; Potong Slot</span>
-                    </button>
-                    <p id="slot-helper-note" class="text-[11px] font-medium text-inkMuted text-center"></p>
-                </div>
-
+                <button type="submit" class="w-full py-3 rounded-2xl bg-primaryDark text-white text-sm font-bold shadow-pill hover:opacity-95">
+                    Simpan Order &amp; Potong Slot
+                </button>
             </form>
-        </main>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL: TAMBAH / EDIT AKUN FH ==================== -->
+    <div id="modal-account" class="fixed inset-0 z-50 bg-[#4A3B3C]/40 backdrop-blur-xs hidden items-center justify-center p-4">
+        <div class="bg-card rounded-3xl border border-cardBorder w-full max-w-md max-h-[90vh] overflow-y-auto p-6 shadow-2xl space-y-4 animate-float-in">
+            <div class="flex items-center justify-between">
+                <h3 id="modal-account-title" class="font-cute font-bold text-lg text-ink">🍵 Tambah Akun FH</h3>
+                <button onclick="closeModal('modal-account')" class="p-1.5 rounded-xl text-inkMuted hover:bg-primarySoft"><i data-lucide="x" class="w-5 h-5"></i></button>
+            </div>
+            <form onsubmit="submitAccount(event)" class="space-y-3">
+                <input type="hidden" id="acc-id">
+                <div>
+                    <label class="text-xs font-bold text-ink block mb-1">Nama Layanan / Produk</label>
+                    <input type="text" id="acc-name" required placeholder="cth. Netflix Premium 4K" class="w-full px-3.5 py-2.5 rounded-2xl bg-bgMain border border-cardBorder text-sm outline-none focus:border-primaryDark">
+                </div>
+                <div>
+                    <label class="text-xs font-bold text-ink block mb-1">Email Akun</label>
+                    <input type="text" id="acc-email" required placeholder="mitcha.nf01@gmail.com" class="w-full px-3.5 py-2.5 rounded-2xl bg-bgMain border border-cardBorder text-sm outline-none focus:border-primaryDark">
+                </div>
+                <div>
+                    <label class="text-xs font-bold text-ink block mb-1">Password</label>
+                    <input type="text" id="acc-password" required placeholder="Password rahasia" class="w-full px-3.5 py-2.5 rounded-2xl bg-bgMain border border-cardBorder text-sm outline-none focus:border-primaryDark">
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="text-xs font-bold text-ink block mb-1">Total Slot</label>
+                        <input type="number" id="acc-total" required min="1" value="5" class="w-full px-3.5 py-2.5 rounded-2xl bg-bgMain border border-cardBorder text-sm outline-none">
+                    </div>
+                    <div>
+                        <label class="text-xs font-bold text-ink block mb-1">Slot Terpakai</label>
+                        <input type="number" id="acc-used" required min="0" value="0" class="w-full px-3.5 py-2.5 rounded-2xl bg-bgMain border border-cardBorder text-sm outline-none">
+                    </div>
+                </div>
+                <div>
+                    <label class="text-xs font-bold text-ink block mb-1">Catatan FH / Supplier</label>
+                    <textarea id="acc-notes" rows="2" placeholder="cth. FH Supplier Rian • Perpanjang tiap tgl 15" class="w-full p-3 rounded-2xl bg-bgMain border border-cardBorder text-xs outline-none focus:border-primaryDark"></textarea>
+                </div>
+                <button type="submit" class="w-full py-3 rounded-2xl bg-secondaryDark text-white text-sm font-bold shadow-sm hover:opacity-95">
+                    Simpan Akun FH
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL: TAMBAH / EDIT KATALOG ==================== -->
+    <div id="modal-catalog" class="fixed inset-0 z-50 bg-[#4A3B3C]/40 backdrop-blur-xs hidden items-center justify-center p-4">
+        <div class="bg-card rounded-3xl border border-cardBorder w-full max-w-md p-6 shadow-2xl space-y-4 animate-float-in">
+            <div class="flex items-center justify-between">
+                <h3 id="modal-catalog-title" class="font-cute font-bold text-lg text-ink">✨ Tambah Produk Katalog</h3>
+                <button onclick="closeModal('modal-catalog')" class="p-1.5 rounded-xl text-inkMuted hover:bg-primarySoft"><i data-lucide="x" class="w-5 h-5"></i></button>
+            </div>
+            <form onsubmit="submitCatalog(event)" class="space-y-3">
+                <input type="hidden" id="cat-id">
+                <div>
+                    <label class="text-xs font-bold text-ink block mb-1">Nama Produk</label>
+                    <input type="text" id="cat-name" required placeholder="cth. Disney+ Hotstar" class="w-full px-3.5 py-2.5 rounded-2xl bg-bgMain border border-cardBorder text-sm outline-none focus:border-primaryDark">
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="text-xs font-bold text-ink block mb-1">Kategori</label>
+                        <input type="text" id="cat-category" required placeholder="Streaming" class="w-full px-3.5 py-2.5 rounded-2xl bg-bgMain border border-cardBorder text-sm outline-none">
+                    </div>
+                    <div>
+                        <label class="text-xs font-bold text-ink block mb-1">Durasi Default</label>
+                        <input type="text" id="cat-duration" required value="1 Bulan" class="w-full px-3.5 py-2.5 rounded-2xl bg-bgMain border border-cardBorder text-sm outline-none">
+                    </div>
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="text-xs font-bold text-ink block mb-1">Harga Beli / Modal (Rp)</label>
+                        <input type="number" id="cat-cost" required min="0" placeholder="18000" class="w-full px-3.5 py-2.5 rounded-2xl bg-bgMain border border-cardBorder text-sm font-bold outline-none focus:border-secondaryDark">
+                    </div>
+                    <div>
+                        <label class="text-xs font-bold text-ink block mb-1">Harga Jual (Rp)</label>
+                        <input type="number" id="cat-price" required min="0" placeholder="25000" class="w-full px-3.5 py-2.5 rounded-2xl bg-bgMain border border-cardBorder text-sm font-bold outline-none focus:border-primaryDark">
+                    </div>
+                </div>
+                <div>
+                    <label class="text-xs font-bold text-ink block mb-1">Deskripsi Singkat</label>
+                    <textarea id="cat-desc" rows="2" placeholder="Garansi penuh, bisa login di HP & TV..." class="w-full p-3 rounded-2xl bg-bgMain border border-cardBorder text-xs outline-none"></textarea>
+                </div>
+                <button type="submit" class="w-full py-3 rounded-2xl bg-primaryDark text-white text-sm font-bold shadow-pill hover:opacity-95">
+                    Simpan Produk
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL: KLAIM GARANSI ==================== -->
+    <div id="modal-claim" class="fixed inset-0 z-50 bg-[#4A3B3C]/40 backdrop-blur-xs hidden items-center justify-center p-4">
+        <div class="bg-card rounded-3xl border border-cardBorder w-full max-w-md p-6 shadow-2xl space-y-4 animate-float-in">
+            <div class="flex items-center justify-between">
+                <h3 class="font-cute font-bold text-lg text-ink">🛡️ Proses Klaim Garansi</h3>
+                <button onclick="closeModal('modal-claim')" class="p-1.5 rounded-xl text-inkMuted hover:bg-primarySoft"><i data-lucide="x" class="w-5 h-5"></i></button>
+            </div>
+            <form onsubmit="submitWarrantyClaim(event)" class="space-y-3">
+                <input type="hidden" id="clm-order-id">
+                <p id="clm-order-info" class="text-xs font-semibold text-inkMuted bg-primarySoft p-3 rounded-2xl"></p>
+                <div>
+                    <label class="text-xs font-bold text-ink block mb-1">Pilih Akun Pengganti (Opsional)</label>
+                    <select id="clm-new-account" class="w-full px-3.5 py-2.5 rounded-2xl bg-bgMain border border-cardBorder text-xs font-semibold outline-none"></select>
+                </div>
+                <div>
+                    <label class="text-xs font-bold text-ink block mb-1">Catatan Klaim</label>
+                    <textarea id="clm-note" rows="2" placeholder="cth. Akun lama logout, diganti profil baru." class="w-full p-3 rounded-2xl bg-bgMain border border-cardBorder text-xs outline-none"></textarea>
+                </div>
+                <button type="submit" class="w-full py-3 rounded-2xl bg-primaryDark text-white text-sm font-bold shadow-pill hover:opacity-95">
+                    Simpan &amp; Tandai Klaim Garansi
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL: KONFIRMASI HAPUS / RESET ==================== -->
+    <div id="modal-confirm" class="fixed inset-0 z-50 bg-[#4A3B3C]/40 backdrop-blur-xs hidden items-center justify-center p-4">
+        <div class="bg-card rounded-3xl border border-cardBorder w-full max-w-xs p-5 shadow-2xl text-center space-y-4 animate-float-in">
+            <div class="w-12 h-12 rounded-2xl bg-primarySoft text-primaryDark flex items-center justify-center mx-auto text-2xl">🥺</div>
+            <div>
+                <h3 id="confirm-title" class="font-cute font-bold text-base text-ink">Yakin?</h3>
+                <p id="confirm-desc" class="text-xs text-inkMuted mt-1">Tindakan ini tidak dapat dibatalkan.</p>
+            </div>
+            <div class="flex gap-2">
+                <button onclick="closeModal('modal-confirm')" class="flex-1 py-2.5 rounded-2xl bg-bgMain border border-cardBorder text-xs font-bold text-ink">Batal</button>
+                <button id="confirm-ok-btn" class="flex-1 py-2.5 rounded-2xl bg-primaryDark text-white text-xs font-bold shadow-pill">Ya, Lanjut</button>
+            </div>
+        </div>
     </div>
 
     <script>
-        // Data Akun FH (terhubung otomatis saat dipilih)
-        const fhAccounts = [
-            {
-                id: 'fh-1',
-                name: 'Netflix 4K',
-                email: 'mitcha.nf01@gmail.com',
-                supplier: 'FH Rian',
-                slotsLeft: 1,
-                cost: 24000,
-                defaultPrice: 35000
-            },
-            {
-                id: 'fh-2',
-                name: 'Spotify Family',
-                email: 'mitcha.spot01@gmail.com',
-                supplier: 'FH Mitcha',
-                slotsLeft: 2,
-                cost: 13000,
-                defaultPrice: 20000
-            },
-            {
-                id: 'fh-3',
-                name: 'Canva Pro Team',
-                email: 'team.mitcha@gmail.com',
-                supplier: 'FH Tahunan',
-                slotsLeft: 6,
-                cost: 8000,
-                defaultPrice: 15000
-            }
-        ];
-
-        let currentStatus = 'Aktif';
-
+        function addDaysISO(baseDateStr, days) {
+            const d = baseDateStr ? new Date(baseDateStr) : new Date();
+            d.setDate(d.getDate() + days);
+            return d.toISOString().split('T')[0];
+        }
+        function todayISO(offsetDays = 0) {
+            const d = new Date();
+            d.setDate(d.getDate() + offsetDays);
+            return d.toISOString().split('T')[0];
+        }
+        function diffDaysFromToday(dateStr) {
+            const now = new Date();
+            now.setHours(0, 0, 0, 0);
+            const target = new Date(dateStr);
+            target.setHours(0, 0, 0, 0);
+            return Math.round((target - now) / (1000 * 60 * 60 * 24));
+        }
+        function formatTanggalIndo(dateStr) {
+            if (!dateStr) return '-';
+            const d = new Date(dateStr);
+            return d.toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' });
+        }
         function formatRp(num) {
             return 'Rp' + Number(num || 0).toLocaleString('id-ID');
         }
+        function getDurationLabel(ord) {
+            if (ord.durationLabel) return ord.durationLabel;
+            return `${ord.durationMonths || 1} Bulan`;
+        }
+        function getOrderCost(ord) {
+            if (typeof ord.cost === 'number') return ord.cost;
+            const cat = state.catalog.find(c => c.name === ord.productName);
+            return cat ? Number(cat.cost || 0) : 0;
+        }
+
+        function createSeedData() {
+            return {
+                settings: {
+                    storeName: 'Mitcha Store',
+                    adminWa: '6281234567890',
+                    theme: 'strawberry-matcha',
+                    waTemplate: `Halo Kak {nama}! 🌸\nTerima kasih sudah order di {toko} 🍓🍵\n\nBerikut detail pesanan Kakak:\n• Produk: {produk}\n• Durasi: {durasi}\n• Email: {email}\n• Password: {password}\n• Aktif s/d: {expired}\n• Total: {harga}\n\nMohon tidak mengubah email/password ya Kak. Garansi penuh selama masa aktif! ✨`
+                },
+                catalog: [
+                    { id: 'cat-1', name: 'Netflix Premium 4K (Sharing)', category: 'Streaming', duration: '1 Bulan', cost: 24000, price: 35000, desc: 'Resolusi 4K UHD, 1 profil privat pakai PIN, anti-limit.' },
+                    { id: 'cat-2', name: 'Spotify Family (Plan)', category: 'Musik', duration: '1 Bulan', cost: 13000, price: 20000, desc: 'Akun pembeli sendiri atau invite family resmi, bebas iklan.' },
+                    { id: 'cat-3', name: 'Canva Pro Team', category: 'Desain', duration: '1 Bulan', cost: 8000, price: 15000, desc: 'Akses semua template pro, Magic Eraser & font premium.' },
+                    { id: 'cat-4', name: 'YouTube Premium + Music', category: 'Streaming', duration: '1 Bulan', cost: 11000, price: 18000, desc: 'Nonton tanpa iklan + putar di latar belakang.' },
+                    { id: 'cat-5', name: 'CapCut Pro Sharing', category: 'Editing', duration: '1 Bulan', cost: 14000, price: 22000, desc: 'Efek & transisi pro terbuka semua untuk edit konten.' }
+                ],
+                accounts: [
+                    { id: 'acc-1', name: 'Netflix Premium 4K', email: 'mitcha.nf01@gmail.com', password: 'BerryMatcha#26', totalSlots: 5, usedSlots: 4, notes: 'FH Supplier Rian • Perpanjang tgl 25' },
+                    { id: 'acc-2', name: 'Spotify Family', email: 'mitcha.spot01@gmail.com', password: 'SpotSweet!88', totalSlots: 5, usedSlots: 3, notes: 'Alamat family: Jl. Kaliurang KM 5' },
+                    { id: 'acc-3', name: 'Canva Pro Team', email: 'team.mitcha@gmail.com', password: 'CanvaTeam2026*', totalSlots: 10, usedSlots: 4, notes: 'Tim aktif tahunan, aman & stabil' },
+                    { id: 'acc-4', name: 'YouTube Premium', email: 'mitcha.yt02@gmail.com', password: 'YtCreamy99!', totalSlots: 5, usedSlots: 5, notes: 'PENUH — jangan dialokasikan dulu' }
+                ],
+                orders: [
+                    { id: 'MS-101', buyer: 'Nadia Putri', wa: '081234561122', productName: 'Netflix Premium 4K (Sharing)', accountId: 'acc-1', durationMonths: 1, durationLabel: '1 Bulan', cost: 24000, price: 35000, payment: 'QRIS', status: 'Aktif', orderDate: todayISO(-28), expiryDate: todayISO(2), note: '' },
+                    { id: 'MS-102', buyer: 'Dinda Maharani', wa: '085712349900', productName: 'Spotify Family (Plan)', accountId: 'acc-2', durationMonths: 1, durationLabel: '1 Bulan', cost: 13000, price: 20000, payment: 'DANA', status: 'Aktif', orderDate: todayISO(-29), expiryDate: todayISO(1), note: '' },
+                    { id: 'MS-103', buyer: 'Bima Saputra', wa: '081388776655', productName: 'Canva Pro Team', accountId: 'acc-3', durationMonths: 3, durationLabel: '3 Bulan', cost: 24000, price: 45000, payment: 'GoPay', status: 'Aktif', orderDate: todayISO(-10), expiryDate: todayISO(80), note: '' },
+                    { id: 'MS-104', buyer: 'Salsa Aulia', wa: '082144556677', productName: 'Netflix Premium 4K (Sharing)', accountId: 'acc-1', durationMonths: 1, durationLabel: '1 Bulan', cost: 24000, price: 35000, payment: 'QRIS', status: 'Aktif', orderDate: todayISO(-5), expiryDate: todayISO(25), note: '' },
+                    { id: 'MS-105', buyer: 'Rafi Pratama', wa: '081299008811', productName: 'YouTube Premium + Music', accountId: 'acc-4', durationMonths: 1, durationLabel: '1 Bulan', cost: 11000, price: 18000, payment: 'Transfer Bank', status: 'Klaim Garansi', orderDate: todayISO(-12), expiryDate: todayISO(18), note: 'Minta invite ulang karena verifikasi family.' },
+                    { id: 'MS-106', buyer: 'Keisha Laras', wa: '085644332211', productName: 'Spotify Family (Plan)', accountId: 'acc-2', durationMonths: 1, durationLabel: '1 Bulan', cost: 13000, price: 20000, payment: 'QRIS', status: 'Expired', orderDate: todayISO(-35), expiryDate: todayISO(-5), note: '' }
+                ]
+            };
+        }
+
+        const STORAGE_KEY = 'mitcha_store_strawberry_v1';
+        let state = JSON.parse(localStorage.getItem(STORAGE_KEY)) || createSeedData();
+        let currentView = 'dashboard';
+        let orderFilter = 'all';
+        let waMode = 'order';
+        let revealedPasswords = {};
+        let confirmCallback = null;
+
+        function saveState() {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        }
 
         function showToast(msg, icon = '🍓') {
-            const t = document.getElementById('toast');
-            t.innerHTML = `<span>${icon}</span><span>${msg}</span>`;
-            t.classList.remove('opacity-0');
-            setTimeout(() => t.classList.add('opacity-0'), 2600);
+            const wrap = document.getElementById('toast-container');
+            const el = document.createElement('div');
+            el.className = 'px-4 py-2.5 rounded-full bg-ink text-white text-xs font-bold shadow-lg flex items-center gap-2 animate-float-in';
+            el.innerHTML = `<span>${icon}</span><span>${msg}</span>`;
+            wrap.appendChild(el);
+            setTimeout(() => {
+                el.style.opacity = '0';
+                el.style.transition = 'opacity 0.25s';
+                setTimeout(() => el.remove(), 250);
+            }, 2600);
         }
 
-        function renderFHOptions() {
-            const sel = document.getElementById('fh-select');
-            const prev = sel.value;
-            sel.innerHTML = fhAccounts.map(acc =>
-                `<option value="${acc.id}" ${acc.slotsLeft <= 0 ? 'disabled' : ''}>${acc.name} • ${acc.email}${acc.slotsLeft <= 0 ? ' (Penuh)' : ''}</option>`
-            ).join('');
-            if (prev && fhAccounts.some(a => a.id === prev && a.slotsLeft > 0)) {
-                sel.value = prev;
+        function openConfirm(title, desc, onOk) {
+            document.getElementById('confirm-title').textContent = title;
+            document.getElementById('confirm-desc').textContent = desc;
+            confirmCallback = onOk;
+            openModal('modal-confirm');
+        }
+        document.getElementById('confirm-ok-btn').addEventListener('click', () => {
+            if (confirmCallback) confirmCallback();
+            closeModal('modal-confirm');
+        });
+
+        function copyText(text, msg = 'Berhasil disalin! 📋') {
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.select();
+            try {
+                document.execCommand('copy');
+                showToast(msg, '✨');
+            } catch (e) {
+                showToast('Gagal menyalin teks', '⚠️');
             }
-            onSelectFH();
+            document.body.removeChild(ta);
         }
 
-        function onSelectFH() {
-            const sel = document.getElementById('fh-select');
-            const acc = fhAccounts.find(a => a.id === sel.value);
-            const stripText = document.getElementById('fh-autofill-text');
-            const buyInput = document.getElementById('buy-price');
-            const sellInput = document.getElementById('sell-price');
-            const note = document.getElementById('slot-helper-note');
+        const THEME_NAMES = {
+            'strawberry-matcha': 'Strawberry Matcha',
+            'taro-milk': 'Taro Milk',
+            'honey-peach': 'Honey Peach',
+            'vanilla-latte': 'Vanilla Latte'
+        };
 
-            if (!acc) return;
-
-            stripText.innerHTML = `Otomatis dari FH: Email <strong>${acc.email}</strong> • Sisa <strong>${acc.slotsLeft} slot</strong> • Modal <strong>${formatRp(acc.cost)}</strong>`;
-            buyInput.value = acc.cost;
-            sellInput.value = acc.defaultPrice;
-            note.textContent = acc.slotsLeft > 0
-                ? `Sisa ${acc.slotsLeft} slot akan dipotong dari ${acc.supplier}`
-                : `Slot pada ${acc.supplier} sudah habis`;
+        function setTheme(themeKey) {
+            state.settings.theme = themeKey;
+            document.body.setAttribute('data-theme', themeKey);
+            saveState();
+            updateThemeUI();
+            showToast(`Tema berubah ke ${THEME_NAMES[themeKey]}!`, '🎨');
         }
 
-        function adjustDuration(delta) {
-            const input = document.getElementById('dur-val');
-            const next = Math.max(1, (parseInt(input.value) || 1) + delta);
-            input.value = next;
+        function updateThemeUI() {
+            const t = state.settings.theme || 'strawberry-matcha';
+            document.body.setAttribute('data-theme', t);
+            document.getElementById('active-theme-label').textContent = THEME_NAMES[t] || 'Strawberry Matcha';
+            document.querySelectorAll('.store-name-display').forEach(el => el.textContent = state.settings.storeName || 'Mitcha Store');
+            document.querySelectorAll('.theme-card-btn').forEach(btn => {
+                if (btn.dataset.tc === t) {
+                    btn.classList.add('border-primaryDark', 'bg-primarySoft');
+                    btn.classList.remove('border-cardBorder', 'bg-card');
+                } else {
+                    btn.classList.remove('border-primaryDark', 'bg-primarySoft');
+                    btn.classList.add('border-cardBorder', 'bg-card');
+                }
+            });
         }
 
-        function setStatus(st) {
-            currentStatus = st;
-            const btnAktif = document.getElementById('st-aktif');
-            const btnPending = document.getElementById('st-pending');
-            if (st === 'Aktif') {
-                btnAktif.className = 'px-4 py-1.5 rounded-full text-xs font-bold bg-secondarySoft text-secondaryDark border border-secondary transition-all';
-                btnPending.className = 'px-4 py-1.5 rounded-full text-xs font-bold bg-[#FCF8F5] text-inkMuted border border-cardBorder transition-all';
+        function toggleDrawer(show) {
+            const sb = document.getElementById('sidebar');
+            const bd = document.getElementById('drawer-backdrop');
+            if (show) {
+                sb.classList.remove('-translate-x-full');
+                bd.classList.remove('hidden');
             } else {
-                btnPending.className = 'px-4 py-1.5 rounded-full text-xs font-bold bg-primarySoft text-primaryDark border border-primary transition-all';
-                btnAktif.className = 'px-4 py-1.5 rounded-full text-xs font-bold bg-[#FCF8F5] text-inkMuted border border-cardBorder transition-all';
+                sb.classList.add('-translate-x-full');
+                bd.classList.add('hidden');
             }
         }
 
-        function resetForm() {
-            document.getElementById('buyer-name').value = '';
-            document.getElementById('buyer-wa').value = '';
-            document.getElementById('dur-val').value = 1;
-            document.getElementById('dur-unit').value = 'bulan';
-            setStatus('Aktif');
-            onSelectFH();
+        function navigate(view) {
+            currentView = view;
+            document.querySelectorAll('.view-section').forEach(s => s.classList.add('hidden'));
+            const el = document.getElementById(`view-${view}`);
+            if (el) el.classList.remove('hidden');
+
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                if (btn.dataset.nav === view) {
+                    btn.classList.add('bg-primarySoft', 'text-primaryDark', 'border', 'border-cardBorder');
+                    btn.classList.remove('text-inkMuted', 'hover:bg-bgMain');
+                } else {
+                    btn.classList.remove('bg-primarySoft', 'text-primaryDark', 'border', 'border-cardBorder');
+                    btn.classList.add('text-inkMuted', 'hover:bg-bgMain');
+                }
+            });
+
+            document.querySelectorAll('.bnav-btn').forEach(btn => {
+                if (btn.dataset.bnav === view) {
+                    btn.classList.add('text-primaryDark', 'bg-primarySoft');
+                    btn.classList.remove('text-inkMuted');
+                } else {
+                    btn.classList.remove('text-primaryDark', 'bg-primarySoft');
+                    btn.classList.add('text-inkMuted');
+                }
+            });
+
+            toggleDrawer(false);
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            renderAll();
         }
 
-        function handleSaveOrder(e) {
-            e.preventDefault();
-            const acc = fhAccounts.find(a => a.id === document.getElementById('fh-select').value);
-            if (!acc || acc.slotsLeft <= 0) {
-                showToast('Slot akun FH ini sudah habis!', '⚠️');
+        function openModal(id) {
+            const m = document.getElementById(id);
+            m.classList.remove('hidden');
+            m.classList.add('flex');
+        }
+        function closeModal(id) {
+            const m = document.getElementById(id);
+            m.classList.add('hidden');
+            m.classList.remove('flex');
+        }
+
+        function updateClock() {
+            const now = new Date();
+            const days = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
+            const hh = String(now.getHours()).padStart(2, '0');
+            const mm = String(now.getMinutes()).padStart(2, '0');
+            document.getElementById('live-clock').textContent = `${days[now.getDay()]}, ${hh}:${mm}`;
+        }
+
+        function renderDashboard() {
+            const omzet = state.orders.reduce((sum, o) => sum + Number(o.price || 0), 0);
+            const totalModal = state.orders.reduce((sum, o) => sum + getOrderCost(o), 0);
+            const labaBersih = omzet - totalModal;
+
+            const activeOrders = state.orders.filter(o => o.status === 'Aktif' || o.status === 'Klaim Garansi');
+            const expiringOrders = state.orders.filter(o => {
+                if (o.status === 'Expired') return false;
+                const diff = diffDaysFromToday(o.expiryDate);
+                return diff >= 0 && diff <= 3;
+            });
+            const totalAvailSlots = state.accounts.reduce((sum, a) => sum + Math.max(0, a.totalSlots - a.usedSlots), 0);
+
+            document.getElementById('stat-omzet').textContent = formatRp(omzet);
+            document.getElementById('stat-omzet-sub').textContent = `Laba ${formatRp(labaBersih)} • ${state.orders.length} order`;
+            document.getElementById('stat-active-orders').textContent = activeOrders.length;
+            document.getElementById('stat-available-slots').textContent = totalAvailSlots;
+            document.getElementById('stat-slots-sub').textContent = `dari ${state.accounts.length} akun FH`;
+            document.getElementById('stat-expiring').textContent = expiringOrders.length;
+
+            document.getElementById('nav-badge-expiring').textContent = expiringOrders.length;
+            document.getElementById('nav-badge-slots').textContent = totalAvailSlots;
+
+            const remList = document.getElementById('dashboard-reminders-list');
+            if (expiringOrders.length === 0) {
+                remList.innerHTML = `<div class="p-4 rounded-2xl bg-secondarySoft text-secondaryDark text-xs font-bold text-center">Yeay! Belum ada order yang jatuh tempo dalam 3 hari ke depan 🍵</div>`;
+            } else {
+                remList.innerHTML = expiringOrders.map(o => {
+                    const diff = diffDaysFromToday(o.expiryDate);
+                    return `
+                        <div class="p-3.5 rounded-2xl bg-primarySoft/60 border border-cardBorder flex items-center justify-between gap-2">
+                            <div class="min-w-0">
+                                <div class="flex items-center gap-2">
+                                    <span class="font-bold text-sm text-ink truncate">${o.buyer}</span>
+                                    <span class="px-2 py-0.5 rounded-full bg-card text-primaryDark text-[10px] font-extrabold border border-cardBorder shrink-0">${diff === 0 ? 'Hari ini!' : `H-${diff}`}</span>
+                                </div>
+                                <p class="text-[11px] text-inkMuted truncate">${o.productName}</p>
+                            </div>
+                            <button onclick="quickSendReminder('${o.id}')" class="px-3 py-2 rounded-xl bg-primaryDark text-white text-[11px] font-bold shrink-0 shadow-xs hover:opacity-95">
+                                Kirim WA
+                            </button>
+                        </div>
+                    `;
+                }).join('');
+            }
+
+            const recList = document.getElementById('dashboard-recent-orders');
+            const recents = state.orders.slice(0, 5);
+            recList.innerHTML = recents.map(o => `
+                <div onclick="openReceiptForOrder('${o.id}')" class="cursor-pointer p-3.5 rounded-2xl bg-bgMain border border-cardBorder/80 hover:border-primary flex items-center justify-between gap-2 transition-colors">
+                    <div class="min-w-0">
+                        <p class="font-bold text-sm text-ink truncate">${o.buyer} <span class="text-[11px] font-semibold text-inkMuted">• ${o.id}</span></p>
+                        <p class="text-[11px] text-inkMuted truncate">${o.productName}</p>
+                    </div>
+                    <div class="text-right shrink-0">
+                        <p class="font-bold text-xs text-primaryDark">${formatRp(o.price)}</p>
+                        <p class="text-[10px] font-bold text-secondaryDark">${o.status}</p>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function setOrderFilter(filter) {
+            orderFilter = filter;
+            document.querySelectorAll('.of-btn').forEach(btn => {
+                if (btn.dataset.of === filter) {
+                    btn.className = 'of-btn px-3.5 py-2 rounded-full text-xs font-bold whitespace-nowrap transition-all bg-primaryDark text-white shadow-pill';
+                } else {
+                    btn.className = 'of-btn px-3.5 py-2 rounded-full text-xs font-bold whitespace-nowrap transition-all bg-bgMain text-inkMuted border border-cardBorder';
+                }
+            });
+            renderOrders();
+        }
+
+        function renderOrders() {
+            const q = (document.getElementById('order-search')?.value || '').toLowerCase();
+            const container = document.getElementById('orders-container');
+
+            const filtered = state.orders.filter(o => {
+                const matchQ = !q || o.buyer.toLowerCase().includes(q) || o.productName.toLowerCase().includes(q) || o.wa.includes(q) || o.id.toLowerCase().includes(q);
+                if (!matchQ) return false;
+                if (orderFilter === 'all') return true;
+                if (orderFilter === 'expiring') {
+                    const diff = diffDaysFromToday(o.expiryDate);
+                    return o.status !== 'Expired' && diff >= 0 && diff <= 3;
+                }
+                return o.status === orderFilter;
+            });
+
+            if (filtered.length === 0) {
+                container.innerHTML = `<div class="p-8 text-center rounded-3xl bg-bgMain border border-dashed border-cardBorder text-xs font-semibold text-inkMuted">Tidak ada pesanan yang cocok dengan filter ini 🍓</div>`;
                 return;
             }
 
-            const buyer = document.getElementById('buyer-name').value.trim();
-            const durVal = parseInt(document.getElementById('dur-val').value) || 1;
-            const durUnit = document.getElementById('dur-unit').value;
-            const buyPrice = Number(document.getElementById('buy-price').value) || 0;
-            const sellPrice = Number(document.getElementById('sell-price').value) || 0;
-            const profit = sellPrice - buyPrice;
+            container.innerHTML = filtered.map(o => {
+                const diff = diffDaysFromToday(o.expiryDate);
+                const acc = state.accounts.find(a => a.id === o.accountId);
+                const cost = getOrderCost(o);
+                const profit = Number(o.price || 0) - cost;
 
-            // Potong slot otomatis
-            acc.slotsLeft -= 1;
+                let badgeClass = 'bg-secondarySoft text-secondaryDark';
+                if (o.status === 'Expired') badgeClass = 'bg-rose-50 text-rose-500';
+                else if (o.status === 'Klaim Garansi') badgeClass = 'bg-amber-50 text-amber-600';
+                else if (diff >= 0 && diff <= 3) badgeClass = 'bg-primarySoft text-primaryDark';
 
-            // Simpan riwayat sederhana ke localStorage
-            const orders = JSON.parse(localStorage.getItem('mitcha_orders_simple') || '[]');
-            orders.unshift({
+                return `
+                    <div class="p-4 rounded-3xl bg-bgMain/70 border border-cardBorder space-y-3 hover:border-primary transition-colors">
+                        <div class="flex flex-wrap items-start justify-between gap-2">
+                            <div>
+                                <div class="flex items-center gap-2 flex-wrap">
+                                    <span class="px-2 py-0.5 rounded-lg bg-card border border-cardBorder text-[10px] font-extrabold text-primaryDark">${o.id}</span>
+                                    <h3 class="font-bold text-sm text-ink">${o.buyer}</h3>
+                                    <span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold ${badgeClass}">
+                                        ${o.status === 'Aktif' && diff >= 0 && diff <= 3 ? `Segera Expired (H-${diff})` : o.status}
+                                    </span>
+                                </div>
+                                <p class="text-xs font-semibold text-ink mt-1">${o.productName} <span class="text-inkMuted">• ${getDurationLabel(o)}</span></p>
+                                <p class="text-[11px] text-inkMuted mt-0.5">WA: ${o.wa} • FH: ${acc ? `${acc.name} (${acc.email})` : '-'} • s/d <strong>${formatTanggalIndo(o.expiryDate)}</strong></p>
+                                ${o.note ? `<p class="text-[11px] text-amber-700 bg-amber-50/80 px-2.5 py-1 rounded-xl mt-1.5 inline-block">📝 ${o.note}</p>` : ''}
+                            </div>
+                            <div class="text-right">
+                                <p class="font-cute font-extrabold text-base text-primaryDark">${formatRp(o.price)}</p>
+                                <p class="text-[10px] font-semibold text-inkMuted">Modal ${formatRp(cost)} • <span class="text-secondaryDark font-bold">Laba ${formatRp(profit)}</span></p>
+                                <p class="text-[10px] font-bold text-inkMuted">${o.payment}</p>
+                            </div>
+                        </div>
+
+                        <div class="flex flex-wrap gap-2 pt-1">
+                            <button onclick="extendOrder('${o.id}')" class="px-3 py-1.5 rounded-xl bg-secondaryDark text-white text-[11px] font-bold hover:opacity-95 flex items-center gap-1">
+                                <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i> Perpanjang (+1 Bln)
+                            </button>
+                            <button onclick="openClaimModal('${o.id}')" class="px-3 py-1.5 rounded-xl bg-card border border-cardBorder text-ink text-[11px] font-bold hover:bg-primarySoft flex items-center gap-1">
+                                <i data-lucide="shield-check" class="w-3.5 h-3.5"></i> Klaim Garansi
+                            </button>
+                            <button onclick="openReceiptForOrder('${o.id}')" class="px-3 py-1.5 rounded-xl bg-primarySoft text-primaryDark text-[11px] font-bold hover:opacity-90 flex items-center gap-1">
+                                <i data-lucide="receipt" class="w-3.5 h-3.5"></i> Struk &amp; WA
+                            </button>
+                            <button onclick="confirmDeleteOrder('${o.id}')" class="px-2.5 py-1.5 rounded-xl text-rose-500 hover:bg-rose-50 text-[11px] font-bold flex items-center gap-1 ml-auto">
+                                <i data-lucide="trash-2" class="w-3.5 h-3.5"></i> Hapus
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+            lucide.createIcons();
+        }
+
+        function openOrderModal(preselectedAccountId = null) {
+            const pSel = document.getElementById('ord-product');
+            pSel.innerHTML = state.catalog.map(c => `<option value="${c.id}" data-cost="${c.cost || 0}" data-price="${c.price}">${c.name} (${formatRp(c.price)})</option>`).join('');
+
+            const aSel = document.getElementById('ord-account');
+            const avail = state.accounts.filter(a => a.usedSlots < a.totalSlots);
+            aSel.innerHTML = `<option value="">-- Tanpa Akun FH (Manual) --</option>` + avail.map(a =>
+                `<option value="${a.id}">${a.name} • ${a.email} (Sisa ${a.totalSlots - a.usedSlots} slot)</option>`
+            ).join('');
+
+            if (preselectedAccountId && avail.some(a => a.id === preselectedAccountId)) {
+                aSel.value = preselectedAccountId;
+            } else if (avail.length > 0) {
+                aSel.value = avail[0].id;
+            }
+
+            document.getElementById('ord-duration-val').value = 1;
+            document.getElementById('ord-duration-unit').value = 'bulan';
+
+            onSelectOrderProduct();
+            onSelectOrderAccount();
+            openModal('modal-order');
+        }
+
+        function onSelectOrderAccount() {
+            const accId = document.getElementById('ord-account').value;
+            const strip = document.getElementById('ord-fh-autofill');
+            const acc = state.accounts.find(a => a.id === accId);
+
+            if (!acc) {
+                strip.className = 'px-3.5 py-2.5 rounded-2xl bg-primarySoft/70 border border-cardBorder text-[11px] font-semibold text-inkMuted leading-relaxed';
+                strip.innerHTML = 'Mode manual: tidak ada akun FH terpilih (slot tidak terpotong).';
+                return;
+            }
+
+            const sisa = Math.max(0, acc.totalSlots - acc.usedSlots);
+            strip.className = 'px-3.5 py-2.5 rounded-2xl bg-secondarySoft border border-secondary/60 text-[11px] font-semibold text-[#2E6B33] leading-relaxed';
+            strip.innerHTML = `✨ Otomatis dari FH: <strong>${acc.name}</strong> • Email <strong>${acc.email}</strong> • Sisa <strong>${sisa} slot</strong>${acc.notes ? ` • <em>${acc.notes}</em>` : ''}`;
+
+            // Cocokkan otomatis dengan produk katalog yang namanya mirip dengan nama Akun FH
+            const pSel = document.getElementById('ord-product');
+            const key = acc.name.toLowerCase().split(' ')[0];
+            const matchedIdx = Array.from(pSel.options).findIndex(opt => opt.text.toLowerCase().includes(key));
+            if (matchedIdx >= 0) {
+                pSel.selectedIndex = matchedIdx;
+                onSelectOrderProduct();
+            }
+        }
+
+        function onSelectOrderProduct() {
+            const pSel = document.getElementById('ord-product');
+            const opt = pSel.options[pSel.selectedIndex];
+            if (opt) {
+                document.getElementById('ord-cost').value = opt.dataset.cost || 0;
+                document.getElementById('ord-price').value = opt.dataset.price || 25000;
+            }
+        }
+
+        function submitNewOrder(e) {
+            e.preventDefault();
+            const buyer = document.getElementById('ord-buyer').value.trim();
+            const wa = document.getElementById('ord-wa').value.trim();
+            const catId = document.getElementById('ord-product').value;
+            const accountId = document.getElementById('ord-account').value;
+            const durVal = Math.max(1, parseInt(document.getElementById('ord-duration-val').value) || 1);
+            const durUnit = document.getElementById('ord-duration-unit').value;
+            const cost = Number(document.getElementById('ord-cost').value) || 0;
+            const price = Number(document.getElementById('ord-price').value) || 0;
+            const payment = document.getElementById('ord-payment').value;
+            const status = document.getElementById('ord-status').value;
+
+            let totalDays = durVal;
+            if (durUnit === 'bulan') totalDays = durVal * 30;
+            if (durUnit === 'tahun') totalDays = durVal * 365;
+
+            const unitCap = durUnit.charAt(0).toUpperCase() + durUnit.slice(1);
+            const durationLabel = `${durVal} ${unitCap}`;
+
+            const cat = state.catalog.find(c => c.id === catId);
+            const productName = cat ? cat.name : 'Produk Digital';
+            const newId = 'MS-' + (107 + state.orders.length);
+
+            if (accountId) {
+                const acc = state.accounts.find(a => a.id === accountId);
+                if (acc && acc.usedSlots < acc.totalSlots) {
+                    acc.usedSlots += 1;
+                }
+            }
+
+            const newOrder = {
+                id: newId,
                 buyer,
-                wa: document.getElementById('buyer-wa').value.trim(),
-                fh: acc.name,
-                email: acc.email,
-                duration: `${durVal} ${durUnit}`,
-                cost: buyPrice,
-                price: sellPrice,
-                profit,
-                payment: document.getElementById('pay-method').value,
-                status: currentStatus,
-                createdAt: new Date().toISOString()
-            });
-            localStorage.setItem('mitcha_orders_simple', JSON.stringify(orders));
+                wa,
+                productName,
+                accountId,
+                durationMonths: durUnit === 'bulan' ? durVal : (durUnit === 'tahun' ? durVal * 12 : 0),
+                durationLabel,
+                durationDays: totalDays,
+                cost,
+                price,
+                payment,
+                status,
+                orderDate: todayISO(0),
+                expiryDate: todayISO(totalDays),
+                note: ''
+            };
 
-            renderFHOptions();
-            showToast(`Order ${buyer} disimpan! Untung ${formatRp(profit)}`, '🎉');
+            state.orders.unshift(newOrder);
+            saveState();
+            closeModal('modal-order');
+            e.target.reset();
+            renderAll();
+            showToast(`Order ${newId} (${durationLabel}) disimpan & tersinkron!`, '🎉');
+        }
+
+        function extendOrder(orderId) {
+            const ord = state.orders.find(o => o.id === orderId);
+            if (!ord) return;
+            const baseDate = diffDaysFromToday(ord.expiryDate) > 0 ? ord.expiryDate : todayISO(0);
+            ord.expiryDate = addDaysISO(baseDate, 30);
+            ord.durationMonths = (ord.durationMonths || 0) + 1;
+            ord.durationLabel = ord.durationLabel ? `${ord.durationLabel} + 1 Bulan` : `${ord.durationMonths} Bulan`;
+            ord.status = 'Aktif';
+            const cat = state.catalog.find(c => c.name === ord.productName);
+            ord.cost = getOrderCost(ord) + (cat ? Number(cat.cost || 0) : 0);
+            ord.price += cat ? Number(cat.price || 0) : 20000;
+            saveState();
+            renderAll();
+            showToast(`Order ${ord.buyer} diperpanjang +30 hari!`, '🍵');
+        }
+
+        function openClaimModal(orderId) {
+            const ord = state.orders.find(o => o.id === orderId);
+            if (!ord) return;
+            document.getElementById('clm-order-id').value = ord.id;
+            document.getElementById('clm-order-info').textContent = `${ord.id} • ${ord.buyer} (${ord.productName})`;
+            const sel = document.getElementById('clm-new-account');
+            sel.innerHTML = `<option value="${ord.accountId}">-- Tetap di akun saat ini --</option>` + state.accounts.map(a => `<option value="${a.id}">${a.name} (${a.email}) • Sisa ${Math.max(0, a.totalSlots - a.usedSlots)}</option>`).join('');
+            document.getElementById('clm-note').value = ord.note || '';
+            openModal('modal-claim');
+        }
+
+        function submitWarrantyClaim(e) {
+            e.preventDefault();
+            const orderId = document.getElementById('clm-order-id').value;
+            const ord = state.orders.find(o => o.id === orderId);
+            if (!ord) return;
+            ord.accountId = document.getElementById('clm-new-account').value;
+            ord.note = document.getElementById('clm-note').value.trim();
+            ord.status = 'Klaim Garansi';
+            saveState();
+            closeModal('modal-claim');
+            renderAll();
+            showToast(`Klaim garansi ${ord.buyer} berhasil dicatat!`, '🛡️');
+        }
+
+        function confirmDeleteOrder(orderId) {
+            openConfirm('Hapus Order?', 'Data transaksi ini akan dihapus dari daftar.', () => {
+                state.orders = state.orders.filter(o => o.id !== orderId);
+                saveState();
+                renderAll();
+                showToast('Order dihapus', '🗑️');
+            });
+        }
+
+        function renderAccounts() {
+            const grid = document.getElementById('accounts-grid');
+            grid.innerHTML = state.accounts.map(a => {
+                const avail = Math.max(0, a.totalSlots - a.usedSlots);
+                const pct = Math.min(100, Math.round((a.usedSlots / a.totalSlots) * 100));
+                const isShown = !!revealedPasswords[a.id];
+
+                let barColor = 'bg-secondaryDark';
+                let badge = `<span class="px-2.5 py-0.5 rounded-full bg-secondarySoft text-secondaryDark text-[10px] font-extrabold">Tersedia (${avail})</span>`;
+                if (pct >= 100) {
+                    barColor = 'bg-primaryDark';
+                    badge = `<span class="px-2.5 py-0.5 rounded-full bg-primarySoft text-primaryDark text-[10px] font-extrabold">Penuh</span>`;
+                } else if (pct >= 75) {
+                    barColor = 'bg-amber-400';
+                    badge = `<span class="px-2.5 py-0.5 rounded-full bg-amber-50 text-amber-600 text-[10px] font-extrabold">Hampir Penuh (${avail})</span>`;
+                }
+
+                return `
+                    <div class="bg-card rounded-3xl border border-cardBorder p-5 shadow-soft space-y-3.5">
+                        <div class="flex items-start justify-between gap-2">
+                            <div>
+                                <h3 class="font-cute font-bold text-base text-ink">${a.name}</h3>
+                                <p class="text-[11px] text-inkMuted">${a.notes || 'Tidak ada catatan'}</p>
+                            </div>
+                            ${badge}
+                        </div>
+
+                        <div class="p-3.5 rounded-2xl bg-bgMain border border-cardBorder/80 space-y-2 text-xs">
+                            <div class="flex items-center justify-between gap-2">
+                                <span class="text-inkMuted">Email:</span>
+                                <span class="font-bold text-ink truncate">${a.email}</span>
+                                <button onclick="copyText('${a.email}', 'Email disalin!')" class="text-primaryDark font-bold text-[11px] shrink-0">Salin</button>
+                            </div>
+                            <div class="flex items-center justify-between gap-2">
+                                <span class="text-inkMuted">Pass:</span>
+                                <span class="font-bold text-ink">${isShown ? a.password : '••••••••'}</span>
+                                <div class="flex gap-2 shrink-0">
+                                    <button onclick="togglePass('${a.id}')" class="text-secondaryDark font-bold text-[11px]">${isShown ? 'Tutup' : 'Lihat'}</button>
+                                    <button onclick="copyText('${a.password}', 'Password disalin!')" class="text-primaryDark font-bold text-[11px]">Salin</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="space-y-1.5">
+                            <div class="flex justify-between text-xs font-bold">
+                                <span class="text-inkMuted">Kapasitas Slot</span>
+                                <span class="text-ink">${a.usedSlots} / ${a.totalSlots} terpakai</span>
+                            </div>
+                            <div class="w-full h-2.5 rounded-full bg-bgMain overflow-hidden border border-cardBorder/60">
+                                <div class="h-full rounded-full transition-all duration-300 ${barColor}" style="width: ${pct}%"></div>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center justify-between pt-1">
+                            <div class="flex gap-1.5">
+                                <button onclick="adjustSlot('${a.id}', -1)" class="px-2.5 py-1.5 rounded-xl bg-bgMain border border-cardBorder text-xs font-bold hover:bg-primarySoft">- Slot</button>
+                                <button onclick="adjustSlot('${a.id}', 1)" class="px-2.5 py-1.5 rounded-xl bg-secondarySoft text-secondaryDark text-xs font-bold hover:opacity-90">+ Slot</button>
+                                ${avail > 0 ? `<button onclick="openOrderModal('${a.id}')" class="px-2.5 py-1.5 rounded-xl bg-primarySoft text-primaryDark text-xs font-bold hover:opacity-90">+ Order FH</button>` : ''}
+                            </div>
+                            <div class="flex gap-1">
+                                <button onclick="openAccountModal('${a.id}')" class="p-2 rounded-xl text-inkMuted hover:bg-bgMain hover:text-ink"><i data-lucide="pencil" class="w-4 h-4"></i></button>
+                                <button onclick="confirmDeleteAccount('${a.id}')" class="p-2 rounded-xl text-rose-400 hover:bg-rose-50"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+            lucide.createIcons();
+        }
+
+        function togglePass(id) {
+            revealedPasswords[id] = !revealedPasswords[id];
+            renderAccounts();
+        }
+
+        function adjustSlot(id, delta) {
+            const acc = state.accounts.find(a => a.id === id);
+            if (!acc) return;
+            const next = acc.usedSlots + delta;
+            if (next < 0 || next > acc.totalSlots) return;
+            acc.usedSlots = next;
+            saveState();
+            renderAll();
+        }
+
+        function openAccountModal(id = null) {
+            const isEdit = !!id;
+            document.getElementById('modal-account-title').textContent = isEdit ? 'Edit Akun FH' : '🍵 Tambah Akun FH';
+            if (isEdit) {
+                const a = state.accounts.find(x => x.id === id);
+                document.getElementById('acc-id').value = a.id;
+                document.getElementById('acc-name').value = a.name;
+                document.getElementById('acc-email').value = a.email;
+                document.getElementById('acc-password').value = a.password;
+                document.getElementById('acc-total').value = a.totalSlots;
+                document.getElementById('acc-used').value = a.usedSlots;
+                document.getElementById('acc-notes').value = a.notes;
+            } else {
+                document.getElementById('acc-id').value = '';
+                document.getElementById('acc-name').value = '';
+                document.getElementById('acc-email').value = '';
+                document.getElementById('acc-password').value = '';
+                document.getElementById('acc-total').value = 5;
+                document.getElementById('acc-used').value = 0;
+                document.getElementById('acc-notes').value = '';
+            }
+            openModal('modal-account');
+        }
+
+        function submitAccount(e) {
+            e.preventDefault();
+            const id = document.getElementById('acc-id').value;
+            const data = {
+                id: id || ('acc-' + Date.now()),
+                name: document.getElementById('acc-name').value.trim(),
+                email: document.getElementById('acc-email').value.trim(),
+                password: document.getElementById('acc-password').value.trim(),
+                totalSlots: Number(document.getElementById('acc-total').value) || 5,
+                usedSlots: Number(document.getElementById('acc-used').value) || 0,
+                notes: document.getElementById('acc-notes').value.trim()
+            };
+            if (id) {
+                const idx = state.accounts.findIndex(x => x.id === id);
+                if (idx >= 0) state.accounts[idx] = data;
+            } else {
+                state.accounts.unshift(data);
+            }
+            saveState();
+            closeModal('modal-account');
+            renderAll();
+            showToast('Akun FH disimpan & tersinkron ke Order Baru!', '🍵');
+        }
+
+        function confirmDeleteAccount(id) {
+            openConfirm('Hapus Akun FH?', 'Akun ini akan dihapus dari daftar stok.', () => {
+                state.accounts = state.accounts.filter(a => a.id !== id);
+                saveState();
+                renderAll();
+                showToast('Akun FH dihapus');
+            });
+        }
+
+        function renderCatalog() {
+            const grid = document.getElementById('catalog-grid');
+            grid.innerHTML = state.catalog.map(c => {
+                const cost = Number(c.cost || 0);
+                const price = Number(c.price || 0);
+                const profit = price - cost;
+
+                return `
+                    <div class="bg-card rounded-3xl border border-cardBorder p-5 shadow-soft flex flex-col justify-between gap-4">
+                        <div class="space-y-1.5">
+                            <div class="flex items-center justify-between gap-2">
+                                <span class="px-2.5 py-0.5 rounded-full bg-primarySoft text-primaryDark text-[10px] font-extrabold">${c.category}</span>
+                                <span class="text-[11px] font-bold text-secondaryDark">${c.duration}</span>
+                            </div>
+                            <h3 class="font-cute font-bold text-base text-ink pt-1">${c.name}</h3>
+                            <p class="text-xs text-inkMuted leading-relaxed">${c.desc}</p>
+                            <p class="text-[11px] font-semibold text-inkMuted pt-1">Modal: ${formatRp(cost)} • <span class="text-secondaryDark font-bold">Untung ${formatRp(profit)}</span></p>
+                        </div>
+                        <div class="flex items-center justify-between pt-3 border-t border-cardBorder/80">
+                            <p class="font-cute font-extrabold text-lg text-primaryDark">${formatRp(price)}</p>
+                            <div class="flex gap-1">
+                                <button onclick="openCatalogModal('${c.id}')" class="p-2 rounded-xl text-inkMuted hover:bg-bgMain hover:text-ink"><i data-lucide="pencil" class="w-4 h-4"></i></button>
+                                <button onclick="confirmDeleteCatalog('${c.id}')" class="p-2 rounded-xl text-rose-400 hover:bg-rose-50"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+            lucide.createIcons();
+        }
+
+        function openCatalogModal(id = null) {
+            document.getElementById('modal-catalog-title').textContent = id ? 'Edit Produk' : '✨ Tambah Produk Katalog';
+            if (id) {
+                const c = state.catalog.find(x => x.id === id);
+                document.getElementById('cat-id').value = c.id;
+                document.getElementById('cat-name').value = c.name;
+                document.getElementById('cat-category').value = c.category;
+                document.getElementById('cat-duration').value = c.duration;
+                document.getElementById('cat-cost').value = c.cost || 0;
+                document.getElementById('cat-price').value = c.price;
+                document.getElementById('cat-desc').value = c.desc;
+            } else {
+                document.getElementById('cat-id').value = '';
+                document.getElementById('cat-name').value = '';
+                document.getElementById('cat-category').value = 'Streaming';
+                document.getElementById('cat-duration').value = '1 Bulan';
+                document.getElementById('cat-cost').value = '';
+                document.getElementById('cat-price').value = '';
+                document.getElementById('cat-desc').value = '';
+            }
+            openModal('modal-catalog');
+        }
+
+        function submitCatalog(e) {
+            e.preventDefault();
+            const id = document.getElementById('cat-id').value;
+            const data = {
+                id: id || ('cat-' + Date.now()),
+                name: document.getElementById('cat-name').value.trim(),
+                category: document.getElementById('cat-category').value.trim(),
+                duration: document.getElementById('cat-duration').value.trim(),
+                cost: Number(document.getElementById('cat-cost').value) || 0,
+                price: Number(document.getElementById('cat-price').value) || 0,
+                desc: document.getElementById('cat-desc').value.trim()
+            };
+            if (id) {
+                const idx = state.catalog.findIndex(x => x.id === id);
+                if (idx >= 0) state.catalog[idx] = data;
+            } else {
+                state.catalog.unshift(data);
+            }
+            saveState();
+            closeModal('modal-catalog');
+            renderAll();
+            showToast('Produk katalog disimpan!', '✨');
+        }
+
+        function confirmDeleteCatalog(id) {
+            openConfirm('Hapus Produk?', 'Produk akan dihapus dari katalog.', () => {
+                state.catalog = state.catalog.filter(c => c.id !== id);
+                saveState();
+                renderAll();
+                showToast('Produk dihapus');
+            });
+        }
+
+        function setWaMode(mode) {
+            waMode = mode;
+            const btnO = document.getElementById('wa-mode-order');
+            const btnR = document.getElementById('wa-mode-reminder');
+            if (mode === 'order') {
+                btnO.className = 'flex-1 py-2 rounded-xl text-xs font-bold border bg-primaryDark text-white border-primaryDark';
+                btnR.className = 'flex-1 py-2 rounded-xl text-xs font-bold border bg-bgMain text-inkMuted border-cardBorder';
+            } else {
+                btnR.className = 'flex-1 py-2 rounded-xl text-xs font-bold border bg-primaryDark text-white border-primaryDark';
+                btnO.className = 'flex-1 py-2 rounded-xl text-xs font-bold border bg-bgMain text-inkMuted border-cardBorder';
+            }
+            renderReceiptAndWA();
+        }
+
+        function populateReceiptSelect() {
+            const sel = document.getElementById('receipt-order-select');
+            const prev = sel.value;
+            sel.innerHTML = state.orders.map(o => `<option value="${o.id}">${o.id} — ${o.buyer} (${o.productName})</option>`).join('');
+            if (prev && state.orders.some(o => o.id === prev)) sel.value = prev;
+        }
+
+        function renderReceiptAndWA() {
+            populateReceiptSelect();
+            const ordId = document.getElementById('receipt-order-select').value;
+            const ord = state.orders.find(o => o.id === ordId) || state.orders[0];
+            if (!ord) return;
+
+            const acc = state.accounts.find(a => a.id === ord.accountId);
+            const storeName = state.settings.storeName || 'Mitcha Store';
+            const durText = getDurationLabel(ord);
+
+            document.getElementById('rc-id').textContent = ord.id;
+            document.getElementById('rc-date').textContent = formatTanggalIndo(ord.orderDate);
+            document.getElementById('rc-buyer').textContent = ord.buyer;
+            document.getElementById('rc-wa').textContent = ord.wa;
+            document.getElementById('rc-product').textContent = ord.productName;
+            document.getElementById('rc-duration').textContent = durText;
+            document.getElementById('rc-expiry').textContent = formatTanggalIndo(ord.expiryDate);
+            document.getElementById('rc-payment').textContent = ord.payment;
+            document.getElementById('rc-total').textContent = formatRp(ord.price);
+
+            const wm = document.getElementById('receipt-wm-layer');
+            const wmLabel = storeName.toUpperCase();
+            wm.innerHTML = Array(20).fill(`<span class="receipt-wm-text">${wmLabel}</span>`).join('');
+
+            let msg = '';
+            if (waMode === 'order') {
+                msg = (state.settings.waTemplate || '')
+                    .replace(/\{nama\}/g, ord.buyer)
+                    .replace(/\{toko\}/g, storeName)
+                    .replace(/\{produk\}/g, ord.productName)
+                    .replace(/\{durasi\}/g, durText)
+                    .replace(/\{email\}/g, acc ? acc.email : '-')
+                    .replace(/\{password\}/g, acc ? acc.password : '-')
+                    .replace(/\{expired\}/g, formatTanggalIndo(ord.expiryDate))
+                    .replace(/\{harga\}/g, formatRp(ord.price));
+            } else {
+                msg = `Halo Kak ${ord.buyer}! 🌸\nSekadar mengingatkan nih, masa aktif *${ord.productName}* dari ${storeName} akan segera berakhir pada *${formatTanggalIndo(ord.expiryDate)}*.\n\nYuk perpanjang sekarang biar tetap bisa dipakai tanpa putus! Balas chat ini ya Kak 🍓🍵`;
+            }
+            document.getElementById('wa-message-preview').value = msg;
+        }
+
+        function openReceiptForOrder(orderId) {
+            waMode = 'order';
+            navigate('receipt');
+            document.getElementById('receipt-order-select').value = orderId;
+            setWaMode('order');
+        }
+
+        function quickSendReminder(orderId) {
+            waMode = 'reminder';
+            navigate('receipt');
+            document.getElementById('receipt-order-select').value = orderId;
+            setWaMode('reminder');
+        }
+
+        function copyWaMessage() {
+            copyText(document.getElementById('wa-message-preview').value, 'Pesan WA siap ditempel! 💬');
+        }
+
+        function copyReceiptText() {
+            const ordId = document.getElementById('receipt-order-select').value;
+            const ord = state.orders.find(o => o.id === ordId) || state.orders[0];
+            if (!ord) return;
+            const txt = [
+                `🍓 *${(state.settings.storeName || 'MITCHA STORE').toUpperCase()}* 🍵`,
+                `No: ${ord.id}`,
+                `Pembeli: ${ord.buyer}`,
+                `Produk: ${ord.productName} (${getDurationLabel(ord)})`,
+                `Aktif s/d: ${formatTanggalIndo(ord.expiryDate)}`,
+                `Bayar: ${ord.payment} • Total: *${formatRp(ord.price)}*`,
+                `Terima kasih sudah belanja! 🌸`
+            ].join('\n');
+            copyText(txt, 'Teks struk digital disalin! 🧾');
+        }
+
+        function sendDirectWA() {
+            const ordId = document.getElementById('receipt-order-select').value;
+            const ord = state.orders.find(o => o.id === ordId);
+            let phone = String(ord ? ord.wa : state.settings.adminWa).replace(/\D/g, '');
+            if (phone.startsWith('0')) phone = '62' + phone.slice(1);
+            const text = encodeURIComponent(document.getElementById('wa-message-preview').value);
+            window.open(`https://wa.me/${phone}?text=${text}`, '_blank');
+        }
+
+        function loadSettingsForm() {
+            document.getElementById('set-store-name').value = state.settings.storeName || 'Mitcha Store';
+            document.getElementById('set-admin-wa').value = state.settings.adminWa || '';
+            document.getElementById('set-wa-template').value = state.settings.waTemplate || '';
+        }
+
+        function saveSettings() {
+            state.settings.storeName = document.getElementById('set-store-name').value.trim() || 'Mitcha Store';
+            state.settings.adminWa = document.getElementById('set-admin-wa').value.trim();
+            state.settings.waTemplate = document.getElementById('set-wa-template').value;
+            saveState();
+            updateThemeUI();
+            showToast('Pengaturan toko disimpan!', '✨');
+        }
+
+        function exportDataJSON() {
+            const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `backup-mitcha-store-${todayISO(0)}.json`;
+            a.click();
+            URL.revokeObjectURL(url);
+            showToast('File backup JSON berhasil diunduh!', '📦');
+        }
+
+        function importDataJSON(e) {
+            const file = e.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(evt) {
+                try {
+                    const parsed = JSON.parse(evt.target.result);
+                    if (parsed.orders && parsed.accounts && parsed.catalog) {
+                        state = parsed;
+                        saveState();
+                        updateThemeUI();
+                        loadSettingsForm();
+                        renderAll();
+                        showToast('Data backup berhasil dipulihkan!', '🎉');
+                    } else {
+                        showToast('Format JSON tidak valid', '⚠️');
+                    }
+                } catch (err) {
+                    showToast('Gagal membaca file JSON', '⚠️');
+                }
+            };
+            reader.readAsText(file);
+            e.target.value = '';
+        }
+
+        function confirmResetDemo() {
+            openConfirm('Reset Data Demo?', 'Semua data sekarang akan diganti kembali ke data demo Strawberry Matcha.', () => {
+                state = createSeedData();
+                saveState();
+                updateThemeUI();
+                loadSettingsForm();
+                renderAll();
+                showToast('Data demo berhasil di-reset!', '🍓');
+            });
+        }
+
+        function renderAll() {
+            renderDashboard();
+            renderOrders();
+            renderAccounts();
+            renderCatalog();
+            renderReceiptAndWA();
+            lucide.createIcons();
         }
 
         window.addEventListener('DOMContentLoaded', () => {
-            renderFHOptions();
-            lucide.createIcons();
+            updateClock();
+            setInterval(updateClock, 30000);
+            updateThemeUI();
+            loadSettingsForm();
+            setOrderFilter('all');
+            setWaMode('order');
+            navigate('dashboard');
         });
     </script>
 </body>
