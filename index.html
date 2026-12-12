@@ -371,7 +371,7 @@
                                 <h3 class="font-cute font-bold text-base text-ink flex items-center gap-2">
                                     <span>⏰</span> Pengingat Jatuh Tempo (H-3)
                                 </h3>
-                                <p class="text-xs text-inkMuted">Kirim WA pengingat agar pelanggan perpanjang.</p>
+                                <p class="text-xs text-inkMuted">Kirim pesan pengingat agar pelanggan perpanjang.</p>
                             </div>
                         </div>
                         <div id="dashboard-reminders-list" class="space-y-2.5"></div>
@@ -408,7 +408,7 @@
                     <div class="flex flex-col sm:flex-row gap-3">
                         <div class="relative flex-1">
                             <i data-lucide="search" class="w-4 h-4 text-inkMuted absolute left-3.5 top-1/2 -translate-y-1/2"></i>
-                            <input type="text" id="order-search" oninput="renderOrders()" placeholder="Cari nama pembeli, produk, atau No. WA..." class="w-full pl-10 pr-4 py-2.5 rounded-2xl bg-bgMain border border-cardBorder text-xs sm:text-sm outline-none focus:border-primaryDark transition-colors">
+                            <input type="text" id="order-search" oninput="renderOrders()" placeholder="Cari nama pembeli, produk, jalur, atau kontak..." class="w-full pl-10 pr-4 py-2.5 rounded-2xl bg-bgMain border border-cardBorder text-xs sm:text-sm outline-none focus:border-primaryDark transition-colors">
                         </div>
                         <div class="flex gap-1.5 overflow-x-auto pb-1">
                             <button onclick="setOrderFilter('all')" data-of="all" class="of-btn px-3.5 py-2 rounded-full text-xs font-bold whitespace-nowrap transition-all">Semua</button>
@@ -458,8 +458,8 @@
                 <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
                     <div class="lg:col-span-6 bg-card rounded-3xl border border-cardBorder p-5 shadow-soft space-y-4">
                         <div>
-                            <h2 class="font-cute font-bold text-xl text-ink">Generator WA &amp; Struk Digital</h2>
-                            <p class="text-xs text-inkMuted">Pilih transaksi untuk membuat pesan WhatsApp ramah &amp; struk ber-watermark.</p>
+                            <h2 class="font-cute font-bold text-xl text-ink">Generator Pesan &amp; Struk Digital</h2>
+                            <p class="text-xs text-inkMuted">Pilih transaksi untuk membuat pesan pembeli (WA / Telegram / DM) &amp; struk ber-watermark.</p>
                         </div>
 
                         <div>
@@ -476,7 +476,7 @@
                         </div>
 
                         <div>
-                            <label class="text-xs font-bold text-ink block mb-1.5">Pratinjau Pesan WhatsApp</label>
+                            <label class="text-xs font-bold text-ink block mb-1.5">Pratinjau Pesan Pelanggan</label>
                             <textarea id="wa-message-preview" rows="8" class="w-full p-3.5 rounded-2xl bg-secondarySoft/60 border border-cardBorder text-xs leading-relaxed text-ink outline-none focus:border-secondaryDark"></textarea>
                         </div>
 
@@ -504,8 +504,9 @@
                                 <div class="space-y-1.5 text-xs border-b border-dashed border-cardBorder pb-4">
                                     <div class="flex justify-between"><span class="text-inkMuted">No. Invoice</span><span id="rc-id" class="font-bold text-ink">-</span></div>
                                     <div class="flex justify-between"><span class="text-inkMuted">Tanggal Order</span><span id="rc-date" class="font-semibold text-ink">-</span></div>
+                                    <div class="flex justify-between"><span class="text-inkMuted">Jalur Order</span><span id="rc-channel" class="font-bold text-primaryDark">-</span></div>
                                     <div class="flex justify-between"><span class="text-inkMuted">Pembeli</span><span id="rc-buyer" class="font-bold text-ink">-</span></div>
-                                    <div class="flex justify-between"><span class="text-inkMuted">No. WA</span><span id="rc-wa" class="font-semibold text-ink">-</span></div>
+                                    <div class="flex justify-between"><span class="text-inkMuted">Kontak</span><span id="rc-wa" class="font-semibold text-ink">-</span></div>
                                 </div>
 
                                 <div class="space-y-1.5 text-xs border-b border-dashed border-cardBorder pb-4">
@@ -595,8 +596,8 @@
 
                     <div class="space-y-4">
                         <div class="bg-card rounded-3xl border border-cardBorder p-5 shadow-soft space-y-3">
-                            <h2 class="font-cute font-bold text-lg text-ink">Template Pesan WA</h2>
-                            <p class="text-[11px] text-inkMuted">Gunakan variabel: <code>{nama}</code>, <code>{produk}</code>, <code>{durasi}</code>, <code>{tanggal}</code>, <code>{expired}</code>, <code>{email}</code>, <code>{password}</code>, <code>{harga}</code>, <code>{toko}</code></p>
+                            <h2 class="font-cute font-bold text-lg text-ink">Template Pesan Pelanggan</h2>
+                            <p class="text-[11px] text-inkMuted">Gunakan variabel: <code>{nama}</code>, <code>{jalur}</code>, <code>{produk}</code>, <code>{durasi}</code>, <code>{tanggal}</code>, <code>{expired}</code>, <code>{email}</code>, <code>{password}</code>, <code>{harga}</code>, <code>{toko}</code></p>
                             <textarea id="set-wa-template" rows="4" class="w-full p-3 rounded-2xl bg-bgMain border border-cardBorder text-xs outline-none focus:border-primaryDark"></textarea>
                             <button onclick="saveSettings()" class="px-4 py-2 rounded-xl bg-secondaryDark text-white text-xs font-bold">Simpan Template</button>
                         </div>
@@ -646,7 +647,7 @@
         </button>
     </nav>
 
-    <!-- ==================== MODAL: TAMBAH ORDER BARU (SINKRON AKUN FH + TANGGAL ORDER) ==================== -->
+    <!-- ==================== MODAL: TAMBAH ORDER BARU ==================== -->
     <div id="modal-order" class="fixed inset-0 z-50 bg-[#4A3B3C]/40 backdrop-blur-xs hidden items-center justify-center p-4">
         <div class="bg-card rounded-3xl border border-cardBorder w-full max-w-md max-h-[90vh] overflow-y-auto p-6 shadow-2xl space-y-4 animate-float-in">
             <div class="flex items-center justify-between">
@@ -669,12 +670,26 @@
                     <select id="ord-product" onchange="onSelectOrderProduct()" class="w-full px-3.5 py-2.5 rounded-2xl bg-bgMain border border-cardBorder text-sm font-semibold outline-none focus:border-primaryDark"></select>
                 </div>
 
+                <!-- Jalur / Sumber Order -->
+                <div>
+                    <label for="ord-channel" class="text-xs font-bold text-ink block mb-1">Jalur / Sumber Order</label>
+                    <select id="ord-channel" onchange="onChangeOrderChannel()" class="w-full px-3.5 py-2.5 rounded-2xl bg-bgMain border border-cardBorder text-sm font-semibold outline-none focus:border-primaryDark">
+                        <option value="WhatsApp" selected>WhatsApp</option>
+                        <option value="Telegram">Telegram</option>
+                        <option value="DM Instagram">DM Instagram</option>
+                        <option value="DM TikTok">DM TikTok</option>
+                        <option value="DM X">DM X</option>
+                        <option value="Lainnya">Lainnya (isi sendiri)</option>
+                    </select>
+                    <input type="text" id="ord-channel-custom" placeholder="Tulis jalur order, misal: Discord / Line / Shopee" class="hidden mt-2 w-full px-3.5 py-2.5 rounded-2xl bg-bgMain border border-cardBorder text-sm outline-none focus:border-primaryDark">
+                </div>
+
                 <div>
                     <label class="text-xs font-bold text-ink block mb-1">Nama Pembeli</label>
                     <input type="text" id="ord-buyer" required placeholder="cth. Salsa Aulia" class="w-full px-3.5 py-2.5 rounded-2xl bg-bgMain border border-cardBorder text-sm outline-none focus:border-primaryDark">
                 </div>
                 <div>
-                    <label class="text-xs font-bold text-ink block mb-1">Nomor WhatsApp</label>
+                    <label id="ord-wa-label" for="ord-wa" class="text-xs font-bold text-ink block mb-1">Nomor WhatsApp</label>
                     <input type="text" id="ord-wa" required placeholder="0812xxxxxxxx" class="w-full px-3.5 py-2.5 rounded-2xl bg-bgMain border border-cardBorder text-sm outline-none focus:border-primaryDark">
                 </div>
 
@@ -889,6 +904,9 @@
             const cat = state.catalog.find(c => c.name === ord.productName);
             return cat ? Number(cat.cost || 0) : 0;
         }
+        function getOrderChannel(ord) {
+            return ord.channel || 'WhatsApp';
+        }
 
         function createSeedData() {
             return {
@@ -896,7 +914,7 @@
                     storeName: 'Mitcha Store',
                     adminWa: '6281234567890',
                     theme: 'strawberry-matcha',
-                    waTemplate: `Halo Kak {nama}! 🌸\nTerima kasih sudah order di {toko} 🍓🍵\n\nBerikut detail pesanan Kakak:\n• Produk: {produk}\n• Tanggal Order: {tanggal}\n• Durasi: {durasi}\n• Email: {email}\n• Password: {password}\n• Aktif s/d: {expired}\n• Total: {harga}\n\nMohon tidak mengubah email/password ya Kak. Garansi penuh selama masa aktif! ✨`
+                    waTemplate: `Halo Kak {nama}! 🌸\nTerima kasih sudah order via {jalur} di {toko} 🍓🍵\n\nBerikut detail pesanan Kakak:\n• Produk: {produk}\n• Tanggal Order: {tanggal}\n• Durasi: {durasi}\n• Email: {email}\n• Password: {password}\n• Aktif s/d: {expired}\n• Total: {harga}\n\nMohon tidak mengubah email/password ya Kak. Garansi penuh selama masa aktif! ✨`
                 },
                 catalog: [
                     { id: 'cat-1', name: 'Netflix Premium 4K (Sharing)', category: 'Streaming', duration: '1 Bulan', cost: 24000, price: 35000, desc: 'Resolusi 4K UHD, 1 profil privat pakai PIN, anti-limit.' },
@@ -912,17 +930,17 @@
                     { id: 'acc-4', name: 'YouTube Premium', email: 'mitcha.yt02@gmail.com', password: 'YtCreamy99!', notes: 'FH utama YouTube' }
                 ],
                 orders: [
-                    { id: 'MS-101', buyer: 'Nadia Putri', wa: '081234561122', productName: 'Netflix Premium 4K (Sharing)', accountId: 'acc-1', durationMonths: 1, durationLabel: '1 Bulan', cost: 24000, price: 35000, payment: 'QRIS', status: 'Aktif', orderDate: todayISO(-28), expiryDate: todayISO(2), note: '' },
-                    { id: 'MS-102', buyer: 'Dinda Maharani', wa: '085712349900', productName: 'Spotify Family (Plan)', accountId: 'acc-2', durationMonths: 1, durationLabel: '1 Bulan', cost: 13000, price: 20000, payment: 'DANA', status: 'Aktif', orderDate: todayISO(-29), expiryDate: todayISO(1), note: '' },
-                    { id: 'MS-103', buyer: 'Bima Saputra', wa: '081388776655', productName: 'Canva Pro Team', accountId: 'acc-3', durationMonths: 3, durationLabel: '3 Bulan', cost: 24000, price: 45000, payment: 'GoPay', status: 'Aktif', orderDate: todayISO(-10), expiryDate: todayISO(80), note: '' },
-                    { id: 'MS-104', buyer: 'Salsa Aulia', wa: '082144556677', productName: 'Netflix Premium 4K (Sharing)', accountId: 'acc-1', durationMonths: 1, durationLabel: '1 Bulan', cost: 24000, price: 35000, payment: 'QRIS', status: 'Aktif', orderDate: todayISO(-5), expiryDate: todayISO(25), note: '' },
-                    { id: 'MS-105', buyer: 'Rafi Pratama', wa: '081299008811', productName: 'YouTube Premium + Music', accountId: 'acc-4', durationMonths: 1, durationLabel: '1 Bulan', cost: 11000, price: 18000, payment: 'Transfer Bank', status: 'Klaim Garansi', orderDate: todayISO(-12), expiryDate: todayISO(18), note: 'Minta invite ulang karena verifikasi family.' },
-                    { id: 'MS-106', buyer: 'Keisha Laras', wa: '085644332211', productName: 'Spotify Family (Plan)', accountId: 'acc-2', durationMonths: 1, durationLabel: '1 Bulan', cost: 13000, price: 20000, payment: 'QRIS', status: 'Expired', orderDate: todayISO(-35), expiryDate: todayISO(-5), note: '' }
+                    { id: 'MS-101', buyer: 'Nadia Putri', channel: 'WhatsApp', wa: '081234561122', productName: 'Netflix Premium 4K (Sharing)', accountId: 'acc-1', durationMonths: 1, durationLabel: '1 Bulan', cost: 24000, price: 35000, payment: 'QRIS', status: 'Aktif', orderDate: todayISO(-28), expiryDate: todayISO(2), note: '' },
+                    { id: 'MS-102', buyer: 'Dinda Maharani', channel: 'Telegram', wa: '@dindamhrn', productName: 'Spotify Family (Plan)', accountId: 'acc-2', durationMonths: 1, durationLabel: '1 Bulan', cost: 13000, price: 20000, payment: 'DANA', status: 'Aktif', orderDate: todayISO(-29), expiryDate: todayISO(1), note: '' },
+                    { id: 'MS-103', buyer: 'Bima Saputra', channel: 'DM Instagram', wa: '@bimasptra', productName: 'Canva Pro Team', accountId: 'acc-3', durationMonths: 3, durationLabel: '3 Bulan', cost: 24000, price: 45000, payment: 'GoPay', status: 'Aktif', orderDate: todayISO(-10), expiryDate: todayISO(80), note: '' },
+                    { id: 'MS-104', buyer: 'Salsa Aulia', channel: 'DM TikTok', wa: '@salsa.aulia', productName: 'Netflix Premium 4K (Sharing)', accountId: 'acc-1', durationMonths: 1, durationLabel: '1 Bulan', cost: 24000, price: 35000, payment: 'QRIS', status: 'Aktif', orderDate: todayISO(-5), expiryDate: todayISO(25), note: '' },
+                    { id: 'MS-105', buyer: 'Rafi Pratama', channel: 'DM X', wa: '@rafipratama_x', productName: 'YouTube Premium + Music', accountId: 'acc-4', durationMonths: 1, durationLabel: '1 Bulan', cost: 11000, price: 18000, payment: 'Transfer Bank', status: 'Klaim Garansi', orderDate: todayISO(-12), expiryDate: todayISO(18), note: 'Minta invite ulang karena verifikasi family.' },
+                    { id: 'MS-106', buyer: 'Keisha Laras', channel: 'WhatsApp', wa: '085644332211', productName: 'Spotify Family (Plan)', accountId: 'acc-2', durationMonths: 1, durationLabel: '1 Bulan', cost: 13000, price: 20000, payment: 'QRIS', status: 'Expired', orderDate: todayISO(-35), expiryDate: todayISO(-5), note: '' }
                 ]
             };
         }
 
-        const STORAGE_KEY = 'mitcha_store_strawberry_v3';
+        const STORAGE_KEY = 'mitcha_store_strawberry_v4';
         let state = JSON.parse(localStorage.getItem(STORAGE_KEY)) || createSeedData();
         let currentView = 'dashboard';
         let orderFilter = 'all';
@@ -1101,10 +1119,10 @@
                                     <span class="font-bold text-sm text-ink truncate">${o.buyer}</span>
                                     <span class="px-2 py-0.5 rounded-full bg-card text-primaryDark text-[10px] font-extrabold border border-cardBorder shrink-0">${diff === 0 ? 'Hari ini!' : `H-${diff}`}</span>
                                 </div>
-                                <p class="text-[11px] text-inkMuted truncate">${o.productName}</p>
+                                <p class="text-[11px] text-inkMuted truncate">${o.productName} • ${getOrderChannel(o)}</p>
                             </div>
                             <button onclick="quickSendReminder('${o.id}')" class="px-3 py-2 rounded-xl bg-primaryDark text-white text-[11px] font-bold shrink-0 shadow-xs hover:opacity-95">
-                                Kirim WA
+                                Kirim Pesan
                             </button>
                         </div>
                     `;
@@ -1116,7 +1134,7 @@
             recList.innerHTML = recents.map(o => `
                 <div onclick="openReceiptForOrder('${o.id}')" class="cursor-pointer p-3.5 rounded-2xl bg-bgMain border border-cardBorder/80 hover:border-primary flex items-center justify-between gap-2 transition-colors">
                     <div class="min-w-0">
-                        <p class="font-bold text-sm text-ink truncate">${o.buyer} <span class="text-[11px] font-semibold text-inkMuted">• ${o.id}</span></p>
+                        <p class="font-bold text-sm text-ink truncate">${o.buyer} <span class="text-[11px] font-semibold text-inkMuted">• ${o.id} • ${getOrderChannel(o)}</span></p>
                         <p class="text-[11px] text-inkMuted truncate">${o.productName} • ${formatTanggalIndo(o.orderDate)}</p>
                     </div>
                     <div class="text-right shrink-0">
@@ -1144,7 +1162,8 @@
             const container = document.getElementById('orders-container');
 
             const filtered = state.orders.filter(o => {
-                const matchQ = !q || o.buyer.toLowerCase().includes(q) || o.productName.toLowerCase().includes(q) || o.wa.includes(q) || o.id.toLowerCase().includes(q);
+                const ch = getOrderChannel(o).toLowerCase();
+                const matchQ = !q || o.buyer.toLowerCase().includes(q) || o.productName.toLowerCase().includes(q) || o.wa.toLowerCase().includes(q) || ch.includes(q) || o.id.toLowerCase().includes(q);
                 if (!matchQ) return false;
                 if (orderFilter === 'all') return true;
                 if (orderFilter === 'expiring') {
@@ -1164,6 +1183,7 @@
                 const acc = state.accounts.find(a => a.id === o.accountId);
                 const cost = getOrderCost(o);
                 const profit = Number(o.price || 0) - cost;
+                const channel = getOrderChannel(o);
 
                 let badgeClass = 'bg-secondarySoft text-secondaryDark';
                 if (o.status === 'Expired') badgeClass = 'bg-rose-50 text-rose-500';
@@ -1177,12 +1197,13 @@
                                 <div class="flex items-center gap-2 flex-wrap">
                                     <span class="px-2 py-0.5 rounded-lg bg-card border border-cardBorder text-[10px] font-extrabold text-primaryDark">${o.id}</span>
                                     <h3 class="font-bold text-sm text-ink">${o.buyer}</h3>
+                                    <span class="px-2 py-0.5 rounded-full bg-card border border-cardBorder text-[10px] font-bold text-ink">${channel}</span>
                                     <span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold ${badgeClass}">
                                         ${o.status === 'Aktif' && diff >= 0 && diff <= 3 ? `Segera Expired (H-${diff})` : o.status}
                                     </span>
                                 </div>
                                 <p class="text-xs font-semibold text-ink mt-1">${o.productName} <span class="text-inkMuted">• ${getDurationLabel(o)}</span></p>
-                                <p class="text-[11px] text-inkMuted mt-0.5">Order: <strong>${formatTanggalIndo(o.orderDate)}</strong> • WA: ${o.wa} • FH: ${acc ? `${acc.name} (${acc.email})` : '-'} • s/d <strong>${formatTanggalIndo(o.expiryDate)}</strong></p>
+                                <p class="text-[11px] text-inkMuted mt-0.5">Order: <strong>${formatTanggalIndo(o.orderDate)}</strong> • ${channel}: <strong>${o.wa}</strong> • FH: ${acc ? `${acc.name} (${acc.email})` : '-'} • s/d <strong>${formatTanggalIndo(o.expiryDate)}</strong></p>
                                 ${o.note ? `<p class="text-[11px] text-amber-700 bg-amber-50/80 px-2.5 py-1 rounded-xl mt-1.5 inline-block">📝 ${o.note}</p>` : ''}
                             </div>
                             <div class="text-right">
@@ -1200,7 +1221,7 @@
                                 <i data-lucide="shield-check" class="w-3.5 h-3.5"></i> Klaim Garansi
                             </button>
                             <button onclick="openReceiptForOrder('${o.id}')" class="px-3 py-1.5 rounded-xl bg-primarySoft text-primaryDark text-[11px] font-bold hover:opacity-90 flex items-center gap-1">
-                                <i data-lucide="receipt" class="w-3.5 h-3.5"></i> Struk &amp; WA
+                                <i data-lucide="receipt" class="w-3.5 h-3.5"></i> Struk &amp; Pesan
                             </button>
                             <button onclick="confirmDeleteOrder('${o.id}')" class="px-2.5 py-1.5 rounded-xl text-rose-500 hover:bg-rose-50 text-[11px] font-bold flex items-center gap-1 ml-auto">
                                 <i data-lucide="trash-2" class="w-3.5 h-3.5"></i> Hapus
@@ -1210,6 +1231,33 @@
                 `;
             }).join('');
             lucide.createIcons();
+        }
+
+        function onChangeOrderChannel() {
+            const ch = document.getElementById('ord-channel').value;
+            const customInput = document.getElementById('ord-channel-custom');
+            const waLabel = document.getElementById('ord-wa-label');
+            const waInput = document.getElementById('ord-wa');
+
+            if (ch === 'Lainnya') {
+                customInput.classList.remove('hidden');
+                customInput.required = true;
+            } else {
+                customInput.classList.add('hidden');
+                customInput.required = false;
+                customInput.value = '';
+            }
+
+            if (ch === 'WhatsApp') {
+                waLabel.textContent = 'Nomor WhatsApp';
+                waInput.placeholder = '0812xxxxxxxx';
+            } else if (ch === 'Telegram') {
+                waLabel.textContent = 'Username Telegram / No. HP';
+                waInput.placeholder = '@username_tg atau 0812xxxxxxxx';
+            } else {
+                waLabel.textContent = `Username / Kontak (${ch})`;
+                waInput.placeholder = '@username_pembeli';
+            }
         }
 
         function openOrderModal(preselectedAccountId = null) {
@@ -1226,6 +1274,9 @@
             } else if (state.accounts.length > 0) {
                 aSel.value = state.accounts[0].id;
             }
+
+            document.getElementById('ord-channel').value = 'WhatsApp';
+            onChangeOrderChannel();
 
             document.getElementById('ord-date').value = todayISO(0);
             document.getElementById('ord-duration-val').value = 1;
@@ -1271,6 +1322,9 @@
         function submitNewOrder(e) {
             e.preventDefault();
             const buyer = document.getElementById('ord-buyer').value.trim();
+            const channelSel = document.getElementById('ord-channel').value;
+            const channelCustom = document.getElementById('ord-channel-custom').value.trim();
+            const channel = channelSel === 'Lainnya' ? (channelCustom || 'Lainnya') : channelSel;
             const wa = document.getElementById('ord-wa').value.trim();
             const catId = document.getElementById('ord-product').value;
             const accountId = document.getElementById('ord-account').value;
@@ -1296,6 +1350,7 @@
             const newOrder = {
                 id: newId,
                 buyer,
+                channel,
                 wa,
                 productName,
                 accountId,
@@ -1315,8 +1370,9 @@
             saveState();
             closeModal('modal-order');
             e.target.reset();
+            onChangeOrderChannel();
             renderAll();
-            showToast(`Order ${newId} (${formatTanggalIndo(orderDate)}) disimpan!`, '🎉');
+            showToast(`Order ${newId} via ${channel} disimpan!`, '🎉');
         }
 
         function extendOrder(orderId) {
@@ -1573,7 +1629,7 @@
         function populateReceiptSelect() {
             const sel = document.getElementById('receipt-order-select');
             const prev = sel.value;
-            sel.innerHTML = state.orders.map(o => `<option value="${o.id}">${o.id} — ${o.buyer} (${o.productName})</option>`).join('');
+            sel.innerHTML = state.orders.map(o => `<option value="${o.id}">${o.id} — ${o.buyer} (${getOrderChannel(o)} • ${o.productName})</option>`).join('');
             if (prev && state.orders.some(o => o.id === prev)) sel.value = prev;
         }
 
@@ -1587,9 +1643,11 @@
             const storeName = state.settings.storeName || 'Mitcha Store';
             const durText = getDurationLabel(ord);
             const orderDateText = formatTanggalIndo(ord.orderDate);
+            const channel = getOrderChannel(ord);
 
             document.getElementById('rc-id').textContent = ord.id;
             document.getElementById('rc-date').textContent = orderDateText;
+            document.getElementById('rc-channel').textContent = channel;
             document.getElementById('rc-buyer').textContent = ord.buyer;
             document.getElementById('rc-wa').textContent = ord.wa;
             document.getElementById('rc-product').textContent = ord.productName;
@@ -1606,6 +1664,7 @@
             if (waMode === 'order') {
                 msg = (state.settings.waTemplate || '')
                     .replace(/\{nama\}/g, ord.buyer)
+                    .replace(/\{jalur\}/g, channel)
                     .replace(/\{toko\}/g, storeName)
                     .replace(/\{produk\}/g, ord.productName)
                     .replace(/\{tanggal\}/g, orderDateText)
@@ -1615,7 +1674,7 @@
                     .replace(/\{expired\}/g, formatTanggalIndo(ord.expiryDate))
                     .replace(/\{harga\}/g, formatRp(ord.price));
             } else {
-                msg = `Halo Kak ${ord.buyer}! 🌸\nSekadar mengingatkan nih, masa aktif *${ord.productName}* dari ${storeName} akan segera berakhir pada *${formatTanggalIndo(ord.expiryDate)}*.\n\nYuk perpanjang sekarang biar tetap bisa dipakai tanpa putus! Balas chat ini ya Kak 🍓🍵`;
+                msg = `Halo Kak ${ord.buyer}! 🌸\nSekadar mengingatkan nih, masa aktif *${ord.productName}* dari ${storeName} akan segera berakhir pada *${formatTanggalIndo(ord.expiryDate)}*.\n\nYuk perpanjang sekarang lewat ${channel} biar tetap bisa dipakai tanpa putus! Balas chat ini ya Kak 🍓🍵`;
             }
             document.getElementById('wa-message-preview').value = msg;
         }
@@ -1635,7 +1694,7 @@
         }
 
         function copyWaMessage() {
-            copyText(document.getElementById('wa-message-preview').value, 'Pesan WA siap ditempel! 💬');
+            copyText(document.getElementById('wa-message-preview').value, 'Pesan siap disalin & ditempel! 💬');
         }
 
         function copyReceiptText() {
@@ -1646,7 +1705,8 @@
                 `🍓 *${(state.settings.storeName || 'MITCHA STORE').toUpperCase()}* 🍵`,
                 `No: ${ord.id}`,
                 `Tanggal Order: ${formatTanggalIndo(ord.orderDate)}`,
-                `Pembeli: ${ord.buyer}`,
+                `Jalur: ${getOrderChannel(ord)}`,
+                `Pembeli: ${ord.buyer} (${ord.wa})`,
                 `Produk: ${ord.productName} (${getDurationLabel(ord)})`,
                 `Aktif s/d: ${formatTanggalIndo(ord.expiryDate)}`,
                 `Bayar: ${ord.payment} • Total: *${formatRp(ord.price)}*`,
@@ -1658,7 +1718,8 @@
         function sendDirectWA() {
             const ordId = document.getElementById('receipt-order-select').value;
             const ord = state.orders.find(o => o.id === ordId);
-            let phone = String(ord ? ord.wa : state.settings.adminWa).replace(/\D/g, '');
+            const rawWa = ord && getOrderChannel(ord) === 'WhatsApp' ? ord.wa : state.settings.adminWa;
+            let phone = String(rawWa || '').replace(/\D/g, '');
             if (phone.startsWith('0')) phone = '62' + phone.slice(1);
             const text = encodeURIComponent(document.getElementById('wa-message-preview').value);
             window.open(`https://wa.me/${phone}?text=${text}`, '_blank');
