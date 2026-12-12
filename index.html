@@ -118,13 +118,11 @@
             transition: background-color 0.3s ease, color 0.3s ease;
         }
 
-        /* Custom scrollbar */
         ::-webkit-scrollbar { width: 6px; height: 6px; }
         ::-webkit-scrollbar-track { background: transparent; }
         ::-webkit-scrollbar-thumb { background: var(--border-card); border-radius: 99px; }
         ::-webkit-scrollbar-thumb:hover { background: var(--primary); }
 
-        /* Smooth view transition */
         @keyframes floatIn {
             from { opacity: 0; transform: translateY(8px); }
             to { opacity: 1; transform: translateY(0); }
@@ -133,7 +131,6 @@
             animation: floatIn 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
         }
 
-        /* Watermark diagonal untuk Struk Digital */
         .receipt-watermark-wrap {
             position: relative;
             overflow: hidden;
@@ -163,7 +160,6 @@
             white-space: nowrap;
         }
 
-        /* Print styling khusus struk */
         @media print {
             body * { visibility: hidden; }
             #printable-receipt-area, #printable-receipt-area * { visibility: visible; }
@@ -189,7 +185,6 @@
 
     <!-- ==================== SIDEBAR (DESKTOP) & DRAWER (MOBILE) ==================== -->
     <aside id="sidebar" class="fixed top-0 left-0 bottom-0 w-72 bg-card/95 backdrop-blur-md border-r border-cardBorder z-50 transform -translate-x-full lg:translate-x-0 transition-transform duration-300 ease-out flex flex-col shadow-soft">
-        <!-- Brand Logo -->
         <div class="p-5 border-b border-cardBorder flex items-center justify-between">
             <div class="flex items-center gap-3">
                 <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-primarySoft via-white to-secondarySoft border border-cardBorder flex items-center justify-center text-2xl shadow-sm">
@@ -208,7 +203,6 @@
             </button>
         </div>
 
-        <!-- Menu Navigasi -->
         <nav class="flex-1 overflow-y-auto px-3.5 py-4 space-y-1.5">
             <p class="px-3 text-[10px] font-extrabold uppercase tracking-widest text-inkMuted/70 mb-2">Menu Utama</p>
             
@@ -232,7 +226,7 @@
                     <i data-lucide="key-round" class="w-4 h-4"></i>
                     Akun &amp; FH
                 </span>
-                <span id="nav-badge-slots" class="px-2 py-0.5 rounded-full text-[11px] font-extrabold bg-secondarySoft text-secondaryDark">0</span>
+                <span id="nav-badge-accounts" class="px-2 py-0.5 rounded-full text-[11px] font-extrabold bg-secondarySoft text-secondaryDark">0</span>
             </button>
 
             <button onclick="navigate('catalog')" data-nav="catalog" class="nav-btn w-full flex items-center justify-between px-3.5 py-3 rounded-2xl text-sm font-bold transition-all">
@@ -259,7 +253,6 @@
             </button>
         </nav>
 
-        <!-- Sidebar Mini Theme Switcher -->
         <div class="p-4 border-t border-cardBorder space-y-2.5">
             <p class="text-[11px] font-bold text-inkMuted text-center">Pilih Nuansa Toko</p>
             <div class="flex items-center justify-center gap-2.5">
@@ -274,7 +267,6 @@
     <!-- ==================== MAIN LAYOUT ==================== -->
     <div class="lg:pl-72 min-h-screen flex flex-col">
 
-        <!-- Sticky Top Header -->
         <header class="sticky top-0 z-30 bg-bgMain/85 backdrop-blur-md border-b border-cardBorder/80">
             <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between gap-3">
                 <div class="flex items-center gap-3 min-w-0">
@@ -301,12 +293,10 @@
             </div>
         </header>
 
-        <!-- Main Content Container -->
         <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-5 pb-28 lg:pb-10 space-y-5">
 
             <!-- ==================== VIEW: RINGKASAN DASHBOARD ==================== -->
             <section id="view-dashboard" class="view-section space-y-5 animate-float-in">
-                <!-- Cute Welcome Banner -->
                 <div class="rounded-3xl bg-gradient-to-r from-primarySoft via-card to-secondarySoft border border-cardBorder p-5 sm:p-6 shadow-soft flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                     <div class="space-y-1">
                         <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-card border border-cardBorder text-[11px] font-bold text-primaryDark">
@@ -315,19 +305,19 @@
                         <h2 class="font-cute font-bold text-xl sm:text-2xl text-ink pt-1">
                             Kelola <span class="store-name-display text-primaryDark">Mitcha Store</span> makin manis &amp; rapi!
                         </h2>
-                        <p class="text-xs sm:text-sm text-inkMuted">Data FH yang sudah dicatat otomatis tersinkron ke form Order Baru &amp; potong slot otomatis.</p>
+                        <p class="text-xs sm:text-sm text-inkMuted">Data FH yang sudah dicatat otomatis muncul saat buka form Order Baru.</p>
                     </div>
                     <div class="flex gap-2 shrink-0">
                         <button onclick="openOrderModal()" class="px-4 py-2.5 rounded-2xl bg-secondaryDark text-white text-xs font-bold shadow-sm hover:opacity-95 flex items-center gap-1.5">
                             <i data-lucide="plus-circle" class="w-4 h-4"></i> Catat Order
                         </button>
                         <button onclick="navigate('accounts')" class="px-4 py-2.5 rounded-2xl bg-card border border-cardBorder text-ink text-xs font-bold hover:bg-primarySoft transition-colors">
-                            Cek Slot FH
+                            Data FH
                         </button>
                     </div>
                 </div>
 
-                <!-- 4 Statistik Lucu -->
+                <!-- 4 Statistik -->
                 <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
                     <div class="bg-card rounded-3xl border border-cardBorder p-4 sm:p-5 shadow-soft space-y-2.5">
                         <div class="flex items-center justify-between">
@@ -353,13 +343,13 @@
 
                     <div onclick="navigate('accounts')" class="cursor-pointer bg-card rounded-3xl border border-cardBorder p-4 sm:p-5 shadow-soft space-y-2.5 hover:border-secondary transition-colors">
                         <div class="flex items-center justify-between">
-                            <span class="text-xs font-bold text-inkMuted">Slot Tersedia</span>
+                            <span class="text-xs font-bold text-inkMuted">Akun FH Tercatat</span>
                             <div class="w-9 h-9 rounded-2xl bg-secondarySoft text-secondaryDark flex items-center justify-center">
                                 <i data-lucide="key-round" class="w-4 h-4"></i>
                             </div>
                         </div>
-                        <p id="stat-available-slots" class="font-cute font-bold text-lg sm:text-2xl text-ink">0</p>
-                        <p id="stat-slots-sub" class="text-[11px] font-semibold text-inkMuted">dari 0 akun FH</p>
+                        <p id="stat-total-accounts" class="font-cute font-bold text-lg sm:text-2xl text-ink">0</p>
+                        <p class="text-[11px] font-semibold text-inkMuted">Siap dipakai di Order Baru</p>
                     </div>
 
                     <div onclick="setOrderFilter('expiring'); navigate('orders');" class="cursor-pointer bg-card rounded-3xl border border-cardBorder p-4 sm:p-5 shadow-soft space-y-2.5 hover:border-primaryDark transition-colors">
@@ -374,9 +364,7 @@
                     </div>
                 </div>
 
-                <!-- Grid 2 Kolom: Pengingat Jatuh Tempo & Order Terbaru -->
                 <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
-                    <!-- Pengingat Jatuh Tempo -->
                     <div class="bg-card rounded-3xl border border-cardBorder p-5 shadow-soft space-y-4">
                         <div class="flex items-center justify-between">
                             <div>
@@ -389,7 +377,6 @@
                         <div id="dashboard-reminders-list" class="space-y-2.5"></div>
                     </div>
 
-                    <!-- Order Terbaru -->
                     <div class="bg-card rounded-3xl border border-cardBorder p-5 shadow-soft space-y-4">
                         <div class="flex items-center justify-between">
                             <div>
@@ -418,7 +405,6 @@
                         </button>
                     </div>
 
-                    <!-- Search & Filter Pills -->
                     <div class="flex flex-col sm:flex-row gap-3">
                         <div class="relative flex-1">
                             <i data-lucide="search" class="w-4 h-4 text-inkMuted absolute left-3.5 top-1/2 -translate-y-1/2"></i>
@@ -442,7 +428,7 @@
                 <div class="bg-card rounded-3xl border border-cardBorder p-5 shadow-soft flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                     <div>
                         <h2 class="font-cute font-bold text-xl text-ink">Manajemen Akun &amp; FH</h2>
-                        <p class="text-xs text-inkMuted">Akun FH yang ditambahkan di sini otomatis muncul dan terisi saat catat Order Baru.</p>
+                        <p class="text-xs text-inkMuted">Simpan data FH di sini agar otomatis muncul dan terisi saat catat Order Baru.</p>
                     </div>
                     <button onclick="openAccountModal()" class="px-4 py-2.5 rounded-2xl bg-secondaryDark text-white text-xs font-bold flex items-center justify-center gap-1.5 shadow-sm">
                         <i data-lucide="plus" class="w-4 h-4"></i> Tambah Akun FH
@@ -669,13 +655,13 @@
             </div>
             <form onsubmit="submitNewOrder(event)" class="space-y-3">
                 <div>
-                    <label class="text-xs font-bold text-ink block mb-1">Akun / FH yang Dipakai <span class="text-secondaryDark">(Sinkron otomatis)</span></label>
+                    <label class="text-xs font-bold text-ink block mb-1">Akun / FH yang Dipakai <span class="text-secondaryDark">(Otomatis dari data FH)</span></label>
                     <select id="ord-account" onchange="onSelectOrderAccount()" class="w-full px-3.5 py-2.5 rounded-2xl bg-bgMain border border-cardBorder text-xs font-semibold outline-none focus:border-secondaryDark"></select>
                 </div>
 
-                <!-- Auto-fill Strip dari Akun FH -->
+                <!-- Auto-fill Info dari Akun FH -->
                 <div id="ord-fh-autofill" class="px-3.5 py-2.5 rounded-2xl bg-secondarySoft border border-secondary/60 text-[11px] font-semibold text-[#2E6B33] leading-relaxed">
-                    Pilih akun FH untuk sinkronisasi otomatis email, sisa slot, dan catatan FH.
+                    Pilih akun FH untuk menampilkan data otomatisnya.
                 </div>
 
                 <div>
@@ -734,7 +720,7 @@
                     </div>
                 </div>
                 <button type="submit" class="w-full py-3 rounded-2xl bg-primaryDark text-white text-sm font-bold shadow-pill hover:opacity-95">
-                    Simpan Order &amp; Potong Slot
+                    Simpan Order
                 </button>
             </form>
         </div>
@@ -750,7 +736,7 @@
             <form onsubmit="submitAccount(event)" class="space-y-3">
                 <input type="hidden" id="acc-id">
                 <div>
-                    <label class="text-xs font-bold text-ink block mb-1">Nama Layanan / Produk</label>
+                    <label class="text-xs font-bold text-ink block mb-1">Nama Layanan / FH</label>
                     <input type="text" id="acc-name" required placeholder="cth. Netflix Premium 4K" class="w-full px-3.5 py-2.5 rounded-2xl bg-bgMain border border-cardBorder text-sm outline-none focus:border-primaryDark">
                 </div>
                 <div>
@@ -761,18 +747,8 @@
                     <label class="text-xs font-bold text-ink block mb-1">Password</label>
                     <input type="text" id="acc-password" required placeholder="Password rahasia" class="w-full px-3.5 py-2.5 rounded-2xl bg-bgMain border border-cardBorder text-sm outline-none focus:border-primaryDark">
                 </div>
-                <div class="grid grid-cols-2 gap-3">
-                    <div>
-                        <label class="text-xs font-bold text-ink block mb-1">Total Slot</label>
-                        <input type="number" id="acc-total" required min="1" value="5" class="w-full px-3.5 py-2.5 rounded-2xl bg-bgMain border border-cardBorder text-sm outline-none">
-                    </div>
-                    <div>
-                        <label class="text-xs font-bold text-ink block mb-1">Slot Terpakai</label>
-                        <input type="number" id="acc-used" required min="0" value="0" class="w-full px-3.5 py-2.5 rounded-2xl bg-bgMain border border-cardBorder text-sm outline-none">
-                    </div>
-                </div>
                 <div>
-                    <label class="text-xs font-bold text-ink block mb-1">Catatan FH / Supplier</label>
+                    <label class="text-xs font-bold text-ink block mb-1">Catatan FH</label>
                     <textarea id="acc-notes" rows="2" placeholder="cth. FH Supplier Rian • Perpanjang tiap tgl 15" class="w-full p-3 rounded-2xl bg-bgMain border border-cardBorder text-xs outline-none focus:border-primaryDark"></textarea>
                 </div>
                 <button type="submit" class="w-full py-3 rounded-2xl bg-secondaryDark text-white text-sm font-bold shadow-sm hover:opacity-95">
@@ -837,7 +813,7 @@
                 <input type="hidden" id="clm-order-id">
                 <p id="clm-order-info" class="text-xs font-semibold text-inkMuted bg-primarySoft p-3 rounded-2xl"></p>
                 <div>
-                    <label class="text-xs font-bold text-ink block mb-1">Pilih Akun Pengganti (Opsional)</label>
+                    <label class="text-xs font-bold text-ink block mb-1">Pilih Akun FH Pengganti (Opsional)</label>
                     <select id="clm-new-account" class="w-full px-3.5 py-2.5 rounded-2xl bg-bgMain border border-cardBorder text-xs font-semibold outline-none"></select>
                 </div>
                 <div>
@@ -918,10 +894,10 @@
                     { id: 'cat-5', name: 'CapCut Pro Sharing', category: 'Editing', duration: '1 Bulan', cost: 14000, price: 22000, desc: 'Efek & transisi pro terbuka semua untuk edit konten.' }
                 ],
                 accounts: [
-                    { id: 'acc-1', name: 'Netflix Premium 4K', email: 'mitcha.nf01@gmail.com', password: 'BerryMatcha#26', totalSlots: 5, usedSlots: 4, notes: 'FH Supplier Rian • Perpanjang tgl 25' },
-                    { id: 'acc-2', name: 'Spotify Family', email: 'mitcha.spot01@gmail.com', password: 'SpotSweet!88', totalSlots: 5, usedSlots: 3, notes: 'Alamat family: Jl. Kaliurang KM 5' },
-                    { id: 'acc-3', name: 'Canva Pro Team', email: 'team.mitcha@gmail.com', password: 'CanvaTeam2026*', totalSlots: 10, usedSlots: 4, notes: 'Tim aktif tahunan, aman & stabil' },
-                    { id: 'acc-4', name: 'YouTube Premium', email: 'mitcha.yt02@gmail.com', password: 'YtCreamy99!', totalSlots: 5, usedSlots: 5, notes: 'PENUH — jangan dialokasikan dulu' }
+                    { id: 'acc-1', name: 'Netflix Premium 4K', email: 'mitcha.nf01@gmail.com', password: 'BerryMatcha#26', notes: 'FH Supplier Rian • Perpanjang tgl 25' },
+                    { id: 'acc-2', name: 'Spotify Family', email: 'mitcha.spot01@gmail.com', password: 'SpotSweet!88', notes: 'Alamat family: Jl. Kaliurang KM 5' },
+                    { id: 'acc-3', name: 'Canva Pro Team', email: 'team.mitcha@gmail.com', password: 'CanvaTeam2026*', notes: 'Tim aktif tahunan, aman & stabil' },
+                    { id: 'acc-4', name: 'YouTube Premium', email: 'mitcha.yt02@gmail.com', password: 'YtCreamy99!', notes: 'FH utama YouTube' }
                 ],
                 orders: [
                     { id: 'MS-101', buyer: 'Nadia Putri', wa: '081234561122', productName: 'Netflix Premium 4K (Sharing)', accountId: 'acc-1', durationMonths: 1, durationLabel: '1 Bulan', cost: 24000, price: 35000, payment: 'QRIS', status: 'Aktif', orderDate: todayISO(-28), expiryDate: todayISO(2), note: '' },
@@ -934,7 +910,7 @@
             };
         }
 
-        const STORAGE_KEY = 'mitcha_store_strawberry_v1';
+        const STORAGE_KEY = 'mitcha_store_strawberry_v2';
         let state = JSON.parse(localStorage.getItem(STORAGE_KEY)) || createSeedData();
         let currentView = 'dashboard';
         let orderFilter = 'all';
@@ -1090,17 +1066,15 @@
                 const diff = diffDaysFromToday(o.expiryDate);
                 return diff >= 0 && diff <= 3;
             });
-            const totalAvailSlots = state.accounts.reduce((sum, a) => sum + Math.max(0, a.totalSlots - a.usedSlots), 0);
 
             document.getElementById('stat-omzet').textContent = formatRp(omzet);
             document.getElementById('stat-omzet-sub').textContent = `Laba ${formatRp(labaBersih)} • ${state.orders.length} order`;
             document.getElementById('stat-active-orders').textContent = activeOrders.length;
-            document.getElementById('stat-available-slots').textContent = totalAvailSlots;
-            document.getElementById('stat-slots-sub').textContent = `dari ${state.accounts.length} akun FH`;
+            document.getElementById('stat-total-accounts').textContent = state.accounts.length;
             document.getElementById('stat-expiring').textContent = expiringOrders.length;
 
             document.getElementById('nav-badge-expiring').textContent = expiringOrders.length;
-            document.getElementById('nav-badge-slots').textContent = totalAvailSlots;
+            document.getElementById('nav-badge-accounts').textContent = state.accounts.length;
 
             const remList = document.getElementById('dashboard-reminders-list');
             if (expiringOrders.length === 0) {
@@ -1231,15 +1205,14 @@
             pSel.innerHTML = state.catalog.map(c => `<option value="${c.id}" data-cost="${c.cost || 0}" data-price="${c.price}">${c.name} (${formatRp(c.price)})</option>`).join('');
 
             const aSel = document.getElementById('ord-account');
-            const avail = state.accounts.filter(a => a.usedSlots < a.totalSlots);
-            aSel.innerHTML = `<option value="">-- Tanpa Akun FH (Manual) --</option>` + avail.map(a =>
-                `<option value="${a.id}">${a.name} • ${a.email} (Sisa ${a.totalSlots - a.usedSlots} slot)</option>`
+            aSel.innerHTML = `<option value="">-- Tanpa Akun FH --</option>` + state.accounts.map(a =>
+                `<option value="${a.id}">${a.name} • ${a.email}</option>`
             ).join('');
 
-            if (preselectedAccountId && avail.some(a => a.id === preselectedAccountId)) {
+            if (preselectedAccountId && state.accounts.some(a => a.id === preselectedAccountId)) {
                 aSel.value = preselectedAccountId;
-            } else if (avail.length > 0) {
-                aSel.value = avail[0].id;
+            } else if (state.accounts.length > 0) {
+                aSel.value = state.accounts[0].id;
             }
 
             document.getElementById('ord-duration-val').value = 1;
@@ -1257,15 +1230,13 @@
 
             if (!acc) {
                 strip.className = 'px-3.5 py-2.5 rounded-2xl bg-primarySoft/70 border border-cardBorder text-[11px] font-semibold text-inkMuted leading-relaxed';
-                strip.innerHTML = 'Mode manual: tidak ada akun FH terpilih (slot tidak terpotong).';
+                strip.innerHTML = 'Tidak memakai akun FH tersimpan.';
                 return;
             }
 
-            const sisa = Math.max(0, acc.totalSlots - acc.usedSlots);
             strip.className = 'px-3.5 py-2.5 rounded-2xl bg-secondarySoft border border-secondary/60 text-[11px] font-semibold text-[#2E6B33] leading-relaxed';
-            strip.innerHTML = `✨ Otomatis dari FH: <strong>${acc.name}</strong> • Email <strong>${acc.email}</strong> • Sisa <strong>${sisa} slot</strong>${acc.notes ? ` • <em>${acc.notes}</em>` : ''}`;
+            strip.innerHTML = `✨ Otomatis dari FH: <strong>${acc.name}</strong> • Email <strong>${acc.email}</strong>${acc.notes ? ` • <em>${acc.notes}</em>` : ''}`;
 
-            // Cocokkan otomatis dengan produk katalog yang namanya mirip dengan nama Akun FH
             const pSel = document.getElementById('ord-product');
             const key = acc.name.toLowerCase().split(' ')[0];
             const matchedIdx = Array.from(pSel.options).findIndex(opt => opt.text.toLowerCase().includes(key));
@@ -1308,13 +1279,6 @@
             const productName = cat ? cat.name : 'Produk Digital';
             const newId = 'MS-' + (107 + state.orders.length);
 
-            if (accountId) {
-                const acc = state.accounts.find(a => a.id === accountId);
-                if (acc && acc.usedSlots < acc.totalSlots) {
-                    acc.usedSlots += 1;
-                }
-            }
-
             const newOrder = {
                 id: newId,
                 buyer,
@@ -1338,7 +1302,7 @@
             closeModal('modal-order');
             e.target.reset();
             renderAll();
-            showToast(`Order ${newId} (${durationLabel}) disimpan & tersinkron!`, '🎉');
+            showToast(`Order ${newId} (${durationLabel}) berhasil disimpan!`, '🎉');
         }
 
         function extendOrder(orderId) {
@@ -1363,7 +1327,7 @@
             document.getElementById('clm-order-id').value = ord.id;
             document.getElementById('clm-order-info').textContent = `${ord.id} • ${ord.buyer} (${ord.productName})`;
             const sel = document.getElementById('clm-new-account');
-            sel.innerHTML = `<option value="${ord.accountId}">-- Tetap di akun saat ini --</option>` + state.accounts.map(a => `<option value="${a.id}">${a.name} (${a.email}) • Sisa ${Math.max(0, a.totalSlots - a.usedSlots)}</option>`).join('');
+            sel.innerHTML = `<option value="${ord.accountId}">-- Tetap di akun FH saat ini --</option>` + state.accounts.map(a => `<option value="${a.id}">${a.name} (${a.email})</option>`).join('');
             document.getElementById('clm-note').value = ord.note || '';
             openModal('modal-claim');
         }
@@ -1394,19 +1358,7 @@
         function renderAccounts() {
             const grid = document.getElementById('accounts-grid');
             grid.innerHTML = state.accounts.map(a => {
-                const avail = Math.max(0, a.totalSlots - a.usedSlots);
-                const pct = Math.min(100, Math.round((a.usedSlots / a.totalSlots) * 100));
                 const isShown = !!revealedPasswords[a.id];
-
-                let barColor = 'bg-secondaryDark';
-                let badge = `<span class="px-2.5 py-0.5 rounded-full bg-secondarySoft text-secondaryDark text-[10px] font-extrabold">Tersedia (${avail})</span>`;
-                if (pct >= 100) {
-                    barColor = 'bg-primaryDark';
-                    badge = `<span class="px-2.5 py-0.5 rounded-full bg-primarySoft text-primaryDark text-[10px] font-extrabold">Penuh</span>`;
-                } else if (pct >= 75) {
-                    barColor = 'bg-amber-400';
-                    badge = `<span class="px-2.5 py-0.5 rounded-full bg-amber-50 text-amber-600 text-[10px] font-extrabold">Hampir Penuh (${avail})</span>`;
-                }
 
                 return `
                     <div class="bg-card rounded-3xl border border-cardBorder p-5 shadow-soft space-y-3.5">
@@ -1415,7 +1367,7 @@
                                 <h3 class="font-cute font-bold text-base text-ink">${a.name}</h3>
                                 <p class="text-[11px] text-inkMuted">${a.notes || 'Tidak ada catatan'}</p>
                             </div>
-                            ${badge}
+                            <span class="px-2.5 py-0.5 rounded-full bg-secondarySoft text-secondaryDark text-[10px] font-extrabold">Akun FH</span>
                         </div>
 
                         <div class="p-3.5 rounded-2xl bg-bgMain border border-cardBorder/80 space-y-2 text-xs">
@@ -1434,22 +1386,8 @@
                             </div>
                         </div>
 
-                        <div class="space-y-1.5">
-                            <div class="flex justify-between text-xs font-bold">
-                                <span class="text-inkMuted">Kapasitas Slot</span>
-                                <span class="text-ink">${a.usedSlots} / ${a.totalSlots} terpakai</span>
-                            </div>
-                            <div class="w-full h-2.5 rounded-full bg-bgMain overflow-hidden border border-cardBorder/60">
-                                <div class="h-full rounded-full transition-all duration-300 ${barColor}" style="width: ${pct}%"></div>
-                            </div>
-                        </div>
-
                         <div class="flex items-center justify-between pt-1">
-                            <div class="flex gap-1.5">
-                                <button onclick="adjustSlot('${a.id}', -1)" class="px-2.5 py-1.5 rounded-xl bg-bgMain border border-cardBorder text-xs font-bold hover:bg-primarySoft">- Slot</button>
-                                <button onclick="adjustSlot('${a.id}', 1)" class="px-2.5 py-1.5 rounded-xl bg-secondarySoft text-secondaryDark text-xs font-bold hover:opacity-90">+ Slot</button>
-                                ${avail > 0 ? `<button onclick="openOrderModal('${a.id}')" class="px-2.5 py-1.5 rounded-xl bg-primarySoft text-primaryDark text-xs font-bold hover:opacity-90">+ Order FH</button>` : ''}
-                            </div>
+                            <button onclick="openOrderModal('${a.id}')" class="px-3 py-1.5 rounded-xl bg-primarySoft text-primaryDark text-xs font-bold hover:opacity-90">+ Pakai di Order</button>
                             <div class="flex gap-1">
                                 <button onclick="openAccountModal('${a.id}')" class="p-2 rounded-xl text-inkMuted hover:bg-bgMain hover:text-ink"><i data-lucide="pencil" class="w-4 h-4"></i></button>
                                 <button onclick="confirmDeleteAccount('${a.id}')" class="p-2 rounded-xl text-rose-400 hover:bg-rose-50"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
@@ -1466,16 +1404,6 @@
             renderAccounts();
         }
 
-        function adjustSlot(id, delta) {
-            const acc = state.accounts.find(a => a.id === id);
-            if (!acc) return;
-            const next = acc.usedSlots + delta;
-            if (next < 0 || next > acc.totalSlots) return;
-            acc.usedSlots = next;
-            saveState();
-            renderAll();
-        }
-
         function openAccountModal(id = null) {
             const isEdit = !!id;
             document.getElementById('modal-account-title').textContent = isEdit ? 'Edit Akun FH' : '🍵 Tambah Akun FH';
@@ -1485,16 +1413,12 @@
                 document.getElementById('acc-name').value = a.name;
                 document.getElementById('acc-email').value = a.email;
                 document.getElementById('acc-password').value = a.password;
-                document.getElementById('acc-total').value = a.totalSlots;
-                document.getElementById('acc-used').value = a.usedSlots;
                 document.getElementById('acc-notes').value = a.notes;
             } else {
                 document.getElementById('acc-id').value = '';
                 document.getElementById('acc-name').value = '';
                 document.getElementById('acc-email').value = '';
                 document.getElementById('acc-password').value = '';
-                document.getElementById('acc-total').value = 5;
-                document.getElementById('acc-used').value = 0;
                 document.getElementById('acc-notes').value = '';
             }
             openModal('modal-account');
@@ -1508,8 +1432,6 @@
                 name: document.getElementById('acc-name').value.trim(),
                 email: document.getElementById('acc-email').value.trim(),
                 password: document.getElementById('acc-password').value.trim(),
-                totalSlots: Number(document.getElementById('acc-total').value) || 5,
-                usedSlots: Number(document.getElementById('acc-used').value) || 0,
                 notes: document.getElementById('acc-notes').value.trim()
             };
             if (id) {
@@ -1521,11 +1443,11 @@
             saveState();
             closeModal('modal-account');
             renderAll();
-            showToast('Akun FH disimpan & tersinkron ke Order Baru!', '🍵');
+            showToast('Akun FH disimpan & siap di Order Baru!', '🍵');
         }
 
         function confirmDeleteAccount(id) {
-            openConfirm('Hapus Akun FH?', 'Akun ini akan dihapus dari daftar stok.', () => {
+            openConfirm('Hapus Akun FH?', 'Akun ini akan dihapus dari daftar.', () => {
                 state.accounts = state.accounts.filter(a => a.id !== id);
                 saveState();
                 renderAll();
