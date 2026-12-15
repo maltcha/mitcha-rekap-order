@@ -3,6 +3,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <link rel="manifest" href="./manifest.json">
+    <meta name="theme-color" content="#EC407A">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="Mitcha Admin">
     <title>Mitcha Store - Admin Dashboard Mitcha</title>
     <!-- Tailwind CSS via CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -276,7 +281,7 @@
                     <div class="truncate">
                         <h1 id="header-greeting" class="font-cute font-bold text-base sm:text-lg text-ink truncate">Hai, Admin Mitcha! 🍓🍵</h1>
                         <div class="flex items-center gap-2 text-[11px] font-semibold text-inkMuted">
-                            <span id="live-clock" class="tabular-nums">Rabu, 02:05 WIB</span>
+                            <span id="live-clock" class="tabular-nums">Rabu, 02:39 WIB</span>
                             <span>•</span>
                             <span id="active-theme-label" class="text-primaryDark font-bold">Strawberry Matcha</span>
                         </div>
@@ -284,6 +289,10 @@
                 </div>
 
                 <div class="flex items-center gap-2 shrink-0">
+                    <button onclick="requestPopupPermission()" id="btn-popup-notif" class="px-3 py-2.5 rounded-full bg-secondarySoft border border-secondary/60 text-secondaryDark text-xs font-bold flex items-center gap-1.5 hover:opacity-95 transition-all active:scale-95">
+                        <i data-lucide="bell" class="w-4 h-4"></i>
+                        <span id="popup-status-label" class="hidden sm:inline">Aktifkan Pop-Up</span>
+                    </button>
                     <button onclick="openOrderModal()" class="px-4 py-2.5 rounded-full bg-primaryDark hover:opacity-95 text-white text-xs sm:text-sm font-bold flex items-center gap-1.5 shadow-pill transition-all active:scale-95">
                         <i data-lucide="plus" class="w-4 h-4"></i>
                         <span class="hidden sm:inline">Order Baru</span>
@@ -960,9 +969,6 @@
 
             return { text: label, badge: label, isExpired: false, daysFloat, diffMs };
         }
-        function diffDaysFromToday(dateStr, timeStr = '19:00') {
-            return Math.round((parseDateTimeMs(dateStr, timeStr) - Date.now()) / 86400000);
-        }
         function formatRp(num) {
             return 'Rp ' + Number(num || 0).toLocaleString('id-ID');
         }
@@ -1134,7 +1140,9 @@
         }
 
         const STORAGE_KEY = 'mitcha_store_strawberry_v5';
+        const NOTIFIED_KEY = 'mitcha_notified_orders_v1';
         let state = JSON.parse(localStorage.getItem(STORAGE_KEY)) || createSeedData();
+        let notifiedMap = JSON.parse(localStorage.getItem(NOTIFIED_KEY)) || {};
         let currentView = 'dashboard';
         let orderFilter = 'all';
         let waMode = 'order';
@@ -1156,6 +1164,119 @@
                 el.style.transition = 'opacity 0.25s';
                 setTimeout(() => el.remove(), 250);
             }, 2600);
+        }
+
+        function updatePopupButtonUI() {
+            const label = document.getElementById('popup-status-label');
+            if (!label) return;
+            if (!('Notification' in window)) {
+                label.textContent = 'Tidak Didukung';
+                return;
+            }
+            if (Notification.permission === 'granted') {
+                label.textContent = 'Pop-Up Aktif';
+            } else if (Notification.permission === 'denied') {
+                label.textContent = 'Pop-Up Diblokir';
+            } else {
+                label.textContent = 'Aktifkan Pop-Up';
+            }
+        }
+
+        async function registerServiceWorker() {
+            if ('serviceWorker' in navigator) {
+                try {
+                    await navigator.serviceWorker.register('./sw.js');
+                } catch (err) {
+                    console.warn('SW register gagal:', err);
+                }
+            }
+        }
+
+        async function requestPopupPermission() {
+            if (!('Notification' in window)) {
+                showToast('Browser HP ini belum mendukung notifikasi pop-up', '⚠️');
+                return;
+            }
+            await registerServiceWorker();
+            const perm = await Notification.requestPermission();
+            updatePopupButtonUI();
+
+            if (perm === 'granted') {
+                showPopupNotification(
+                    '🍓 Mitcha Store Pop-Up Aktif!',
+                    'Notifikasi jadwal logout & sisa waktu akan muncul di sini.',
+                    './index.html'
+                );
+                showToast('Pop-up notifikasi HP berhasil diaktifkan!', '🔔');
+                checkOrderExpiryPopups();
+            } else {
+                showToast('Izin notifikasi belum diizinkan di browser HP', '⚠️');
+            }
+        }
+
+        async function showPopupNotification(title, body, url = './index.html') {
+            if (!('Notification' in window) || Notification.permission !== 'granted') return;
+
+            const options = {
+                body,
+                icon: 'https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/144x144/1f353.png',
+                badge: 'https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/72x72/1f353.png',
+                vibrate: [200, 100, 200],
+                data: { url }
+            };
+
+            if ('serviceWorker' in navigator) {
+                const reg = await navigator.serviceWorker.ready;
+                if (reg && reg.showNotification) {
+                    await reg.showNotification(title, options);
+                    return;
+                }
+            }
+            new Notification(title, options);
+        }
+
+        function checkOrderExpiryPopups() {
+            if (!('Notification' in window) || Notification.permission !== 'granted') return;
+
+            const now = Date.now();
+            let changed = false;
+
+            state.orders.forEach((ord) => {
+                if (ord.status === 'Sudah Logout') return;
+                const endMs = computeEndMsFromOrder(ord);
+                const diffMs = endMs - now;
+
+                const key1h = `${ord.id}-1h-${endMs}`;
+                if (diffMs > 0 && diffMs <= 3600000 && !notifiedMap[key1h]) {
+                    notifiedMap[key1h] = true;
+                    changed = true;
+                    showPopupNotification(
+                        `⏳ 1 Jam Lagi Logout: ${ord.productName}`,
+                        `Pembeli: ${ord.buyer}${ord.profileLabel ? ' • ' + ord.profileLabel : ''} — Berakhir ${formatDateTimeWIB(endMs)}`
+                    );
+                }
+
+                const keyExp = `${ord.id}-exp-${endMs}`;
+                if (diffMs <= 0 && !notifiedMap[keyExp]) {
+                    notifiedMap[keyExp] = true;
+                    changed = true;
+                    showPopupNotification(
+                        `⏰ Waktunya Logout: ${ord.productName}`,
+                        `Pembeli: ${ord.buyer}${ord.profileLabel ? ' • ' + ord.profileLabel : ''} sudah mencapai jadwal logout!`
+                    );
+                }
+            });
+
+            if (changed) {
+                localStorage.setItem(NOTIFIED_KEY, JSON.stringify(notifiedMap));
+            }
+        }
+
+        function initPopupNotifications() {
+            registerServiceWorker();
+            updatePopupButtonUI();
+            checkOrderExpiryPopups();
+            setInterval(checkOrderExpiryPopups, 30000);
         }
 
         function openConfirm(title, desc, onOk) {
@@ -1739,6 +1860,7 @@
             saveState();
             closeModal('modal-order');
             renderAll();
+            checkOrderExpiryPopups();
         }
 
         function openClaimModal(orderId) {
@@ -2147,6 +2269,7 @@
             setOrderFilter('all');
             setWaMode('order');
             navigate('dashboard');
+            initPopupNotifications();
         });
     </script>
 </body>
