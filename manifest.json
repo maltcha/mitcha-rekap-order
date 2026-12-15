@@ -1,8 +1,9 @@
+
 {
   "name": "Mitcha Store Admin",
   "short_name": "Mitcha Admin",
   "description": "Dashboard & Pelacak Waktu Logout Mitcha Store",
-  "start_url": "./admin.html",
+  "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "background_color": "#FCF8F5",
