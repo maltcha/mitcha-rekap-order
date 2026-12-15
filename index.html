@@ -216,7 +216,7 @@
             <button onclick="navigate('orders')" data-nav="orders" class="nav-btn w-full flex items-center justify-between px-3.5 py-3 rounded-2xl text-sm font-bold transition-all">
                 <span class="flex items-center gap-3">
                     <i data-lucide="shopping-bag" class="w-4 h-4"></i>
-                    Data Order
+                    Data Order &amp; Waktu
                 </span>
                 <span id="nav-badge-expiring" class="px-2 py-0.5 rounded-full text-[11px] font-extrabold bg-primarySoft text-primaryDark border border-cardBorder">0</span>
             </button>
@@ -276,7 +276,7 @@
                     <div class="truncate">
                         <h1 id="header-greeting" class="font-cute font-bold text-base sm:text-lg text-ink truncate">Hai, Admin Mitcha! 🍓🍵</h1>
                         <div class="flex items-center gap-2 text-[11px] font-semibold text-inkMuted">
-                            <span id="live-clock" class="tabular-nums">Sabtu, 18:02</span>
+                            <span id="live-clock" class="tabular-nums">Rabu, 02:05 WIB</span>
                             <span>•</span>
                             <span id="active-theme-label" class="text-primaryDark font-bold">Strawberry Matcha</span>
                         </div>
@@ -305,14 +305,14 @@
                         <h2 class="font-cute font-bold text-xl sm:text-2xl text-ink pt-1">
                             Kelola <span class="store-name-display text-primaryDark">Mitcha Store</span> makin manis &amp; rapi!
                         </h2>
-                        <p class="text-xs sm:text-sm text-inkMuted">Data FH yang sudah dicatat otomatis muncul saat buka form Order Baru.</p>
+                        <p class="text-xs sm:text-sm text-inkMuted">Pantau waktu order, sisa masa sewa, jadwal logout, dan data FH secara real-time.</p>
                     </div>
                     <div class="flex gap-2 shrink-0">
                         <button onclick="openOrderModal()" class="px-4 py-2.5 rounded-2xl bg-secondaryDark text-white text-xs font-bold shadow-sm hover:opacity-95 flex items-center gap-1.5">
                             <i data-lucide="plus-circle" class="w-4 h-4"></i> Catat Order
                         </button>
-                        <button onclick="navigate('accounts')" class="px-4 py-2.5 rounded-2xl bg-card border border-cardBorder text-ink text-xs font-bold hover:bg-primarySoft transition-colors">
-                            Data FH
+                        <button onclick="navigate('orders')" class="px-4 py-2.5 rounded-2xl bg-card border border-cardBorder text-ink text-xs font-bold hover:bg-primarySoft transition-colors">
+                            Pelacak Waktu
                         </button>
                     </div>
                 </div>
@@ -334,7 +334,7 @@
                         <div class="flex items-center justify-between">
                             <span class="text-xs font-bold text-inkMuted">Order Aktif</span>
                             <div class="w-9 h-9 rounded-2xl bg-secondarySoft text-secondaryDark flex items-center justify-center">
-                                <i data-lucide="shopping-bag" class="w-4 h-4"></i>
+                                <i data-lucide="clock" class="w-4 h-4"></i>
                             </div>
                         </div>
                         <p id="stat-active-orders" class="font-cute font-bold text-lg sm:text-2xl text-ink">0</p>
@@ -354,13 +354,13 @@
 
                     <div onclick="setOrderFilter('expiring'); navigate('orders');" class="cursor-pointer bg-card rounded-3xl border border-cardBorder p-4 sm:p-5 shadow-soft space-y-2.5 hover:border-primaryDark transition-colors">
                         <div class="flex items-center justify-between">
-                            <span class="text-xs font-bold text-inkMuted">Segera Expired</span>
+                            <span class="text-xs font-bold text-inkMuted">Segera Logout / Habis</span>
                             <div class="w-9 h-9 rounded-2xl bg-primarySoft text-primaryDark flex items-center justify-center">
                                 <i data-lucide="bell-ring" class="w-4 h-4"></i>
                             </div>
                         </div>
                         <p id="stat-expiring" class="font-cute font-bold text-lg sm:text-2xl text-primaryDark">0</p>
-                        <p class="text-[11px] font-semibold text-primaryDark">Jatuh tempo ≤ H-3</p>
+                        <p class="text-[11px] font-semibold text-primaryDark">Sisa waktu ≤ 3 hari</p>
                     </div>
                 </div>
 
@@ -369,9 +369,9 @@
                         <div class="flex items-center justify-between">
                             <div>
                                 <h3 class="font-cute font-bold text-base text-ink flex items-center gap-2">
-                                    <span>⏰</span> Pengingat Jatuh Tempo (H-3)
+                                    <span>⏰</span> Pengingat Logout / Jatuh Tempo
                                 </h3>
-                                <p class="text-xs text-inkMuted">Kirim pesan pengingat agar pelanggan perpanjang.</p>
+                                <p class="text-xs text-inkMuted">Kirim reminder logout atau perpanjangan sebelum waktu habis.</p>
                             </div>
                         </div>
                         <div id="dashboard-reminders-list" class="space-y-2.5"></div>
@@ -392,13 +392,13 @@
                 </div>
             </section>
 
-            <!-- ==================== VIEW: DATA ORDER & GARANSI ==================== -->
+            <!-- ==================== VIEW: DATA ORDER & PELACAK WAKTU ==================== -->
             <section id="view-orders" class="view-section hidden space-y-4 animate-float-in">
                 <div class="bg-card rounded-3xl border border-cardBorder p-5 shadow-soft space-y-4">
                     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                         <div>
-                            <h2 class="font-cute font-bold text-xl text-ink">Data Order &amp; Garansi</h2>
-                            <p class="text-xs text-inkMuted">Kelola perpanjangan masa aktif, klaim garansi, dan kirim struk digital.</p>
+                            <h2 class="font-cute font-bold text-xl text-ink">Pelacak Waktu Order &amp; Logout</h2>
+                            <p class="text-xs text-inkMuted">Pantau tanggal &amp; jam order, durasi sewa, jadwal logout WIB, dan sisa waktu real-time.</p>
                         </div>
                         <button onclick="openOrderModal()" class="px-4 py-2.5 rounded-2xl bg-primaryDark text-white text-xs font-bold flex items-center justify-center gap-1.5 shadow-pill">
                             <i data-lucide="plus" class="w-4 h-4"></i> Order Baru
@@ -408,18 +408,18 @@
                     <div class="flex flex-col sm:flex-row gap-3">
                         <div class="relative flex-1">
                             <i data-lucide="search" class="w-4 h-4 text-inkMuted absolute left-3.5 top-1/2 -translate-y-1/2"></i>
-                            <input type="text" id="order-search" oninput="renderOrders()" placeholder="Cari nama pembeli, produk, jalur, atau kontak..." class="w-full pl-10 pr-4 py-2.5 rounded-2xl bg-bgMain border border-cardBorder text-xs sm:text-sm outline-none focus:border-primaryDark transition-colors">
+                            <input type="text" id="order-search" oninput="renderOrders()" placeholder="Cari nama pembeli, produk, jalur, FH, atau kontak..." class="w-full pl-10 pr-4 py-2.5 rounded-2xl bg-bgMain border border-cardBorder text-xs sm:text-sm outline-none focus:border-primaryDark transition-colors">
                         </div>
                         <div class="flex gap-1.5 overflow-x-auto pb-1">
                             <button onclick="setOrderFilter('all')" data-of="all" class="of-btn px-3.5 py-2 rounded-full text-xs font-bold whitespace-nowrap transition-all">Semua</button>
                             <button onclick="setOrderFilter('Aktif')" data-of="Aktif" class="of-btn px-3.5 py-2 rounded-full text-xs font-bold whitespace-nowrap transition-all">Aktif</button>
-                            <button onclick="setOrderFilter('expiring')" data-of="expiring" class="of-btn px-3.5 py-2 rounded-full text-xs font-bold whitespace-nowrap transition-all">Segera Expired</button>
-                            <button onclick="setOrderFilter('Expired')" data-of="Expired" class="of-btn px-3.5 py-2 rounded-full text-xs font-bold whitespace-nowrap transition-all">Expired</button>
+                            <button onclick="setOrderFilter('expiring')" data-of="expiring" class="of-btn px-3.5 py-2 rounded-full text-xs font-bold whitespace-nowrap transition-all">Segera Logout</button>
+                            <button onclick="setOrderFilter('Sudah Logout')" data-of="Sudah Logout" class="of-btn px-3.5 py-2 rounded-full text-xs font-bold whitespace-nowrap transition-all">Sudah Logout</button>
                             <button onclick="setOrderFilter('Klaim Garansi')" data-of="Klaim Garansi" class="of-btn px-3.5 py-2 rounded-full text-xs font-bold whitespace-nowrap transition-all">Klaim Garansi</button>
                         </div>
                     </div>
 
-                    <div id="orders-container" class="space-y-3"></div>
+                    <div id="orders-container" class="space-y-4"></div>
                 </div>
             </section>
 
@@ -471,7 +471,7 @@
                             <label class="text-xs font-bold text-ink block mb-1.5">Jenis Pesan</label>
                             <div class="flex gap-2">
                                 <button onclick="setWaMode('order')" id="wa-mode-order" class="flex-1 py-2 rounded-xl text-xs font-bold border transition-all">Detail Akun &amp; Order</button>
-                                <button onclick="setWaMode('reminder')" id="wa-mode-reminder" class="flex-1 py-2 rounded-xl text-xs font-bold border transition-all">Pengingat Expired</button>
+                                <button onclick="setWaMode('reminder')" id="wa-mode-reminder" class="flex-1 py-2 rounded-xl text-xs font-bold border transition-all">Reminder Logout</button>
                             </div>
                         </div>
 
@@ -512,7 +512,7 @@
                                 <div class="space-y-1.5 text-xs border-b border-dashed border-cardBorder pb-4">
                                     <p id="rc-product" class="font-bold text-sm text-ink">-</p>
                                     <div class="flex justify-between"><span class="text-inkMuted">Durasi</span><span id="rc-duration" class="font-semibold text-ink">-</span></div>
-                                    <div class="flex justify-between"><span class="text-inkMuted">Aktif s/d</span><span id="rc-expiry" class="font-bold text-secondaryDark">-</span></div>
+                                    <div class="flex justify-between"><span class="text-inkMuted">Berakhir / Logout</span><span id="rc-expiry" class="font-bold text-secondaryDark">-</span></div>
                                     <div class="flex justify-between"><span class="text-inkMuted">Metode Bayar</span><span id="rc-payment" class="font-semibold text-ink">-</span></div>
                                 </div>
 
@@ -597,7 +597,7 @@
                     <div class="space-y-4">
                         <div class="bg-card rounded-3xl border border-cardBorder p-5 shadow-soft space-y-3">
                             <h2 class="font-cute font-bold text-lg text-ink">Template Pesan Pelanggan</h2>
-                            <p class="text-[11px] text-inkMuted">Gunakan variabel: <code>{nama}</code>, <code>{jalur}</code>, <code>{produk}</code>, <code>{durasi}</code>, <code>{tanggal}</code>, <code>{expired}</code>, <code>{email}</code>, <code>{password}</code>, <code>{harga}</code>, <code>{toko}</code></p>
+                            <p class="text-[11px] text-inkMuted">Variabel: <code>{nama}</code>, <code>{jalur}</code>, <code>{produk}</code>, <code>{durasi}</code>, <code>{tanggal}</code>, <code>{expired}</code>, <code>{sisa}</code>, <code>{email}</code>, <code>{password}</code>, <code>{harga}</code>, <code>{toko}</code></p>
                             <textarea id="set-wa-template" rows="4" class="w-full p-3 rounded-2xl bg-bgMain border border-cardBorder text-xs outline-none focus:border-primaryDark"></textarea>
                             <button onclick="saveSettings()" class="px-4 py-2 rounded-xl bg-secondaryDark text-white text-xs font-bold">Simpan Template</button>
                         </div>
@@ -631,8 +631,8 @@
             <span>Beranda</span>
         </button>
         <button onclick="navigate('orders')" data-bnav="orders" class="bnav-btn flex flex-col items-center gap-0.5 py-1.5 px-3 rounded-2xl text-[10px] font-bold transition-all">
-            <i data-lucide="shopping-bag" class="w-5 h-5"></i>
-            <span>Order</span>
+            <i data-lucide="clock" class="w-5 h-5"></i>
+            <span>Waktu</span>
         </button>
         <button onclick="openOrderModal()" class="w-11 h-11 rounded-2xl bg-primaryDark text-white flex items-center justify-center shadow-pill -mt-4 border-4 border-bgMain active:scale-95 transition-transform">
             <i data-lucide="plus" class="w-5 h-5"></i>
@@ -647,14 +647,16 @@
         </button>
     </nav>
 
-    <!-- ==================== MODAL: TAMBAH ORDER BARU ==================== -->
+    <!-- ==================== MODAL: TAMBAH / EDIT ORDER ==================== -->
     <div id="modal-order" class="fixed inset-0 z-50 bg-[#4A3B3C]/40 backdrop-blur-xs hidden items-center justify-center p-4">
         <div class="bg-card rounded-3xl border border-cardBorder w-full max-w-md max-h-[90vh] overflow-y-auto p-6 shadow-2xl space-y-4 animate-float-in">
             <div class="flex items-center justify-between">
-                <h3 class="font-cute font-bold text-lg text-ink">🍓 Catat Order Baru</h3>
+                <h3 id="modal-order-title" class="font-cute font-bold text-lg text-ink">🍓 Catat Order Baru</h3>
                 <button onclick="closeModal('modal-order')" class="p-1.5 rounded-xl text-inkMuted hover:bg-primarySoft"><i data-lucide="x" class="w-5 h-5"></i></button>
             </div>
-            <form onsubmit="submitNewOrder(event)" class="space-y-3">
+            <form onsubmit="submitOrderForm(event)" class="space-y-3">
+                <input type="hidden" id="ord-edit-id">
+
                 <div>
                     <label class="text-xs font-bold text-ink block mb-1">Akun / FH yang Dipakai <span class="text-secondaryDark">(Otomatis dari data FH)</span></label>
                     <select id="ord-account" onchange="onSelectOrderAccount()" class="w-full px-3.5 py-2.5 rounded-2xl bg-bgMain border border-cardBorder text-xs font-semibold outline-none focus:border-secondaryDark"></select>
@@ -666,7 +668,7 @@
                 </div>
 
                 <div>
-                    <label class="text-xs font-bold text-ink block mb-1">Produk dari Katalog</label>
+                    <label class="text-xs font-bold text-ink block mb-1">Produk / Layanan</label>
                     <select id="ord-product" onchange="onSelectOrderProduct()" class="w-full px-3.5 py-2.5 rounded-2xl bg-bgMain border border-cardBorder text-sm font-semibold outline-none focus:border-primaryDark"></select>
                 </div>
 
@@ -684,31 +686,47 @@
                     <input type="text" id="ord-channel-custom" placeholder="Tulis jalur order, misal: Discord / Line / Shopee" class="hidden mt-2 w-full px-3.5 py-2.5 rounded-2xl bg-bgMain border border-cardBorder text-sm outline-none focus:border-primaryDark">
                 </div>
 
-                <div>
-                    <label class="text-xs font-bold text-ink block mb-1">Nama Pembeli</label>
-                    <input type="text" id="ord-buyer" required placeholder="cth. Salsa Aulia" class="w-full px-3.5 py-2.5 rounded-2xl bg-bgMain border border-cardBorder text-sm outline-none focus:border-primaryDark">
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="text-xs font-bold text-ink block mb-1">Nama Pembeli</label>
+                        <input type="text" id="ord-buyer" required placeholder="cth. Salsa Aulia" class="w-full px-3.5 py-2.5 rounded-2xl bg-bgMain border border-cardBorder text-sm outline-none focus:border-primaryDark">
+                    </div>
+                    <div>
+                        <label class="text-xs font-bold text-ink block mb-1">Label / Profil (Opsional)</label>
+                        <input type="text" id="ord-profile" placeholder="cth. FH / Profil 1" class="w-full px-3.5 py-2.5 rounded-2xl bg-bgMain border border-cardBorder text-sm outline-none focus:border-primaryDark">
+                    </div>
                 </div>
+
                 <div>
                     <label id="ord-wa-label" for="ord-wa" class="text-xs font-bold text-ink block mb-1">Nomor WhatsApp</label>
                     <input type="text" id="ord-wa" required placeholder="0812xxxxxxxx" class="w-full px-3.5 py-2.5 rounded-2xl bg-bgMain border border-cardBorder text-sm outline-none focus:border-primaryDark">
                 </div>
 
-                <!-- Tanggal Order -->
-                <div>
-                    <label for="ord-date" class="text-xs font-bold text-ink block mb-1">Tanggal Order</label>
-                    <input type="date" id="ord-date" required class="w-full px-3.5 py-2.5 rounded-2xl bg-bgMain border border-cardBorder text-sm font-semibold text-ink outline-none focus:border-primaryDark">
+                <!-- Tanggal & Jam Order -->
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label for="ord-date" class="text-xs font-bold text-ink block mb-1">Tanggal Order</label>
+                        <input type="date" id="ord-date" onchange="updateOrderEndPreview()" required class="w-full px-3 py-2.5 rounded-2xl bg-bgMain border border-cardBorder text-xs sm:text-sm font-semibold text-ink outline-none focus:border-primaryDark">
+                    </div>
+                    <div>
+                        <label for="ord-time" class="text-xs font-bold text-ink block mb-1">Jam Order (WIB)</label>
+                        <input type="time" id="ord-time" onchange="updateOrderEndPreview()" required class="w-full px-3 py-2.5 rounded-2xl bg-bgMain border border-cardBorder text-xs sm:text-sm font-semibold text-ink outline-none focus:border-primaryDark">
+                    </div>
                 </div>
 
+                <!-- Durasi Order -->
                 <div>
-                    <label class="text-xs font-bold text-ink block mb-1">Durasi</label>
+                    <label class="text-xs font-bold text-ink block mb-1">Durasi Order</label>
                     <div class="flex gap-2">
-                        <input type="number" id="ord-duration-val" value="1" min="1" required placeholder="Angka" class="w-20 px-3 py-2.5 rounded-2xl bg-bgMain border border-cardBorder text-sm font-bold text-center outline-none focus:border-primaryDark">
-                        <select id="ord-duration-unit" class="flex-1 px-3 py-2.5 rounded-2xl bg-bgMain border border-cardBorder text-sm outline-none focus:border-primaryDark">
-                            <option value="hari">Hari</option>
-                            <option value="bulan" selected>Bulan</option>
+                        <input type="number" id="ord-duration-val" value="3" min="1" onchange="updateOrderEndPreview()" oninput="updateOrderEndPreview()" required placeholder="Angka" class="w-24 px-3 py-2.5 rounded-2xl bg-bgMain border border-cardBorder text-sm font-bold text-center outline-none focus:border-primaryDark">
+                        <select id="ord-duration-unit" onchange="updateOrderEndPreview()" class="flex-1 px-3 py-2.5 rounded-2xl bg-bgMain border border-cardBorder text-sm outline-none focus:border-primaryDark">
+                            <option value="jam">Jam</option>
+                            <option value="hari" selected>Hari</option>
+                            <option value="bulan">Bulan</option>
                             <option value="tahun">Tahun</option>
                         </select>
                     </div>
+                    <p id="ord-end-preview" class="text-[11px] font-bold text-primaryDark mt-1.5">Berakhir / Logout: -</p>
                 </div>
 
                 <div class="grid grid-cols-2 gap-3">
@@ -736,11 +754,18 @@
                         <label class="text-xs font-bold text-ink block mb-1">Status</label>
                         <select id="ord-status" class="w-full px-3.5 py-2.5 rounded-2xl bg-bgMain border border-cardBorder text-sm outline-none">
                             <option value="Aktif">Aktif</option>
-                            <option value="Pending">Pending</option>
+                            <option value="Sudah Logout">Sudah Logout</option>
+                            <option value="Klaim Garansi">Klaim Garansi</option>
                         </select>
                     </div>
                 </div>
-                <button type="submit" class="w-full py-3 rounded-2xl bg-primaryDark text-white text-sm font-bold shadow-pill hover:opacity-95">
+
+                <div>
+                    <label class="text-xs font-bold text-ink block mb-1">Catatan (Opsional)</label>
+                    <input type="text" id="ord-note" placeholder="cth. Ingatkan logout 1 jam sebelum habis" class="w-full px-3.5 py-2.5 rounded-2xl bg-bgMain border border-cardBorder text-xs outline-none focus:border-primaryDark">
+                </div>
+
+                <button type="submit" id="ord-submit-btn" class="w-full py-3 rounded-2xl bg-primaryDark text-white text-sm font-bold shadow-pill hover:opacity-95">
                     Simpan Order
                 </button>
             </form>
@@ -799,22 +824,22 @@
                     </div>
                     <div>
                         <label class="text-xs font-bold text-ink block mb-1">Durasi Default</label>
-                        <input type="text" id="cat-duration" required value="1 Bulan" class="w-full px-3.5 py-2.5 rounded-2xl bg-bgMain border border-cardBorder text-sm outline-none">
+                        <input type="text" id="cat-duration" required value="3 Hari" class="w-full px-3.5 py-2.5 rounded-2xl bg-bgMain border border-cardBorder text-sm outline-none">
                     </div>
                 </div>
                 <div class="grid grid-cols-2 gap-3">
                     <div>
                         <label class="text-xs font-bold text-ink block mb-1">Harga Beli / Modal (Rp)</label>
-                        <input type="number" id="cat-cost" required min="0" placeholder="18000" class="w-full px-3.5 py-2.5 rounded-2xl bg-bgMain border border-cardBorder text-sm font-bold outline-none focus:border-secondaryDark">
+                        <input type="number" id="cat-cost" required min="0" placeholder="8000" class="w-full px-3.5 py-2.5 rounded-2xl bg-bgMain border border-cardBorder text-sm font-bold outline-none focus:border-secondaryDark">
                     </div>
                     <div>
                         <label class="text-xs font-bold text-ink block mb-1">Harga Jual (Rp)</label>
-                        <input type="number" id="cat-price" required min="0" placeholder="25000" class="w-full px-3.5 py-2.5 rounded-2xl bg-bgMain border border-cardBorder text-sm font-bold outline-none focus:border-primaryDark">
+                        <input type="number" id="cat-price" required min="0" placeholder="12000" class="w-full px-3.5 py-2.5 rounded-2xl bg-bgMain border border-cardBorder text-sm font-bold outline-none focus:border-primaryDark">
                     </div>
                 </div>
                 <div>
                     <label class="text-xs font-bold text-ink block mb-1">Deskripsi Singkat</label>
-                    <textarea id="cat-desc" rows="2" placeholder="Garansi penuh, bisa login di HP & TV..." class="w-full p-3 rounded-2xl bg-bgMain border border-cardBorder text-xs outline-none"></textarea>
+                    <textarea id="cat-desc" rows="2" placeholder="Garansi penuh, wajib logout tepat waktu..." class="w-full p-3 rounded-2xl bg-bgMain border border-cardBorder text-xs outline-none"></textarea>
                 </div>
                 <button type="submit" class="w-full py-3 rounded-2xl bg-primaryDark text-white text-sm font-bold shadow-pill hover:opacity-95">
                     Simpan Produk
@@ -864,39 +889,89 @@
     </div>
 
     <script>
-        function addDaysISO(baseDateStr, days) {
-            const d = baseDateStr ? new Date(baseDateStr + 'T00:00:00') : new Date();
-            d.setDate(d.getDate() + days);
-            const y = d.getFullYear();
-            const m = String(d.getMonth() + 1).padStart(2, '0');
-            const day = String(d.getDate()).padStart(2, '0');
-            return `${y}-${m}-${day}`;
+        function pad2(n) {
+            return String(n).padStart(2, '0');
         }
         function todayISO(offsetDays = 0) {
             const d = new Date();
             d.setDate(d.getDate() + offsetDays);
-            const y = d.getFullYear();
-            const m = String(d.getMonth() + 1).padStart(2, '0');
-            const day = String(d.getDate()).padStart(2, '0');
-            return `${y}-${m}-${day}`;
+            return `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}`;
         }
-        function diffDaysFromToday(dateStr) {
-            const now = new Date();
-            now.setHours(0, 0, 0, 0);
-            const target = new Date(dateStr + 'T00:00:00');
-            target.setHours(0, 0, 0, 0);
-            return Math.round((target - now) / (1000 * 60 * 60 * 24));
+        function currentTimeHHMM() {
+            const d = new Date();
+            return `${pad2(d.getHours())}:${pad2(d.getMinutes())}`;
         }
-        function formatTanggalIndo(dateStr) {
+        function parseDateTimeMs(dateStr, timeStr = '19:00') {
+            if (!dateStr) return Date.now();
+            const cleanTime = (timeStr || '19:00').slice(0, 5);
+            const [y, m, d] = dateStr.split('-').map(Number);
+            const [hh, mm] = cleanTime.split(':').map(Number);
+            return new Date(y, (m || 1) - 1, d || 1, hh || 0, mm || 0, 0).getTime();
+        }
+        function formatDateTimeWIB(ms) {
+            const d = new Date(ms);
+            const hari = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'][d.getDay()];
+            const bulan = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Ags', 'Sep', 'Okt', 'Nov', 'Des'][d.getMonth()];
+            return `${hari}, ${d.getDate()} ${bulan} ${d.getFullYear()} • ${pad2(d.getHours())}:${pad2(d.getMinutes())} WIB`;
+        }
+        function formatTanggalIndo(dateStr, timeStr = '') {
             if (!dateStr) return '-';
+            if (timeStr) {
+                return formatDateTimeWIB(parseDateTimeMs(dateStr, timeStr));
+            }
             const d = new Date(dateStr + 'T00:00:00');
             return d.toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' });
         }
+        function computeEndMsFromOrder(ord) {
+            if (ord.expiryTimestamp) return Number(ord.expiryTimestamp);
+            const startMs = parseDateTimeMs(ord.orderDate, ord.orderTime || '19:00');
+            const val = Number(ord.durationVal || ord.durationMonths || 1);
+            const unit = ord.durationUnit || 'bulan';
+            if (unit === 'jam') return startMs + val * 3600000;
+            if (unit === 'hari') return startMs + val * 86400000;
+            if (unit === 'tahun') return startMs + val * 365 * 86400000;
+            return startMs + val * 30 * 86400000;
+        }
+        function getRemainingInfo(ord) {
+            if (ord.status === 'Sudah Logout') {
+                return { text: 'Sudah logout', badge: 'Sudah logout', isExpired: true, daysFloat: -1, diffMs: 0 };
+            }
+            const endMs = computeEndMsFromOrder(ord);
+            const diffMs = endMs - Date.now();
+            const daysFloat = diffMs / 86400000;
+
+            if (diffMs <= 0) {
+                return { text: 'Waktu habis / waktunya logout', badge: 'Waktunya logout', isExpired: true, daysFloat, diffMs };
+            }
+
+            const totalMinutes = Math.floor(diffMs / 60000);
+            const days = Math.floor(totalMinutes / 1440);
+            const hours = Math.floor((totalMinutes % 1440) / 60);
+            const mins = totalMinutes % 60;
+
+            let label = '';
+            if (days > 0) {
+                label = `${days} hari ${hours} jam lagi`;
+            } else if (hours > 0) {
+                label = `${hours} jam ${mins} mnt lagi`;
+            } else {
+                label = `${Math.max(1, mins)} menit lagi`;
+            }
+
+            return { text: label, badge: label, isExpired: false, daysFloat, diffMs };
+        }
+        function diffDaysFromToday(dateStr, timeStr = '19:00') {
+            return Math.round((parseDateTimeMs(dateStr, timeStr) - Date.now()) / 86400000);
+        }
         function formatRp(num) {
-            return 'Rp' + Number(num || 0).toLocaleString('id-ID');
+            return 'Rp ' + Number(num || 0).toLocaleString('id-ID');
         }
         function getDurationLabel(ord) {
             if (ord.durationLabel) return ord.durationLabel;
+            if (ord.durationVal && ord.durationUnit) {
+                const cap = ord.durationUnit.charAt(0).toUpperCase() + ord.durationUnit.slice(1);
+                return `${ord.durationVal} ${cap}`;
+            }
             return `${ord.durationMonths || 1} Bulan`;
         }
         function getOrderCost(ord) {
@@ -909,15 +984,24 @@
         }
 
         function createSeedData() {
+            const now = new Date();
+            const start1 = new Date(now.getTime() - 3 * 3600000);
+            const end1 = new Date(now.getTime() + (2 * 86400000 + 21 * 3600000));
+
+            const d1Order = `${start1.getFullYear()}-${pad2(start1.getMonth() + 1)}-${pad2(start1.getDate())}`;
+            const t1Order = `${pad2(start1.getHours())}:${pad2(start1.getMinutes())}`;
+            const d1End = `${end1.getFullYear()}-${pad2(end1.getMonth() + 1)}-${pad2(end1.getDate())}`;
+            const t1End = `${pad2(end1.getHours())}:${pad2(end1.getMinutes())}`;
+
             return {
                 settings: {
                     storeName: 'Mitcha Store',
                     adminWa: '6281234567890',
                     theme: 'strawberry-matcha',
-                    waTemplate: `Halo Kak {nama}! 🌸\nTerima kasih sudah order via {jalur} di {toko} 🍓🍵\n\nBerikut detail pesanan Kakak:\n• Produk: {produk}\n• Tanggal Order: {tanggal}\n• Durasi: {durasi}\n• Email: {email}\n• Password: {password}\n• Aktif s/d: {expired}\n• Total: {harga}\n\nMohon tidak mengubah email/password ya Kak. Garansi penuh selama masa aktif! ✨`
+                    waTemplate: `Halo Kak {nama}! 🌸\nTerima kasih sudah order via {jalur} di {toko} 🍓🍵\n\nBerikut detail pesanan Kakak:\n• Produk: {produk}\n• Tanggal Order: {tanggal}\n• Durasi: {durasi}\n• Email: {email}\n• Password: {password}\n• Berakhir / Logout: {expired}\n• Total: {harga}\n\nMohon logout tepat waktu sesuai jadwal ya Kak. Garansi penuh selama masa aktif! ✨`
                 },
                 catalog: [
-                    { id: 'cat-1', name: 'Netflix Premium 4K (Sharing)', category: 'Streaming', duration: '1 Bulan', cost: 24000, price: 35000, desc: 'Resolusi 4K UHD, 1 profil privat pakai PIN, anti-limit.' },
+                    { id: 'cat-1', name: 'netflix', category: 'Streaming', duration: '3 Hari', cost: 8000, price: 12000, desc: 'Akses profil sharing, wajib logout tepat waktu.' },
                     { id: 'cat-2', name: 'Spotify Family (Plan)', category: 'Musik', duration: '1 Bulan', cost: 13000, price: 20000, desc: 'Akun pembeli sendiri atau invite family resmi, bebas iklan.' },
                     { id: 'cat-3', name: 'Canva Pro Team', category: 'Desain', duration: '1 Bulan', cost: 8000, price: 15000, desc: 'Akses semua template pro, Magic Eraser & font premium.' },
                     { id: 'cat-4', name: 'YouTube Premium + Music', category: 'Streaming', duration: '1 Bulan', cost: 11000, price: 18000, desc: 'Nonton tanpa iklan + putar di latar belakang.' },
@@ -930,17 +1014,126 @@
                     { id: 'acc-4', name: 'YouTube Premium', email: 'mitcha.yt02@gmail.com', password: 'YtCreamy99!', notes: 'FH utama YouTube' }
                 ],
                 orders: [
-                    { id: 'MS-101', buyer: 'Nadia Putri', channel: 'WhatsApp', wa: '081234561122', productName: 'Netflix Premium 4K (Sharing)', accountId: 'acc-1', durationMonths: 1, durationLabel: '1 Bulan', cost: 24000, price: 35000, payment: 'QRIS', status: 'Aktif', orderDate: todayISO(-28), expiryDate: todayISO(2), note: '' },
-                    { id: 'MS-102', buyer: 'Dinda Maharani', channel: 'Telegram', wa: '@dindamhrn', productName: 'Spotify Family (Plan)', accountId: 'acc-2', durationMonths: 1, durationLabel: '1 Bulan', cost: 13000, price: 20000, payment: 'DANA', status: 'Aktif', orderDate: todayISO(-29), expiryDate: todayISO(1), note: '' },
-                    { id: 'MS-103', buyer: 'Bima Saputra', channel: 'DM Instagram', wa: '@bimasptra', productName: 'Canva Pro Team', accountId: 'acc-3', durationMonths: 3, durationLabel: '3 Bulan', cost: 24000, price: 45000, payment: 'GoPay', status: 'Aktif', orderDate: todayISO(-10), expiryDate: todayISO(80), note: '' },
-                    { id: 'MS-104', buyer: 'Salsa Aulia', channel: 'DM TikTok', wa: '@salsa.aulia', productName: 'Netflix Premium 4K (Sharing)', accountId: 'acc-1', durationMonths: 1, durationLabel: '1 Bulan', cost: 24000, price: 35000, payment: 'QRIS', status: 'Aktif', orderDate: todayISO(-5), expiryDate: todayISO(25), note: '' },
-                    { id: 'MS-105', buyer: 'Rafi Pratama', channel: 'DM X', wa: '@rafipratama_x', productName: 'YouTube Premium + Music', accountId: 'acc-4', durationMonths: 1, durationLabel: '1 Bulan', cost: 11000, price: 18000, payment: 'Transfer Bank', status: 'Klaim Garansi', orderDate: todayISO(-12), expiryDate: todayISO(18), note: 'Minta invite ulang karena verifikasi family.' },
-                    { id: 'MS-106', buyer: 'Keisha Laras', channel: 'WhatsApp', wa: '085644332211', productName: 'Spotify Family (Plan)', accountId: 'acc-2', durationMonths: 1, durationLabel: '1 Bulan', cost: 13000, price: 20000, payment: 'QRIS', status: 'Expired', orderDate: todayISO(-35), expiryDate: todayISO(-5), note: '' }
+                    {
+                        id: 'MS-101',
+                        buyer: 'Nadia Putri',
+                        profileLabel: 'FH',
+                        channel: 'WhatsApp',
+                        wa: '081234561122',
+                        productName: 'netflix',
+                        accountId: 'acc-1',
+                        durationVal: 3,
+                        durationUnit: 'hari',
+                        durationMonths: 0,
+                        durationLabel: '3 hari',
+                        cost: 8000,
+                        price: 12000,
+                        payment: 'QRIS',
+                        status: 'Aktif',
+                        orderDate: d1Order,
+                        orderTime: t1Order,
+                        expiryDate: d1End,
+                        expiryTime: t1End,
+                        expiryTimestamp: end1.getTime(),
+                        note: ''
+                    },
+                    {
+                        id: 'MS-102',
+                        buyer: 'Dinda Maharani',
+                        profileLabel: 'Plan A',
+                        channel: 'Telegram',
+                        wa: '@dindamhrn',
+                        productName: 'Spotify Family (Plan)',
+                        accountId: 'acc-2',
+                        durationVal: 1,
+                        durationUnit: 'bulan',
+                        durationMonths: 1,
+                        durationLabel: '1 Bulan',
+                        cost: 13000,
+                        price: 20000,
+                        payment: 'DANA',
+                        status: 'Aktif',
+                        orderDate: todayISO(-29),
+                        orderTime: '19:00',
+                        expiryDate: todayISO(1),
+                        expiryTime: '19:00',
+                        expiryTimestamp: parseDateTimeMs(todayISO(1), '19:00'),
+                        note: ''
+                    },
+                    {
+                        id: 'MS-103',
+                        buyer: 'Bima Saputra',
+                        profileLabel: 'Team',
+                        channel: 'DM Instagram',
+                        wa: '@bimasptra',
+                        productName: 'Canva Pro Team',
+                        accountId: 'acc-3',
+                        durationVal: 3,
+                        durationUnit: 'bulan',
+                        durationMonths: 3,
+                        durationLabel: '3 Bulan',
+                        cost: 24000,
+                        price: 45000,
+                        payment: 'GoPay',
+                        status: 'Aktif',
+                        orderDate: todayISO(-10),
+                        orderTime: '14:30',
+                        expiryDate: todayISO(80),
+                        expiryTime: '14:30',
+                        expiryTimestamp: parseDateTimeMs(todayISO(80), '14:30'),
+                        note: ''
+                    },
+                    {
+                        id: 'MS-104',
+                        buyer: 'Rafi Pratama',
+                        profileLabel: 'FH',
+                        channel: 'DM X',
+                        wa: '@rafipratama_x',
+                        productName: 'YouTube Premium + Music',
+                        accountId: 'acc-4',
+                        durationVal: 1,
+                        durationUnit: 'bulan',
+                        durationMonths: 1,
+                        durationLabel: '1 Bulan',
+                        cost: 11000,
+                        price: 18000,
+                        payment: 'Transfer Bank',
+                        status: 'Klaim Garansi',
+                        orderDate: todayISO(-12),
+                        orderTime: '20:00',
+                        expiryDate: todayISO(18),
+                        expiryTime: '20:00',
+                        expiryTimestamp: parseDateTimeMs(todayISO(18), '20:00'),
+                        note: 'Minta invite ulang karena verifikasi family.'
+                    },
+                    {
+                        id: 'MS-105',
+                        buyer: 'Keisha Laras',
+                        profileLabel: 'FH',
+                        channel: 'WhatsApp',
+                        wa: '085644332211',
+                        productName: 'netflix',
+                        accountId: 'acc-1',
+                        durationVal: 3,
+                        durationUnit: 'hari',
+                        durationMonths: 0,
+                        durationLabel: '3 hari',
+                        cost: 8000,
+                        price: 12000,
+                        payment: 'QRIS',
+                        status: 'Sudah Logout',
+                        orderDate: todayISO(-5),
+                        orderTime: '19:00',
+                        expiryDate: todayISO(-2),
+                        expiryTime: '19:00',
+                        expiryTimestamp: parseDateTimeMs(todayISO(-2), '19:00'),
+                        note: ''
+                    }
                 ]
             };
         }
 
-        const STORAGE_KEY = 'mitcha_store_strawberry_v4';
+        const STORAGE_KEY = 'mitcha_store_strawberry_v5';
         let state = JSON.parse(localStorage.getItem(STORAGE_KEY)) || createSeedData();
         let currentView = 'dashboard';
         let orderFilter = 'all';
@@ -1080,9 +1273,42 @@
         function updateClock() {
             const now = new Date();
             const days = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
-            const hh = String(now.getHours()).padStart(2, '0');
-            const mm = String(now.getMinutes()).padStart(2, '0');
-            document.getElementById('live-clock').textContent = `${days[now.getDay()]}, ${hh}:${mm}`;
+            const hh = pad2(now.getHours());
+            const mm = pad2(now.getMinutes());
+            document.getElementById('live-clock').textContent = `${days[now.getDay()]}, ${hh}:${mm} WIB`;
+        }
+
+        function buildLogoutReminderText(ord) {
+            const rem = getRemainingInfo(ord);
+            const endStr = formatDateTimeWIB(computeEndMsFromOrder(ord));
+            const storeName = state.settings.storeName || 'Mitcha Store';
+            const labelPart = ord.profileLabel ? ` (${ord.profileLabel})` : '';
+            return `Halo Kak ${ord.buyer}! 🌸\nPengingat dari *${storeName}* 🍓🍵\n\nPesanan *${ord.productName}*${labelPart} dengan durasi *${getDurationLabel(ord)}* memiliki jadwal berakhir / logout pada:\n🕒 *${endStr}*\n⏳ Sisa waktu: *${rem.text}*\n\nMohon logout tepat waktu sesuai jadwal ya Kak, terima kasih! ✨`;
+        }
+
+        function sendLogoutReminderWA(orderId) {
+            const ord = state.orders.find(o => o.id === orderId);
+            if (!ord) return;
+            const text = encodeURIComponent(buildLogoutReminderText(ord));
+            let phone = String(ord.wa || '').replace(/\D/g, '');
+            if (phone.startsWith('0')) phone = '62' + phone.slice(1);
+            const url = phone ? `https://wa.me/${phone}?text=${text}` : `https://wa.me/?text=${text}`;
+            window.open(url, '_blank');
+        }
+
+        function copyLogoutReminder(orderId) {
+            const ord = state.orders.find(o => o.id === orderId);
+            if (!ord) return;
+            copyText(buildLogoutReminderText(ord), 'Teks reminder logout disalin! 💬');
+        }
+
+        function toggleMarkLogout(orderId) {
+            const ord = state.orders.find(o => o.id === orderId);
+            if (!ord) return;
+            ord.status = ord.status === 'Sudah Logout' ? 'Aktif' : 'Sudah Logout';
+            saveState();
+            renderAll();
+            showToast(ord.status === 'Sudah Logout' ? `Order ${ord.buyer} ditandai sudah logout!` : `Order ${ord.buyer} diaktifkan kembali!`, '✅');
         }
 
         function renderDashboard() {
@@ -1092,9 +1318,9 @@
 
             const activeOrders = state.orders.filter(o => o.status === 'Aktif' || o.status === 'Klaim Garansi');
             const expiringOrders = state.orders.filter(o => {
-                if (o.status === 'Expired') return false;
-                const diff = diffDaysFromToday(o.expiryDate);
-                return diff >= 0 && diff <= 3;
+                if (o.status === 'Sudah Logout') return false;
+                const rem = getRemainingInfo(o);
+                return rem.daysFloat <= 3;
             });
 
             document.getElementById('stat-omzet').textContent = formatRp(omzet);
@@ -1108,21 +1334,21 @@
 
             const remList = document.getElementById('dashboard-reminders-list');
             if (expiringOrders.length === 0) {
-                remList.innerHTML = `<div class="p-4 rounded-2xl bg-secondarySoft text-secondaryDark text-xs font-bold text-center">Yeay! Belum ada order yang jatuh tempo dalam 3 hari ke depan 🍵</div>`;
+                remList.innerHTML = `<div class="p-4 rounded-2xl bg-secondarySoft text-secondaryDark text-xs font-bold text-center">Yeay! Belum ada order yang mendekati jadwal logout 🍵</div>`;
             } else {
                 remList.innerHTML = expiringOrders.map(o => {
-                    const diff = diffDaysFromToday(o.expiryDate);
+                    const rem = getRemainingInfo(o);
                     return `
                         <div class="p-3.5 rounded-2xl bg-primarySoft/60 border border-cardBorder flex items-center justify-between gap-2">
                             <div class="min-w-0">
-                                <div class="flex items-center gap-2">
+                                <div class="flex items-center gap-2 flex-wrap">
                                     <span class="font-bold text-sm text-ink truncate">${o.buyer}</span>
-                                    <span class="px-2 py-0.5 rounded-full bg-card text-primaryDark text-[10px] font-extrabold border border-cardBorder shrink-0">${diff === 0 ? 'Hari ini!' : `H-${diff}`}</span>
+                                    <span class="px-2 py-0.5 rounded-full bg-secondarySoft text-secondaryDark text-[10px] font-extrabold shrink-0">${rem.badge}</span>
                                 </div>
-                                <p class="text-[11px] text-inkMuted truncate">${o.productName} • ${getOrderChannel(o)}</p>
+                                <p class="text-[11px] text-inkMuted truncate">${o.productName} • Logout: ${formatDateTimeWIB(computeEndMsFromOrder(o))}</p>
                             </div>
-                            <button onclick="quickSendReminder('${o.id}')" class="px-3 py-2 rounded-xl bg-primaryDark text-white text-[11px] font-bold shrink-0 shadow-xs hover:opacity-95">
-                                Kirim Pesan
+                            <button onclick="sendLogoutReminderWA('${o.id}')" class="px-3 py-2 rounded-xl bg-primaryDark text-white text-[11px] font-bold shrink-0 shadow-xs hover:opacity-95">
+                                Reminder
                             </button>
                         </div>
                     `;
@@ -1131,18 +1357,21 @@
 
             const recList = document.getElementById('dashboard-recent-orders');
             const recents = state.orders.slice(0, 5);
-            recList.innerHTML = recents.map(o => `
-                <div onclick="openReceiptForOrder('${o.id}')" class="cursor-pointer p-3.5 rounded-2xl bg-bgMain border border-cardBorder/80 hover:border-primary flex items-center justify-between gap-2 transition-colors">
-                    <div class="min-w-0">
-                        <p class="font-bold text-sm text-ink truncate">${o.buyer} <span class="text-[11px] font-semibold text-inkMuted">• ${o.id} • ${getOrderChannel(o)}</span></p>
-                        <p class="text-[11px] text-inkMuted truncate">${o.productName} • ${formatTanggalIndo(o.orderDate)}</p>
+            recList.innerHTML = recents.map(o => {
+                const rem = getRemainingInfo(o);
+                return `
+                    <div onclick="navigate('orders')" class="cursor-pointer p-3.5 rounded-2xl bg-bgMain border border-cardBorder/80 hover:border-primary flex items-center justify-between gap-2 transition-colors">
+                        <div class="min-w-0">
+                            <p class="font-bold text-sm text-ink truncate">${o.buyer} <span class="text-[11px] font-semibold text-inkMuted">• ${o.productName}</span></p>
+                            <p class="text-[11px] text-inkMuted truncate">Order: ${formatTanggalIndo(o.orderDate, o.orderTime || '19:00')}</p>
+                        </div>
+                        <div class="text-right shrink-0">
+                            <p class="font-bold text-xs text-primaryDark">${formatRp(o.price)}</p>
+                            <p class="text-[10px] font-extrabold text-secondaryDark">${rem.badge}</p>
+                        </div>
                     </div>
-                    <div class="text-right shrink-0">
-                        <p class="font-bold text-xs text-primaryDark">${formatRp(o.price)}</p>
-                        <p class="text-[10px] font-bold text-secondaryDark">${o.status}</p>
-                    </div>
-                </div>
-            `).join('');
+                `;
+            }).join('');
         }
 
         function setOrderFilter(filter) {
@@ -1163,12 +1392,13 @@
 
             const filtered = state.orders.filter(o => {
                 const ch = getOrderChannel(o).toLowerCase();
-                const matchQ = !q || o.buyer.toLowerCase().includes(q) || o.productName.toLowerCase().includes(q) || o.wa.toLowerCase().includes(q) || ch.includes(q) || o.id.toLowerCase().includes(q);
+                const prof = (o.profileLabel || '').toLowerCase();
+                const matchQ = !q || o.buyer.toLowerCase().includes(q) || o.productName.toLowerCase().includes(q) || o.wa.toLowerCase().includes(q) || ch.includes(q) || prof.includes(q) || o.id.toLowerCase().includes(q);
                 if (!matchQ) return false;
                 if (orderFilter === 'all') return true;
                 if (orderFilter === 'expiring') {
-                    const diff = diffDaysFromToday(o.expiryDate);
-                    return o.status !== 'Expired' && diff >= 0 && diff <= 3;
+                    if (o.status === 'Sudah Logout') return false;
+                    return getRemainingInfo(o).daysFloat <= 3;
                 }
                 return o.status === orderFilter;
             });
@@ -1179,53 +1409,90 @@
             }
 
             container.innerHTML = filtered.map(o => {
-                const diff = diffDaysFromToday(o.expiryDate);
+                const rem = getRemainingInfo(o);
+                const endMs = computeEndMsFromOrder(o);
+                const orderStr = formatTanggalIndo(o.orderDate, o.orderTime || '19:00');
+                const endStr = formatDateTimeWIB(endMs);
                 const acc = state.accounts.find(a => a.id === o.accountId);
-                const cost = getOrderCost(o);
-                const profit = Number(o.price || 0) - cost;
                 const channel = getOrderChannel(o);
+                const isLoggedOut = o.status === 'Sudah Logout';
 
-                let badgeClass = 'bg-secondarySoft text-secondaryDark';
-                if (o.status === 'Expired') badgeClass = 'bg-rose-50 text-rose-500';
-                else if (o.status === 'Klaim Garansi') badgeClass = 'bg-amber-50 text-amber-600';
-                else if (diff >= 0 && diff <= 3) badgeClass = 'bg-primarySoft text-primaryDark';
+                const badgeClass = isLoggedOut
+                    ? 'bg-rose-100 text-rose-600'
+                    : (rem.isExpired ? 'bg-amber-100 text-amber-700' : 'bg-[#DDF5E3] text-[#1E7A3B]');
 
                 return `
-                    <div class="p-4 rounded-3xl bg-bgMain/70 border border-cardBorder space-y-3 hover:border-primary transition-colors">
-                        <div class="flex flex-wrap items-start justify-between gap-2">
-                            <div>
-                                <div class="flex items-center gap-2 flex-wrap">
-                                    <span class="px-2 py-0.5 rounded-lg bg-card border border-cardBorder text-[10px] font-extrabold text-primaryDark">${o.id}</span>
-                                    <h3 class="font-bold text-sm text-ink">${o.buyer}</h3>
-                                    <span class="px-2 py-0.5 rounded-full bg-card border border-cardBorder text-[10px] font-bold text-ink">${channel}</span>
-                                    <span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold ${badgeClass}">
-                                        ${o.status === 'Aktif' && diff >= 0 && diff <= 3 ? `Segera Expired (H-${diff})` : o.status}
-                                    </span>
-                                </div>
-                                <p class="text-xs font-semibold text-ink mt-1">${o.productName} <span class="text-inkMuted">• ${getDurationLabel(o)}</span></p>
-                                <p class="text-[11px] text-inkMuted mt-0.5">Order: <strong>${formatTanggalIndo(o.orderDate)}</strong> • ${channel}: <strong>${o.wa}</strong> • FH: ${acc ? `${acc.name} (${acc.email})` : '-'} • s/d <strong>${formatTanggalIndo(o.expiryDate)}</strong></p>
-                                ${o.note ? `<p class="text-[11px] text-amber-700 bg-amber-50/80 px-2.5 py-1 rounded-xl mt-1.5 inline-block">📝 ${o.note}</p>` : ''}
+                    <div class="rounded-3xl bg-card border-2 border-cardBorder/90 p-5 shadow-soft space-y-4 hover:border-primary transition-colors">
+                        <!-- Header Produk & Badge Waktu -->
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <div class="flex items-center gap-2.5 flex-wrap">
+                                <h3 class="font-cute font-extrabold text-xl text-ink">${o.productName}</h3>
+                                <span class="px-3 py-1 rounded-full text-xs font-extrabold ${badgeClass}">${rem.badge}</span>
+                                ${o.status === 'Klaim Garansi' ? `<span class="px-2.5 py-0.5 rounded-full bg-amber-50 text-amber-700 border border-amber-200 text-[10px] font-extrabold">Klaim Garansi</span>` : ''}
                             </div>
-                            <div class="text-right">
-                                <p class="font-cute font-extrabold text-base text-primaryDark">${formatRp(o.price)}</p>
-                                <p class="text-[10px] font-semibold text-inkMuted">Modal ${formatRp(cost)} • <span class="text-secondaryDark font-bold">Laba ${formatRp(profit)}</span></p>
-                                <p class="text-[10px] font-bold text-inkMuted">${o.payment}</p>
-                            </div>
+                            <span class="px-2.5 py-1 rounded-xl bg-bgMain border border-cardBorder text-[11px] font-bold text-inkMuted">${o.id} • ${channel}</span>
                         </div>
 
-                        <div class="flex flex-wrap gap-2 pt-1">
-                            <button onclick="extendOrder('${o.id}')" class="px-3 py-1.5 rounded-xl bg-secondaryDark text-white text-[11px] font-bold hover:opacity-95 flex items-center gap-1">
-                                <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i> Perpanjang (+1 Bln)
+                        <!-- Baris Pembeli, Label/FH & Harga -->
+                        <div class="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm font-semibold text-inkMuted">
+                            <span>Pembeli: <strong class="text-ink">${o.buyer}</strong></span>
+                            ${o.profileLabel ? `<span>•</span><span class="font-bold text-ink">${o.profileLabel}</span>` : ''}
+                            <span>•</span>
+                            <strong class="text-ink font-extrabold">${formatRp(o.price)}</strong>
+                        </div>
+
+                        <!-- Kotak Detail Waktu Order & Logout -->
+                        <div class="rounded-2xl bg-primarySoft/65 border border-cardBorder/80 p-4 grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <p class="text-xs font-semibold text-inkMuted">Tanggal Order</p>
+                                <p class="text-sm font-extrabold text-ink mt-0.5">${orderStr}</p>
+                            </div>
+                            <div>
+                                <p class="text-xs font-semibold text-inkMuted">Durasi Order</p>
+                                <p class="text-sm font-extrabold text-ink mt-0.5">${getDurationLabel(o)}</p>
+                            </div>
+                            <div>
+                                <p class="text-xs font-semibold text-inkMuted">Berakhir / Logout</p>
+                                <p class="text-sm font-extrabold text-primaryDark mt-0.5">${endStr}</p>
+                            </div>
+                            <div>
+                                <p class="text-xs font-semibold text-inkMuted">Sisa Masa Sewa</p>
+                                <p class="text-sm font-extrabold text-ink mt-0.5">${rem.text}</p>
+                            </div>
+                            <div class="sm:col-span-2 pt-2 border-t border-cardBorder/70 flex flex-wrap items-center justify-between gap-2 text-xs">
+                                <span class="font-bold text-inkMuted">${acc ? `FH: ${acc.name} (${acc.email})` : 'Tanpa Akun FH'}</span>
+                                <span class="font-semibold text-inkMuted">Kontak: <strong class="text-ink">${o.wa}</strong></span>
+                            </div>
+                            ${o.note ? `<div class="sm:col-span-2 text-xs font-semibold text-amber-800 bg-amber-50 px-3 py-2 rounded-xl">📝 ${o.note}</div>` : ''}
+                        </div>
+
+                        <!-- Tombol Aksi -->
+                        <div class="space-y-2.5 pt-1">
+                            <button onclick="sendLogoutReminderWA('${o.id}')" class="w-full py-2.5 px-4 rounded-full border-2 border-primaryDark text-primaryDark hover:bg-primarySoft font-extrabold text-xs tracking-wide uppercase flex items-center justify-center gap-2 transition-colors">
+                                <i data-lucide="message-circle" class="w-4 h-4"></i>
+                                <span>REMINDER LOGOUT</span>
                             </button>
-                            <button onclick="openClaimModal('${o.id}')" class="px-3 py-1.5 rounded-xl bg-card border border-cardBorder text-ink text-[11px] font-bold hover:bg-primarySoft flex items-center gap-1">
-                                <i data-lucide="shield-check" class="w-3.5 h-3.5"></i> Klaim Garansi
+
+                            <button onclick="copyLogoutReminder('${o.id}')" class="w-full py-2.5 px-4 rounded-full border-2 border-primaryDark text-primaryDark hover:bg-primarySoft font-extrabold text-xs tracking-wide uppercase flex items-center justify-center gap-2 transition-colors">
+                                <i data-lucide="copy" class="w-4 h-4"></i>
+                                <span>SALIN REMINDER</span>
                             </button>
-                            <button onclick="openReceiptForOrder('${o.id}')" class="px-3 py-1.5 rounded-xl bg-primarySoft text-primaryDark text-[11px] font-bold hover:opacity-90 flex items-center gap-1">
-                                <i data-lucide="receipt" class="w-3.5 h-3.5"></i> Struk &amp; Pesan
-                            </button>
-                            <button onclick="confirmDeleteOrder('${o.id}')" class="px-2.5 py-1.5 rounded-xl text-rose-500 hover:bg-rose-50 text-[11px] font-bold flex items-center gap-1 ml-auto">
-                                <i data-lucide="trash-2" class="w-3.5 h-3.5"></i> Hapus
-                            </button>
+
+                            <div class="flex items-center gap-2">
+                                <button onclick="toggleMarkLogout('${o.id}')" class="flex-1 py-2.5 px-3 rounded-full border-2 border-primaryDark ${isLoggedOut ? 'bg-primaryDark text-white' : 'text-primaryDark hover:bg-primarySoft'} font-extrabold text-xs tracking-wide uppercase flex items-center justify-center gap-1.5 transition-colors">
+                                    <i data-lucide="check" class="w-4 h-4"></i>
+                                    <span>${isLoggedOut ? 'SUDAH LOGOUT' : 'TANDAI LOGOUT'}</span>
+                                </button>
+
+                                <button onclick="openEditOrderModal('${o.id}')" class="flex-1 py-2.5 px-3 rounded-full border-2 border-primaryDark text-primaryDark hover:bg-primarySoft font-extrabold text-xs tracking-wide uppercase flex items-center justify-center gap-1.5 transition-colors">
+                                    <i data-lucide="pencil" class="w-4 h-4"></i>
+                                    <span>EDIT</span>
+                                </button>
+
+                                <button onclick="confirmDeleteOrder('${o.id}')" title="Hapus Order" class="w-11 h-11 rounded-full bg-primarySoft border border-cardBorder text-primaryDark hover:bg-rose-100 hover:text-rose-600 flex items-center justify-center shrink-0 transition-colors">
+                                    <i data-lucide="trash-2" class="w-4 h-4"></i>
+                                </button>
+                            </div>
                         </div>
                     </div>
                 `;
@@ -1260,7 +1527,25 @@
             }
         }
 
-        function openOrderModal(preselectedAccountId = null) {
+        function calcPreviewEndMs() {
+            const dateStr = document.getElementById('ord-date').value || todayISO(0);
+            const timeStr = document.getElementById('ord-time').value || currentTimeHHMM();
+            const val = Math.max(1, parseInt(document.getElementById('ord-duration-val').value) || 1);
+            const unit = document.getElementById('ord-duration-unit').value;
+            const startMs = parseDateTimeMs(dateStr, timeStr);
+
+            if (unit === 'jam') return startMs + val * 3600000;
+            if (unit === 'hari') return startMs + val * 86400000;
+            if (unit === 'tahun') return startMs + val * 365 * 86400000;
+            return startMs + val * 30 * 86400000;
+        }
+
+        function updateOrderEndPreview() {
+            const endMs = calcPreviewEndMs();
+            document.getElementById('ord-end-preview').textContent = `Berakhir / Logout: ${formatDateTimeWIB(endMs)}`;
+        }
+
+        function populateOrderDropdowns(selectedAccountId = null) {
             const pSel = document.getElementById('ord-product');
             pSel.innerHTML = state.catalog.map(c => `<option value="${c.id}" data-cost="${c.cost || 0}" data-price="${c.price}">${c.name} (${formatRp(c.price)})</option>`).join('');
 
@@ -1269,21 +1554,95 @@
                 `<option value="${a.id}">${a.name} • ${a.email}</option>`
             ).join('');
 
-            if (preselectedAccountId && state.accounts.some(a => a.id === preselectedAccountId)) {
-                aSel.value = preselectedAccountId;
+            if (selectedAccountId && state.accounts.some(a => a.id === selectedAccountId)) {
+                aSel.value = selectedAccountId;
+            } else if (selectedAccountId === '') {
+                aSel.value = '';
             } else if (state.accounts.length > 0) {
                 aSel.value = state.accounts[0].id;
             }
+        }
 
-            document.getElementById('ord-channel').value = 'WhatsApp';
+        function openOrderModal(preselectedAccountId = null) {
+            document.getElementById('modal-order-title').textContent = '🍓 Catat Order Baru';
+            document.getElementById('ord-submit-btn').textContent = 'Simpan Order';
+            document.getElementById('ord-edit-id').value = '';
+            document.getElementById('ord-buyer').value = '';
+            document.getElementById('ord-profile').value = 'FH';
+            document.getElementById('ord-wa').value = '';
+            document.getElementById('ord-note').value = '';
+            document.getElementById('ord-status').value = 'Aktif';
+            document.getElementById('ord-payment').value = 'QRIS';
+
+            populateOrderDropdowns(preselectedAccountId);
+
+            const presetChannels = ['WhatsApp', 'Telegram', 'DM Instagram', 'DM TikTok', 'DM X'];
+            document.getElementById('ord-channel').value = presetChannels[0];
             onChangeOrderChannel();
 
             document.getElementById('ord-date').value = todayISO(0);
-            document.getElementById('ord-duration-val').value = 1;
-            document.getElementById('ord-duration-unit').value = 'bulan';
+            document.getElementById('ord-time').value = currentTimeHHMM();
+            document.getElementById('ord-duration-val').value = 3;
+            document.getElementById('ord-duration-unit').value = 'hari';
 
             onSelectOrderProduct();
             onSelectOrderAccount();
+            updateOrderEndPreview();
+            openModal('modal-order');
+        }
+
+        function openEditOrderModal(orderId) {
+            const ord = state.orders.find(o => o.id === orderId);
+            if (!ord) return;
+
+            document.getElementById('modal-order-title').textContent = `✏️ Edit Order (${ord.id})`;
+            document.getElementById('ord-submit-btn').textContent = 'Update Order';
+            document.getElementById('ord-edit-id').value = ord.id;
+
+            populateOrderDropdowns(ord.accountId || '');
+            onSelectOrderAccount();
+
+            const pSel = document.getElementById('ord-product');
+            const matchedCat = Array.from(pSel.options).find(opt => opt.text.startsWith(ord.productName + ' ('));
+            if (matchedCat) {
+                pSel.value = matchedCat.value;
+            } else {
+                const customOpt = document.createElement('option');
+                customOpt.value = 'custom-existing';
+                customOpt.textContent = `${ord.productName} (${formatRp(ord.price)})`;
+                customOpt.dataset.cost = getOrderCost(ord);
+                customOpt.dataset.price = ord.price;
+                pSel.prepend(customOpt);
+                pSel.value = 'custom-existing';
+            }
+
+            const ch = getOrderChannel(ord);
+            const presetChannels = ['WhatsApp', 'Telegram', 'DM Instagram', 'DM TikTok', 'DM X'];
+            const chSel = document.getElementById('ord-channel');
+            const chCustom = document.getElementById('ord-channel-custom');
+            if (presetChannels.includes(ch)) {
+                chSel.value = ch;
+                onChangeOrderChannel();
+            } else {
+                chSel.value = 'Lainnya';
+                onChangeOrderChannel();
+                chCustom.value = ch;
+            }
+
+            document.getElementById('ord-buyer').value = ord.buyer || '';
+            document.getElementById('ord-profile').value = ord.profileLabel || '';
+            document.getElementById('ord-wa').value = ord.wa || '';
+            document.getElementById('ord-date').value = ord.orderDate || todayISO(0);
+            document.getElementById('ord-time').value = (ord.orderTime || '19:00').slice(0, 5);
+            document.getElementById('ord-duration-val').value = ord.durationVal || ord.durationMonths || 1;
+            document.getElementById('ord-duration-unit').value = ord.durationUnit || 'bulan';
+            document.getElementById('ord-cost').value = getOrderCost(ord);
+            document.getElementById('ord-price').value = ord.price || 0;
+            document.getElementById('ord-payment').value = ord.payment || 'QRIS';
+            document.getElementById('ord-status').value = ord.status || 'Aktif';
+            document.getElementById('ord-note').value = ord.note || '';
+
+            updateOrderEndPreview();
             openModal('modal-order');
         }
 
@@ -1300,14 +1659,6 @@
 
             strip.className = 'px-3.5 py-2.5 rounded-2xl bg-secondarySoft border border-secondary/60 text-[11px] font-semibold text-[#2E6B33] leading-relaxed';
             strip.innerHTML = `✨ Otomatis dari FH: <strong>${acc.name}</strong> • Email <strong>${acc.email}</strong>${acc.notes ? ` • <em>${acc.notes}</em>` : ''}`;
-
-            const pSel = document.getElementById('ord-product');
-            const key = acc.name.toLowerCase().split(' ')[0];
-            const matchedIdx = Array.from(pSel.options).findIndex(opt => opt.text.toLowerCase().includes(key));
-            if (matchedIdx >= 0) {
-                pSel.selectedIndex = matchedIdx;
-                onSelectOrderProduct();
-            }
         }
 
         function onSelectOrderProduct() {
@@ -1315,13 +1666,15 @@
             const opt = pSel.options[pSel.selectedIndex];
             if (opt) {
                 document.getElementById('ord-cost').value = opt.dataset.cost || 0;
-                document.getElementById('ord-price').value = opt.dataset.price || 25000;
+                document.getElementById('ord-price').value = opt.dataset.price || 12000;
             }
         }
 
-        function submitNewOrder(e) {
+        function submitOrderForm(e) {
             e.preventDefault();
+            const editId = document.getElementById('ord-edit-id').value;
             const buyer = document.getElementById('ord-buyer').value.trim();
+            const profileLabel = document.getElementById('ord-profile').value.trim();
             const channelSel = document.getElementById('ord-channel').value;
             const channelCustom = document.getElementById('ord-channel-custom').value.trim();
             const channel = channelSel === 'Lainnya' ? (channelCustom || 'Lainnya') : channelSel;
@@ -1329,66 +1682,63 @@
             const catId = document.getElementById('ord-product').value;
             const accountId = document.getElementById('ord-account').value;
             const orderDate = document.getElementById('ord-date').value || todayISO(0);
+            const orderTime = document.getElementById('ord-time').value || currentTimeHHMM();
             const durVal = Math.max(1, parseInt(document.getElementById('ord-duration-val').value) || 1);
             const durUnit = document.getElementById('ord-duration-unit').value;
             const cost = Number(document.getElementById('ord-cost').value) || 0;
             const price = Number(document.getElementById('ord-price').value) || 0;
             const payment = document.getElementById('ord-payment').value;
             const status = document.getElementById('ord-status').value;
+            const note = document.getElementById('ord-note').value.trim();
 
-            let totalDays = durVal;
-            if (durUnit === 'bulan') totalDays = durVal * 30;
-            if (durUnit === 'tahun') totalDays = durVal * 365;
+            const endMs = calcPreviewEndMs();
+            const endDateObj = new Date(endMs);
+            const expiryDate = `${endDateObj.getFullYear()}-${pad2(endDateObj.getMonth() + 1)}-${pad2(endDateObj.getDate())}`;
+            const expiryTime = `${pad2(endDateObj.getHours())}:${pad2(endDateObj.getMinutes())}`;
 
-            const unitCap = durUnit.charAt(0).toUpperCase() + durUnit.slice(1);
-            const durationLabel = `${durVal} ${unitCap}`;
+            const unitText = durUnit === 'jam' ? 'jam' : (durUnit === 'hari' ? 'hari' : (durUnit === 'bulan' ? 'bulan' : 'tahun'));
+            const durationLabel = `${durVal} ${unitText}`;
 
             const cat = state.catalog.find(c => c.id === catId);
-            const productName = cat ? cat.name : 'Produk Digital';
-            const newId = 'MS-' + (107 + state.orders.length);
+            const existingOrd = editId ? state.orders.find(o => o.id === editId) : null;
+            const productName = cat ? cat.name : (existingOrd ? existingOrd.productName : 'Produk Digital');
 
-            const newOrder = {
-                id: newId,
+            const payload = {
+                id: editId || ('MS-' + (106 + state.orders.length)),
                 buyer,
+                profileLabel,
                 channel,
                 wa,
                 productName,
                 accountId,
+                durationVal: durVal,
+                durationUnit: durUnit,
                 durationMonths: durUnit === 'bulan' ? durVal : (durUnit === 'tahun' ? durVal * 12 : 0),
                 durationLabel,
-                durationDays: totalDays,
                 cost,
                 price,
                 payment,
                 status,
                 orderDate,
-                expiryDate: addDaysISO(orderDate, totalDays),
-                note: ''
+                orderTime,
+                expiryDate,
+                expiryTime,
+                expiryTimestamp: endMs,
+                note
             };
 
-            state.orders.unshift(newOrder);
+            if (editId) {
+                const idx = state.orders.findIndex(o => o.id === editId);
+                if (idx >= 0) state.orders[idx] = payload;
+                showToast(`Order ${editId} berhasil diupdate!`, '✨');
+            } else {
+                state.orders.unshift(payload);
+                showToast(`Order ${payload.id} (${durationLabel}) disimpan!`, '🎉');
+            }
+
             saveState();
             closeModal('modal-order');
-            e.target.reset();
-            onChangeOrderChannel();
             renderAll();
-            showToast(`Order ${newId} via ${channel} disimpan!`, '🎉');
-        }
-
-        function extendOrder(orderId) {
-            const ord = state.orders.find(o => o.id === orderId);
-            if (!ord) return;
-            const baseDate = diffDaysFromToday(ord.expiryDate) > 0 ? ord.expiryDate : todayISO(0);
-            ord.expiryDate = addDaysISO(baseDate, 30);
-            ord.durationMonths = (ord.durationMonths || 0) + 1;
-            ord.durationLabel = ord.durationLabel ? `${ord.durationLabel} + 1 Bulan` : `${ord.durationMonths} Bulan`;
-            ord.status = 'Aktif';
-            const cat = state.catalog.find(c => c.name === ord.productName);
-            ord.cost = getOrderCost(ord) + (cat ? Number(cat.cost || 0) : 0);
-            ord.price += cat ? Number(cat.price || 0) : 20000;
-            saveState();
-            renderAll();
-            showToast(`Order ${ord.buyer} diperpanjang +30 hari!`, '🍵');
         }
 
         function openClaimModal(orderId) {
@@ -1417,7 +1767,7 @@
         }
 
         function confirmDeleteOrder(orderId) {
-            openConfirm('Hapus Order?', 'Data transaksi ini akan dihapus dari daftar.', () => {
+            openConfirm('Hapus Order?', 'Data transaksi & pelacak waktu ini akan dihapus.', () => {
                 state.orders = state.orders.filter(o => o.id !== orderId);
                 saveState();
                 renderAll();
@@ -1571,7 +1921,7 @@
                 document.getElementById('cat-id').value = '';
                 document.getElementById('cat-name').value = '';
                 document.getElementById('cat-category').value = 'Streaming';
-                document.getElementById('cat-duration').value = '1 Bulan';
+                document.getElementById('cat-duration').value = '3 Hari';
                 document.getElementById('cat-cost').value = '';
                 document.getElementById('cat-price').value = '';
                 document.getElementById('cat-desc').value = '';
@@ -1642,7 +1992,9 @@
             const acc = state.accounts.find(a => a.id === ord.accountId);
             const storeName = state.settings.storeName || 'Mitcha Store';
             const durText = getDurationLabel(ord);
-            const orderDateText = formatTanggalIndo(ord.orderDate);
+            const orderDateText = formatTanggalIndo(ord.orderDate, ord.orderTime || '19:00');
+            const endDateText = formatDateTimeWIB(computeEndMsFromOrder(ord));
+            const rem = getRemainingInfo(ord);
             const channel = getOrderChannel(ord);
 
             document.getElementById('rc-id').textContent = ord.id;
@@ -1652,7 +2004,7 @@
             document.getElementById('rc-wa').textContent = ord.wa;
             document.getElementById('rc-product').textContent = ord.productName;
             document.getElementById('rc-duration').textContent = durText;
-            document.getElementById('rc-expiry').textContent = formatTanggalIndo(ord.expiryDate);
+            document.getElementById('rc-expiry').textContent = endDateText;
             document.getElementById('rc-payment').textContent = ord.payment;
             document.getElementById('rc-total').textContent = formatRp(ord.price);
 
@@ -1671,26 +2023,13 @@
                     .replace(/\{durasi\}/g, durText)
                     .replace(/\{email\}/g, acc ? acc.email : '-')
                     .replace(/\{password\}/g, acc ? acc.password : '-')
-                    .replace(/\{expired\}/g, formatTanggalIndo(ord.expiryDate))
+                    .replace(/\{expired\}/g, endDateText)
+                    .replace(/\{sisa\}/g, rem.text)
                     .replace(/\{harga\}/g, formatRp(ord.price));
             } else {
-                msg = `Halo Kak ${ord.buyer}! 🌸\nSekadar mengingatkan nih, masa aktif *${ord.productName}* dari ${storeName} akan segera berakhir pada *${formatTanggalIndo(ord.expiryDate)}*.\n\nYuk perpanjang sekarang lewat ${channel} biar tetap bisa dipakai tanpa putus! Balas chat ini ya Kak 🍓🍵`;
+                msg = buildLogoutReminderText(ord);
             }
             document.getElementById('wa-message-preview').value = msg;
-        }
-
-        function openReceiptForOrder(orderId) {
-            waMode = 'order';
-            navigate('receipt');
-            document.getElementById('receipt-order-select').value = orderId;
-            setWaMode('order');
-        }
-
-        function quickSendReminder(orderId) {
-            waMode = 'reminder';
-            navigate('receipt');
-            document.getElementById('receipt-order-select').value = orderId;
-            setWaMode('reminder');
         }
 
         function copyWaMessage() {
@@ -1704,11 +2043,11 @@
             const txt = [
                 `🍓 *${(state.settings.storeName || 'MITCHA STORE').toUpperCase()}* 🍵`,
                 `No: ${ord.id}`,
-                `Tanggal Order: ${formatTanggalIndo(ord.orderDate)}`,
+                `Tanggal Order: ${formatTanggalIndo(ord.orderDate, ord.orderTime || '19:00')}`,
                 `Jalur: ${getOrderChannel(ord)}`,
                 `Pembeli: ${ord.buyer} (${ord.wa})`,
                 `Produk: ${ord.productName} (${getDurationLabel(ord)})`,
-                `Aktif s/d: ${formatTanggalIndo(ord.expiryDate)}`,
+                `Berakhir / Logout: ${formatDateTimeWIB(computeEndMsFromOrder(ord))}`,
                 `Bayar: ${ord.payment} • Total: *${formatRp(ord.price)}*`,
                 `Terima kasih sudah belanja! 🌸`
             ].join('\n');
@@ -1799,6 +2138,10 @@
         window.addEventListener('DOMContentLoaded', () => {
             updateClock();
             setInterval(updateClock, 30000);
+            setInterval(() => {
+                renderDashboard();
+                if (currentView === 'orders') renderOrders();
+            }, 60000);
             updateThemeUI();
             loadSettingsForm();
             setOrderFilter('all');
