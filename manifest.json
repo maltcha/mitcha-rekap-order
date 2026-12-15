@@ -1,0 +1,27 @@
+{
+  "name": "Mitcha Store Admin",
+  "short_name": "Mitcha Admin",
+  "description": "Dashboard & Pelacak Waktu Logout Mitcha Store",
+  "start_url": "./admin.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#FCF8F5",
+  "theme_color": "#EC407A",
+  "icons": [
+    {
+      "src": "https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/72x72/1f353.png",
+      "sizes": "72x72",
+      "type": "image/png"
+    },
+    {
+      "src": "https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/144x144/1f353.png",
+      "sizes": "144x144",
+      "type": "image/png"
+    },
+    {
+      "src": "https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/512x512/1f353.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
