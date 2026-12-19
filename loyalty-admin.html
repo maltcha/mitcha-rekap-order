@@ -13,6 +13,11 @@
     return Math.random().toString(36).substring(2, 8).toUpperCase();
   }
 
+  function getLoyaltyCardUrl(code) {
+    const base = window.location.href.split('?')[0].replace(/[^/]+$/, '');
+    return `${base}card.html?code=${encodeURIComponent(code)}`;
+  }
+
   async function toggleLoyaltyTab(show) {
     const sec = document.getElementById('loyaltySection');
     if (!sec) return;
@@ -42,6 +47,7 @@
     ]);
 
     const box = document.getElementById('loyaltyMemberCard');
+    if (!box) return;
     if (error || !member) {
       box.innerHTML = `<p style="font-size:13px;color:#b94e69;">Kode ${clean} tidak ditemukan.</p>`;
       return;
@@ -66,7 +72,7 @@
       `;
     }).join('');
 
-    const cardUrl = `${window.location.origin}${window.location.pathname.replace(/[^/]+$/, '')}card.html?code=${member.code}`;
+    const cardUrl = getLoyaltyCardUrl(member.code);
 
     box.innerHTML = `
       <div style="background:#fffaf7;border:1.5px solid #f0dce2;border-radius:16px;padding:14px;">
@@ -81,10 +87,18 @@
         ${rewardsHtml}
         <div style="display:flex;gap:8px;margin-top:10px;">
           <button type="button" onclick="loyaltyAddStamp('${member.code}')" style="flex:1;padding:8px;border-radius:10px;border:none;background:#5e7f5a;color:#fff;font-weight:700;cursor:pointer;">+1 Stamp</button>
-          <button type="button" onclick="navigator.clipboard.writeText('${cardUrl}');setLoyaltyStatus('Link disalin!');" style="padding:8px 12px;border-radius:10px;border:none;background:#fce6ec;color:#b94e69;font-weight:700;cursor:pointer;">Salin Link</button>
+          <button type="button" id="loyaltyCopyBtn" style="padding:8px 12px;border-radius:10px;border:none;background:#fce6ec;color:#b94e69;font-weight:700;cursor:pointer;">Salin Link</button>
         </div>
       </div>
     `;
+
+    const copyBtn = document.getElementById('loyaltyCopyBtn');
+    if (copyBtn) {
+      copyBtn.onclick = () => {
+        navigator.clipboard?.writeText(cardUrl);
+        setLoyaltyStatus('Link disalin!');
+      };
+    }
   }
 
   async function loyaltyAddStamp(code) {
@@ -102,7 +116,7 @@
 
   async function loyaltyAddStampFromInput() {
     const inp = document.getElementById('loyaltyManualCode');
-    if (!inp.value.trim()) return;
+    if (!inp || !inp.value.trim()) return;
     await loyaltyAddStamp(inp.value);
     inp.value = '';
   }
@@ -117,18 +131,23 @@
   }
 
   async function loyaltyCreateMember() {
-    const handle = document.getElementById('loyaltyNewHandle').value.trim();
-    const label = document.getElementById('loyaltyNewLabel').value.trim() || 'mitcha pals';
+    const handleEl = document.getElementById('loyaltyNewHandle');
+    const labelEl = document.getElementById('loyaltyNewLabel');
+    const handle = (handleEl?.value || '').trim();
+    const label = (labelEl?.value || '').trim() || 'mitcha pals';
     if (!handle) return setLoyaltyStatus('Isi username/WA dulu', true);
 
     const code = genLoyaltyCode();
     const { error } = await db.from('loyalty_members').insert([{ code, handle, label, stamps: 0, max_stamps: 15, redeemed_stamps: [] }]);
     if (error) return setLoyaltyStatus('Gagal buat kartu', true);
 
-    const cardUrl = `${window.location.origin}${window.location.pathname.replace(/[^/]+$/, '')}card.html?code=${code}`;
-    document.getElementById('loyaltyNewLink').innerHTML = `Kode <b>${code}</b> · <a href="${cardUrl}" target="_blank">${cardUrl}</a>`;
-    document.getElementById('loyaltyNewHandle').value = '';
-    document.getElementById('loyaltyNewLabel').value = '';
+    const cardUrl = getLoyaltyCardUrl(code);
+    const linkEl = document.getElementById('loyaltyNewLink');
+    if (linkEl) {
+      linkEl.innerHTML = `Kode <b>${code}</b> · <a href="${cardUrl}" target="_blank" rel="noopener">${cardUrl}</a>`;
+    }
+    if (handleEl) handleEl.value = '';
+    if (labelEl) labelEl.value = '';
     await loyaltyRenderMember(code);
   }
 </script>
