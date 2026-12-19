@@ -64,3 +64,184 @@
       font-weight: 700;
     }
     .handle {
+      font-family: 'Fraunces', serif;
+      font-size: 22px;
+      color: var(--text);
+      line-height: 1.2;
+    }
+    .sub {
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 2px;
+      margin-bottom: 18px;
+    }
+    .stamps {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 10px;
+      margin-bottom: 22px;
+    }
+    .stamp {
+      aspect-ratio: 1;
+      border-radius: 50%;
+      border: 2px dashed #e2b8c4;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 600;
+      color: #b796a0;
+      background: #fff;
+    }
+    .stamp.filled {
+      border: 2px solid var(--berry-soft);
+      background: linear-gradient(135deg, var(--berry), var(--berry-dark));
+      color: #fff;
+      font-size: 18px;
+      box-shadow: 0 4px 10px rgba(217, 107, 133, 0.35);
+    }
+    .section-title {
+      font-family: 'Fraunces', serif;
+      font-size: 16px;
+      color: var(--text);
+      margin-bottom: 10px;
+    }
+    .reward-list {
+      border-top: 1px solid var(--line);
+      margin-bottom: 20px;
+    }
+    .reward {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .reward-icon {
+      width: 24px;
+      height: 24px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      flex-shrink: 0;
+      background: var(--berry-soft);
+      color: var(--berry-dark);
+    }
+    .reward.done .reward-icon {
+      background: var(--matcha-soft);
+      color: var(--matcha);
+    }
+    .reward-title { font-size: 14px; font-weight: 700; }
+    .reward-meta { font-size: 12px; color: var(--muted); margin-top: 1px; }
+    .qr-box {
+      background: #fff;
+      border: 1.5px dashed #d6e4d3;
+      border-radius: 18px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+    #qrcode { padding: 6px; background: #fff; border-radius: 10px; }
+    .code-pill {
+      font-family: monospace;
+      font-size: 14px;
+      letter-spacing: 2px;
+      font-weight: 700;
+      color: var(--matcha);
+      background: var(--matcha-soft);
+      padding: 4px 12px;
+      border-radius: 999px;
+    }
+    .hint { font-size: 11.5px; color: var(--muted); text-align: center; }
+    .error { text-align: center; padding: 30px 10px; color: var(--berry-dark); font-size: 14px; }
+  </style>
+</head>
+<body>
+  <div class="card" id="app">
+    <p style="text-align:center;color:var(--muted);padding:30px 0;">Memuat kartu...</p>
+  </div>
+
+  <script>
+    const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+    const params = new URLSearchParams(window.location.search);
+    const code = (params.get('code') || '').trim().toUpperCase();
+
+    async function loadCard() {
+      const app = document.getElementById('app');
+      if (!code) {
+        app.innerHTML = `<div class="error">Kode kartu tidak ditemukan.<br/>Tambahkan <b>?code=KODEMU</b> di URL.</div>`;
+        return;
+      }
+
+      const [{ data: member, error }, { data: rewards }] = await Promise.all([
+        db.from('loyalty_members').select('*').eq('code', code).single(),
+        db.from('loyalty_rewards').select('*').order('stamp_required', { ascending: true })
+      ]);
+
+      if (error || !member) {
+        app.innerHTML = `<div class="error">Kartu dengan kode <b>${code}</b> tidak ditemukan.</div>`;
+        return;
+      }
+
+      const maxStamps = member.max_stamps || 15;
+      const redeemed = member.redeemed_stamps || [];
+
+      let stampsHtml = '';
+      for (let i = 1; i <= maxStamps; i++) {
+        const filled = i <= member.stamps;
+        stampsHtml += `<div class="stamp ${filled ? 'filled' : ''}">${filled ? '✓' : i}</div>`;
+      }
+
+      const rewardsHtml = (rewards || []).map(r => {
+        const isRedeemed = redeemed.includes(r.stamp_required);
+        const isReady = !isRedeemed && member.stamps >= r.stamp_required;
+        const left = Math.max(0, r.stamp_required - member.stamps);
+        let statusText = `${left} stamp lagi`;
+        if (isRedeemed) statusText = 'Sudah ditukar';
+        else if (isReady) statusText = 'Siap ditukar! Chat admin';
+
+        return `
+          <div class="reward ${isRedeemed ? 'done' : ''}">
+            <div class="reward-icon">${isRedeemed ? '✓' : '🎁'}</div>
+            <div>
+              <div class="reward-title">${r.title}</div>
+              <div class="reward-meta">Stamp ke-${r.stamp_required} · ${statusText}</div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      app.innerHTML = `
+        <div class="brand">
+          <span class="brand-tag">🍵🍓 mitcha loyalty</span>
+          <span class="count">${member.stamps}/${maxStamps}</span>
+        </div>
+        <div class="handle">${member.handle}</div>
+        <div class="sub">${member.label || 'mitcha pals'}</div>
+        <div class="stamps">${stampsHtml}</div>
+        <div class="section-title">Hadiah bertahap</div>
+        <div class="reward-list">${rewardsHtml}</div>
+        <div class="qr-box">
+          <div id="qrcode"></div>
+          <div class="code-pill">${member.code}</div>
+          <div class="hint">Tunjukkan QR ini ke admin saat order selesai untuk tambah stamp.</div>
+        </div>
+      `;
+
+      new QRCode(document.getElementById('qrcode'), {
+        text: member.code,
+        width: 120,
+        height: 120,
+        colorDark: '#3a2e32',
+        colorLight: '#ffffff'
+      });
+    }
+
+    loadCard();
+  </script>
+</body>
+</html>
