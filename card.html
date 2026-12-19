@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Loyalty Card — Mitcha Store</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+  <script src="config.js"></script>
+  <style>
+    :root {
+      --bg: #eef4ec;
+      --card: #fffaf7;
+      --matcha: #5e7f5a;
+      --matcha-soft: #d9e8d6;
+      --berry: #d96b85;
+      --berry-dark: #b94e69;
+      --berry-soft: #fce6ec;
+      --text: #3a2e32;
+      --muted: #847278;
+      --line: #f0dce2;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: radial-gradient(circle at top right, #fdeef2, var(--bg) 55%);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px 14px;
+    }
+    .card {
+      width: 100%;
+      max-width: 390px;
+      background: var(--card);
+      border: 2px solid var(--line);
+      border-radius: 26px;
+      padding: 22px 20px 24px;
+      box-shadow: 0 18px 40px rgba(94, 127, 90, 0.12);
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+    .brand-tag {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--matcha);
+      background: var(--matcha-soft);
+      padding: 5px 11px;
+      border-radius: 999px;
+    }
+    .count {
+      font-family: 'Fraunces', serif;
+      font-size: 20px;
+      color: var(--berry-dark);
+      font-weight: 700;
+    }
+    .handle {
